@@ -22,7 +22,7 @@
 
 <a href="https://sound-of-the-crime.vercel.app"><img src="https://img.shields.io/badge/▶_Play_the_web_demo-sound--of--the--crime.vercel.app-f97316?style=for-the-badge" alt="Play the web demo"></a>
 
-[Why it exists](#-why-this-game-exists) · [How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
+[Demo video](#-demo-video) · [Why it exists](#-why-this-game-exists) · [How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
 
 </div>
 
@@ -30,7 +30,7 @@
 
 ## 🔎 What is it?
 
-Something precious has vanished from the **Rao Haveli in Mysuru** on a festival night. You are the detective.
+Something precious has vanished from the **Rao Haveli** (a *haveli* is a traditional Indian mansion) in Mysuru on a festival night. You are the detective.
 
 You explore four rooms through **3D sound**, collect **eight clues**, interrogate **three suspects out loud**, catch a lie with evidence, and name the thief with proof.
 
@@ -41,6 +41,14 @@ You explore four rooms through **3D sound**, collect **eight clues**, interrogat
 
 <div align="center">
 <img src="docs/screenshots/veena-music.png" alt="The Music Room in The Missing Veena: a 3D haveli room with a grandfather clock, an empty veena stand and a rattling window, with the goal panel and narrator caption" width="90%">
+</div>
+
+## 🎬 Demo video
+
+<div align="center">
+<a href="https://sound-of-the-crime.vercel.app"><img src="docs/screenshots/sword-courtyard.png" alt="Sound of the Crime gameplay: the Dasara Courtyard in the rain" width="90%"></a>
+<br>
+<sub>🎧 The video walkthrough is coming with the submission. Until then, click the picture to play the web demo in your browser.</sub>
 </div>
 
 ## 💛 Why this game exists
