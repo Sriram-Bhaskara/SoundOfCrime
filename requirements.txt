@@ -1,0 +1,3 @@
+openvino-genai>=2026.5
+numpy
+huggingface_hub

@@ -1,0 +1,914 @@
+{
+ "id": "sword",
+ "num": 3,
+ "title": "The Dasara Sword",
+ "blurb": "The Maharaja's sword is stolen on Ayudha Puja night.",
+ "place": "Rao Haveli, Mysuru",
+ "time": "Ayudha Puja night, 10:40 PM",
+ "endLine": "solved The Dasara Sword. The sword is home for Vijayadashami.",
+ "intro": [
+  {
+   "who": "narrator",
+   "text": "Mysuru, during Dasara. The whole city glows with lights. At the Rao Haveli it is Ayudha Puja night, and the rain will not stop."
+  },
+  {
+   "who": "ajji",
+   "text": "Detective, welcome back. I am sorry to call you on a festival night."
+  },
+  {
+   "who": "ajji",
+   "text": "Our family sword is gone. The Maharaja of Mysuru gave it to my husband's grandfather in 1902. A silver tiger on the handle."
+  },
+  {
+   "who": "ajji",
+   "text": "At half past nine we finished the puja and left the sword on its cradle in the music room, under flowers. At half past ten, the cradle was empty."
+  },
+  {
+   "who": "ajji",
+   "text": "Three people were working in the house tonight. Please, find the sword before Vijayadashami morning."
+  },
+  {
+   "who": "narrator",
+   "text": "Explore the rooms by listening. Question the suspects. When you are sure, make your accusation."
+  }
+ ],
+ "smalltalkExtra": {
+  "guilty": [
+   "did you steal the sword",
+   "did you take the sword",
+   "did you steal the dasara sword"
+  ],
+  "who": [
+   "who do you think took the sword",
+   "who stole the sword",
+   "who has the sword"
+  ]
+ },
+ "clues": {
+  "C1": {
+   "name": "Red tape on the latch",
+   "room": "music",
+   "text": "A strip of red electrical tape is stuck to the window latch. Stage crews use tape like this to tie up speaker cables."
+  },
+  "C2": {
+   "name": "Boot prints",
+   "room": "music",
+   "text": "The sword's cradle is empty. Big, muddy rubber-boot prints go from the window to the cradle and back."
+  },
+  "C3": {
+   "name": "Stage recording",
+   "room": "courtyard",
+   "text": "The speakers record everything. At ten o'clock, in the middle of his chief guest speech, Prakash Hegde's microphone goes dead. He shouts: Sound man! Manoj! Twice. Nobody answers. He keeps talking, without a mic, until quarter past ten."
+  },
+  "C4": {
+   "name": "Fireworks delay note",
+   "room": "courtyard",
+   "text": "A box of unlit Dasara fireworks. A note from the event manager: Fireworks delayed. Sound man not at his desk from 9:55 to 10:20. Nobody could find Manoj."
+  },
+  "C5": {
+   "name": "Sugarcane note",
+   "room": "kitchen",
+   "text": "The sugarcane sticks from the puja are gone from the tray. A pencil note: Took the sugarcane for my little sisters. I will work extra on Sunday. Sorry, Ajji. Babu."
+  },
+  "C6": {
+   "name": "Buzzing phone",
+   "room": "garden",
+   "text": "A phone buzzing in the flower bed. A message from V. Antiques: Bring the sword to the highway dhaba by midnight. Fifteen lakh, cash. The lock screen shows a sound mixing desk."
+  },
+  "C7": {
+   "name": "Speaker-stand bag",
+   "room": "garden",
+   "text": "The stage crew's car is in the garage, boot open. Under a blanket is a long black speaker-stand bag, zipped shut. It smells of jasmine and kumkum, like the puja flowers on the sword."
+  },
+  "C8": {
+   "name": "Boot trail",
+   "room": "garden",
+   "text": "Big rubber-boot prints lead from the music room window, through the mud, straight to the garage."
+  }
+ },
+ "rooms": [
+  {
+   "id": "music",
+   "name": "Music Room",
+   "short": "Where the sword was kept",
+   "desc": "Rain on the window. The clock ticks. The sword's cradle stands empty under puja flowers.",
+   "ambient": [
+    "rain",
+    "clock"
+   ],
+   "palette": [
+    "#2A1B3D",
+    "#5B2A4E"
+   ],
+   "spots": [
+    {
+     "id": "clock",
+     "name": "Grandfather clock",
+     "pos": -0.75,
+     "sound": "clock",
+     "text": "The grandfather clock. Twenty to eleven. A marigold garland hangs on it for Ayudha Puja. In this house, even the clock gets a blessing."
+    },
+    {
+     "id": "stand",
+     "name": "Empty sword cradle",
+     "pos": 0,
+     "sound": "drip",
+     "clue": "C2"
+    },
+    {
+     "id": "window",
+     "name": "Rattling window",
+     "pos": 0.75,
+     "sound": "window",
+     "clue": "C1"
+    }
+   ]
+  },
+  {
+   "id": "courtyard",
+   "name": "Dasara Courtyard",
+   "short": "Drums, lights and a stage",
+   "desc": "A Yakshagana drama is on the stage. Drums thunder. Water drips from the canopy.",
+   "ambient": [
+    "crowd",
+    "rainSoft"
+   ],
+   "palette": [
+    "#3B1E12",
+    "#7A3B12"
+   ],
+   "spots": [
+    {
+     "id": "stage",
+     "name": "Stage speakers",
+     "pos": -0.7,
+     "sound": "nadaswaram",
+     "clue": "C3"
+    },
+    {
+     "id": "fountain",
+     "name": "Stone fountain",
+     "pos": 0.05,
+     "sound": "fountain",
+     "text": "Banana leaves and kumkum float in the fountain after the puja. Nothing useful here."
+    },
+    {
+     "id": "fireworks",
+     "name": "Fireworks box",
+     "pos": 0.75,
+     "sound": "drip",
+     "clue": "C4"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "short": "Food for two hundred guests",
+   "desc": "Payasam bubbles on the stove. Plates clatter. The back door creaks in the wind.",
+   "ambient": [
+    "sizzle"
+   ],
+   "palette": [
+    "#2B2310",
+    "#6B4E14"
+   ],
+   "spots": [
+    {
+     "id": "stove",
+     "name": "Bubbling payasam",
+     "pos": -0.7,
+     "sound": "bubble",
+     "text": "A huge pot of payasam for the Dasara feast. Cardamom and ghee. Not a clue, sadly."
+    },
+    {
+     "id": "tray",
+     "name": "Puja tray",
+     "pos": 0.1,
+     "sound": "clink",
+     "clue": "C5"
+    },
+    {
+     "id": "door",
+     "name": "Creaking back door",
+     "pos": 0.8,
+     "sound": "creak",
+     "text": "The back door opens onto the garden. It is the quickest way out of the house without crossing the courtyard."
+    }
+   ]
+  },
+  {
+   "id": "garden",
+   "name": "Garden & Garage",
+   "short": "Rain, frogs and a garage",
+   "desc": "Rain in the trees. Frogs croak. Something is buzzing in the flowers.",
+   "ambient": [
+    "rain",
+    "frogs"
+   ],
+   "palette": [
+    "#0F2A22",
+    "#1F5641"
+   ],
+   "spots": [
+    {
+     "id": "flowers",
+     "name": "Buzzing flower bed",
+     "pos": -0.75,
+     "sound": "buzz",
+     "clue": "C6"
+    },
+    {
+     "id": "path",
+     "name": "Muddy path",
+     "pos": 0,
+     "sound": "squelch",
+     "clue": "C8"
+    },
+    {
+     "id": "garage",
+     "name": "Garage",
+     "pos": 0.75,
+     "sound": "metal",
+     "clue": "C7"
+    }
+   ]
+  }
+ ],
+ "toasts": {
+  "witness": "New lead: Babu saw a man in rubber boots carry a long black bag to the garage."
+ },
+ "hints": [
+  {
+   "any": [
+    "C3",
+    "C4"
+   ],
+   "asked": [
+    "manoj",
+    "where"
+   ],
+   "not": [
+    "manojLied"
+   ],
+   "text": "Manoj says he never left the sound desk. Show him the Stage recording or the Fireworks delay note."
+  },
+  {
+   "any": [
+    "sawBabu",
+    "C5"
+   ],
+   "not": [
+    "babuConfessed"
+   ],
+   "text": "Prakash saw Babu carrying a long bundle. Ask Babu what he was carrying, or show him the Sugarcane note."
+  },
+  {
+   "all": [
+    "babuConfessed"
+   ],
+   "not": [
+    "witness"
+   ],
+   "text": "Babu went out of the back door at ten. Ask him if he saw anything."
+  },
+  {
+   "all": [
+    "C6"
+   ],
+   "not": [
+    "phoneIsManoj"
+   ],
+   "text": "Someone lost a phone in the garden. The lock screen shows a sound mixing desk. Who works with sound?"
+  }
+ ],
+ "askFirst": [
+  [
+   "prakash",
+   "saw",
+   "Ask Prakash Hegde if he saw anything strange from the stage."
+  ],
+  [
+   "prakash",
+   "mic",
+   "Ask Prakash what happened to his microphone."
+  ],
+  [
+   "manoj",
+   "where",
+   "Ask Manoj where he was at ten o'clock."
+  ]
+ ],
+ "finalHint": "You have enough evidence. Who left his post and lied about it? Make your accusation with two clues that point at him.",
+ "suspects": [
+  {
+   "id": "prakash",
+   "name": "Prakash Hegde",
+   "role": "Antique dealer, 61",
+   "accent": "#A78BFA",
+   "desc": "Tonight's chief guest. Offered Ajji twenty lakh for the sword last month. She said no.",
+   "look": {
+    "sex": "m",
+    "age": "old",
+    "skin": "#9C6A4A",
+    "hair": "bald",
+    "hc": "#D6D3D1",
+    "outfit": "shawl",
+    "cloth": "#E9E1D0",
+    "cloth2": "#7C3AED",
+    "mustache": "#E7E5E4",
+    "glasses": true,
+    "accent": "#A78BFA"
+   },
+   "voice": {
+    "pitch": 0.82,
+    "rate": 0.9,
+    "gender": "male"
+   },
+   "greeting": "Good evening, detective. Ask what you like. I have nothing to hide, only a weakness for old things.",
+   "default": "I am afraid I did not follow. Ask me about tonight.",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you at ten o'clock?",
+     "q": [
+      "where were you at ten",
+      "where were you tonight",
+      "what's your alibi",
+      "what were you doing tonight",
+      "where were you between nine thirty and ten thirty",
+      "where were you when the sword went missing",
+      "what were you doing at ten o'clock"
+     ],
+     "a": "On the stage, as chief guest. I gave my speech from ten until quarter past, then I gave out the prizes."
+    },
+    {
+     "id": "sword",
+     "label": "Tell me about the sword.",
+     "q": [
+      "tell me about the sword",
+      "what do you know about the sword",
+      "is the sword valuable",
+      "describe the sword",
+      "what does the sword look like"
+     ],
+     "a": "The Maharaja gave it to this family in 1902. Mysore steel, with a silver tiger on the handle. To a collector, it is priceless."
+    },
+    {
+     "id": "motive",
+     "label": "Did you want to buy the sword?",
+     "q": [
+      "did you want to buy the sword",
+      "did you offer money for the sword",
+      "did you want the sword",
+      "why would you steal it",
+      "are you a collector"
+     ],
+     "a": "Yes. I offered Kamala twenty lakh. She said no. I was disappointed, but a no is a no."
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see"
+     ],
+     "a": "From the stage, at about ten, I saw Babu, the gardener boy, hurrying to the kitchen with something long wrapped in a cloth.",
+     "sets": "sawBabu"
+    },
+    {
+     "id": "mic",
+     "label": "What happened to the microphone?",
+     "q": [
+      "what happened to the microphone",
+      "did the mic stop working",
+      "did the sound fail",
+      "what happened during your speech",
+      "where was the sound man"
+     ],
+     "a": "My microphone died at ten, right in the middle of my speech. I shouted for the sound man, Manoj. He was not at his desk. I had to shout for fifteen minutes.",
+     "sets": "micDead"
+    },
+    {
+     "id": "manoj",
+     "label": "What do you think of Manoj?",
+     "q": [
+      "what about manoj",
+      "tell me about manoj",
+      "what do you think of manoj",
+      "is manoj suspicious",
+      "the sound man",
+      "what do you think of the sound man"
+     ],
+     "a": "Clever with wires. But this evening he asked me what an old sword sells for. An odd question for a sound man."
+    },
+    {
+     "id": "babu",
+     "label": "What do you think of Babu?",
+     "q": [
+      "what about babu",
+      "tell me about babu",
+      "what do you think of babu",
+      "is babu suspicious",
+      "the gardener",
+      "what do you think of the gardener"
+     ],
+     "a": "A shy, polite boy. He carried my chair and refused a tip. I made him take it."
+    }
+   ],
+   "present": {
+    "C3": "My speech! You can hear me shouting for Manoj. I was on that stage the whole time.",
+    "C4": "Delayed because of the sound man. Yes, I saw the event manager running around looking for him.",
+    "C6": "A sound mixing desk on the lock screen? That is a sound man's phone, surely.",
+    "C7": "A speaker-stand bag is exactly long enough for that sword. I should know. I measured the sword twice.",
+    "C1": "Red electrical tape. The stage crew tie their cables with it.",
+    "C5": "Sugarcane! So that is what the boy was carrying. Ha."
+   },
+   "presentDefault": "I'm afraid I know nothing about that, detective.",
+   "deflect": [
+    "I'm afraid I don't follow, detective. Ask me about tonight, or about myself.",
+    "Hmm. Even old clocks need a clear question. Try again?",
+    "Forgive me, I did not understand. Ask it another way?"
+   ],
+   "personal": {
+    "greet": "Good evening, detective. A terrible business. How can I help?",
+    "how": "Shaken. A piece of history has vanished, and I am the first person everyone looks at.",
+    "name": "Prakash Hegde. Hegde Antiques, Bengaluru and Mysuru. Forty years in old things.",
+    "age": "Sixty-one. Like my antiques, I improve with age. My wife disagrees.",
+    "job": "I buy, sell and study antiques. Old coins, swords, lamps, paintings. Tonight I was also the chief guest.",
+    "family": "My wife Sudha, our son who is a doctor in Pune, and a grandson who breaks everything I own.",
+    "married": "Thirty-eight years to Sudha. She says I love old things more than her. I say, that is why I love her.",
+    "kids": "One son, Anil, a heart doctor in Pune. He has no interest in antiques. Sad, but fine.",
+    "home": "Udupi by birth, Bengaluru by business. My flat is full of old clocks. They all chime at different times.",
+    "food": "Udupi masala dosa, of course. And neer dosa with coconut chutney. Simple food, old recipes.",
+    "hobby": "I repair old clocks. There is peace in it. Every tick put back in its place.",
+    "music": "Carnatic music, and Yakshagana songs from my childhood. That is why I love tonight's drama.",
+    "film": "I prefer history documentaries. I usually fall asleep in the good part.",
+    "cricket": "I watched Gundappa Viswanath bat in 1974. Nothing since has been as beautiful.",
+    "wedding": "I missed Meera's wedding. I know this family through antiques, and through Ajji's late husband.",
+    "ajji": "Kamala is proud and stubborn. I admire her. She said no to my money, and she was right.",
+    "house": "This haveli is over a hundred and fifty years old. Look at the teak pillars. Nobody makes wood like this anymore.",
+    "rain": "Dasara rain is lucky, they say. Not tonight, it seems.",
+    "childhood": "I grew up in Udupi, watching Yakshagana all night at temple festivals. The drums, the costumes. I never slept.",
+    "dream": "A small museum for children, where they can touch history instead of only reading about it.",
+    "fear": "That fine old things will end up locked in rich men's cupboards. Including mine, I admit.",
+    "secret": "A secret? I once paid a fortune for a fake. Forty years in the trade, and I was fooled. It still hurts.",
+    "guilty": "No. I wanted that sword, I do not hide it. But I wanted to buy it, not steal it. A thief is not a collector.",
+    "who": "I do not like accusations. But the sound man kept asking me what old swords sell for.",
+    "tea": "Filter coffee, in a steel tumbler. Nothing else.",
+    "joke": "My shop is full of old things, detective. So is my mirror.",
+    "thanks": "Thank you, detective. Please, find that sword.",
+    "bye": "Goodbye, detective. I will be in the front row if you need me.",
+    "compliment": "Kind of you. This shawl was a gift from the Udupi temple. It is older than you, I suspect.",
+    "sleep": "At my age, sleep is a polite visitor. It comes late and leaves early.",
+    "education": "History, at Mysore University. My professor said nobody earns money from the past. He was wrong.",
+    "rich": "Comfortable. But every rupee I have, I have put into old things.",
+    "colour": "The colour of old brass. Warm, a little dark, full of stories.",
+    "festival": "Dasara, of course. I have not missed a Mysuru Dasara in fifty years.",
+    "pet": "No pets. My old clocks make enough noise.",
+    "language": "Tulu at home, then Kannada, English, and enough Hindi to bargain in Delhi.",
+    "friends": "Ajji's late husband was my best friend in the trade. Since he died, I have fewer friends and more antiques."
+   }
+  },
+  {
+   "id": "babu",
+   "name": "Babu",
+   "role": "Gardener, 19",
+   "accent": "#4ADE80",
+   "desc": "Looks after Ajji's roses and coconut trees. Shy and quick on his feet.",
+   "look": {
+    "sex": "m",
+    "skin": "#6E432B",
+    "hair": "short",
+    "hc": "#120D0B",
+    "outfit": "kurta",
+    "cloth": "#3F6E3A",
+    "cloth2": "#2A4D27",
+    "accent": "#4ADE80"
+   },
+   "voice": {
+    "pitch": 1.22,
+    "rate": 1.05,
+    "gender": "male"
+   },
+   "greeting": "N-namaskara, detective. I am Babu, the gardener. I did not do anything.",
+   "default": "Sorry, detective, I did not understand. Ask me something easy?",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you at ten o'clock?",
+     "q": [
+      "where were you at ten",
+      "where were you tonight",
+      "what's your alibi",
+      "what were you doing tonight",
+      "where were you between nine thirty and ten thirty",
+      "where were you when the sword went missing",
+      "did you leave the garden"
+     ],
+     "a": "In the garden, putting sacks on the roses so the rain does not break them."
+    },
+    {
+     "id": "bundle",
+     "label": "What were you carrying?",
+     "q": [
+      "what were you carrying",
+      "what was in the bundle",
+      "prakash saw you with a bundle",
+      "why did you have a long bundle",
+      "what was in the cloth",
+      "where did you take the bundle"
+     ],
+     "a": "Carrying? Nothing! Only sacks for the roses.",
+     "alt": [
+      {
+       "if": [
+        "sawBabu",
+        "C5"
+       ],
+       "a": "Sugarcane. Four sugarcane sticks from the puja, for my little sisters. I wrapped them in a cloth and ran out the back door at ten. Please don't tell Ajji.",
+       "sets": "babuConfessed"
+      }
+     ]
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see",
+      "did you see anyone in the garden"
+     ],
+     "a": "Nothing, detective. Only rain and frogs.",
+     "alt": [
+      {
+       "if": [
+        "babuConfessed"
+       ],
+       "a": "When I came back through the garden, a man in rubber boots and a black crew T-shirt climbed out of the music room window. He carried a long black bag to the garage. I thought it was a speaker stand.",
+       "sets": "witness"
+      }
+     ]
+    },
+    {
+     "id": "sword",
+     "label": "Tell me about the sword.",
+     "q": [
+      "tell me about the sword",
+      "what do you know about the sword",
+      "is the sword valuable",
+      "describe the sword"
+     ],
+     "a": "Every morning I dust the sword's cradle. Ajji let me hold the sword once. So heavy! The tiger on the handle has ruby eyes."
+    },
+    {
+     "id": "window",
+     "label": "Did anyone ask about the music room?",
+     "q": [
+      "did anyone ask about the music room",
+      "does the music room window open",
+      "how do you get into the music room",
+      "who asked about the window"
+     ],
+     "a": "Yes! At nine, the sound man asked me which music room window opens from outside. I showed him. I thought he wanted to run a cable."
+    },
+    {
+     "id": "manoj",
+     "label": "What do you think of Manoj?",
+     "q": [
+      "what about manoj",
+      "tell me about manoj",
+      "what do you think of manoj",
+      "is manoj suspicious",
+      "the sound man",
+      "what do you think of the sound man"
+     ],
+     "a": "The sound man? He has big rubber boots and a loud voice. He shouted at me for stepping on a cable."
+    },
+    {
+     "id": "prakash",
+     "label": "What do you think of Prakash Hegde?",
+     "q": [
+      "what about prakash",
+      "tell me about prakash",
+      "what do you think of prakash",
+      "is prakash suspicious",
+      "the antique dealer",
+      "what do you think of the chief guest"
+     ],
+     "a": "The rich man with glasses? He tipped me fifty rupees. And this afternoon he looked at the sword for a long, long time."
+    }
+   ],
+   "present": {
+    "C5": {
+     "a": "You found my note. Yes, I took the sugarcane for my sisters. I wrapped it in a cloth and went out the back door at ten. Please don't tell Ajji.",
+     "sets": "babuConfessed"
+    },
+    "C2": "Those boots are too big for me. I wear rubber slippers. Look.",
+    "C8": "Big boots. Like the stage crew wear in the rain.",
+    "C7": "The crew car? The sound man parked it there at six.",
+    "C6": "A sound desk picture. That must be the sound man's phone.",
+    "C1": "Red tape. The crew had rolls of it on the stage."
+   },
+   "presentDefault": "I don't know about that, detective. Sorry.",
+   "deflect": [
+    "Sorry, detective, I did not understand. Ask me something easy?",
+    "Hmm? I am only a gardener. Ask me about tonight?",
+    "I don't know that one. Sorry."
+   ],
+   "personal": {
+    "greet": "Namaskara, detective. Sorry, I am a little scared. Hello.",
+    "how": "Scared, a little. When something is lost, people look at the poor boy first.",
+    "name": "Babu. Just Babu. I look after Ajji's garden.",
+    "age": "Nineteen. Twenty after Sankranti.",
+    "job": "I am the gardener. Roses, coconut trees, the vegetable patch, all of it. Two years now.",
+    "family": "My mother and my two little sisters, Ammu and Chinnu. My father died when I was small.",
+    "married": "Married? No, no! I am only nineteen. My mother would laugh.",
+    "kids": "No! But I have two little sisters. That is like having two children.",
+    "home": "A small house near Chamundi Hill. From our roof you can see the palace lights during Dasara.",
+    "food": "Sugarcane. And my mother's bisi bele bath. Sometimes Lakshmi-amma gives me payasam.",
+    "hobby": "Kabaddi with the boys after work. And I grow chillies in old paint tins.",
+    "music": "I like the drums in Yakshagana. Tonight they made my heart jump.",
+    "film": "Action films! I go on the first day, first show. Whistles, everything.",
+    "cricket": "Tennis-ball cricket on Sundays. I bowl fast. Very fast. Sometimes straight.",
+    "wedding": "Meera-akka's wedding last year was so big. I made all the flower garlands. My hands were orange for a week.",
+    "ajji": "Ajji gave me this job when my mother was sick. She pays for my sisters' school books. She is like my grandmother.",
+    "house": "The garden is the best part of this house. Ajji's roses are the best in Mysuru. Everyone says so.",
+    "rain": "Rain is good for the garden but bad for the roses. I put sacks on them tonight.",
+    "childhood": "Climbing trees near Chamundi Hill and stealing mangoes. Not stealing. Borrowing.",
+    "dream": "My own plant nursery. Babu's Garden. With a big sign.",
+    "fear": "Snakes. In the garden at night, every rope looks like a snake.",
+    "secret": "I talk to the roses. Ajji says it helps them grow. Please don't tell the other boys.",
+    "guilty": "No! I swear on my mother. I only ever touched the sword's cradle, to clean it. Never the sword.",
+    "who": "I don't know, detective. But the sound man asked me where the music room window opens.",
+    "tea": "Tea with lots of sugar. And a bun, if there is a bun.",
+    "joke": "Why did the tomato turn red? Because it saw the salad dressing. My sister told me that one.",
+    "thanks": "Thank you, detective. You are kind to me.",
+    "bye": "Bye, detective. I will be in the garden, covering the roses.",
+    "compliment": "Thank you! Nobody says nice things to the gardener.",
+    "sleep": "I am always sleepy. I wake up at five to water the plants.",
+    "education": "I studied till tenth standard, and I passed! Now my sisters must study more than me.",
+    "rich": "Rich? I earn nine thousand rupees a month. My sisters' books cost more than my shoes.",
+    "colour": "Red. Like Ajji's best roses.",
+    "festival": "Dasara. The elephants, the palace lights, the procession. I wait the whole year.",
+    "pet": "A street dog follows me to work. I call him Tiger. He is very small.",
+    "language": "Kannada. I am learning English from my sisters' school books.",
+    "friends": "The boys from my street. We play kabaddi and cricket. And Lakshmi-amma's son, Raju."
+   }
+  },
+  {
+   "id": "manoj",
+   "name": "Manoj Pillai",
+   "role": "Sound technician, 34",
+   "accent": "#F43F5E",
+   "desc": "Runs the speakers for the Yakshagana show. Black crew T-shirt and muddy rubber boots.",
+   "look": {
+    "sex": "m",
+    "skin": "#8E5A3C",
+    "hair": "wavy",
+    "hc": "#0F0B09",
+    "outfit": "trench",
+    "cloth": "#1F2430",
+    "cloth2": "#161A24",
+    "shirt": "#2B2F3A",
+    "stubble": true,
+    "accent": "#F43F5E"
+   },
+   "voice": {
+    "pitch": 1,
+    "rate": 1.14,
+    "gender": "male"
+   },
+   "greeting": "Detective. Quick, please. I've got a show running out there.",
+   "default": "What? Too much noise in my ears. Ask me something sensible.",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you at ten o'clock?",
+     "q": [
+      "where were you at ten",
+      "where were you tonight",
+      "what's your alibi",
+      "what were you doing tonight",
+      "where were you between nine thirty and ten thirty",
+      "where were you when the sword went missing",
+      "did you leave the sound desk"
+     ],
+     "a": "At the sound desk, all night. Without me, no sound. I didn't move, not even for tea.",
+     "contradicts": [
+      "C3",
+      "C4",
+      "micDead"
+     ],
+     "contraHint": "That doesn't add up. Prakash says the sound man was missing at ten. Find proof."
+    },
+    {
+     "id": "sword",
+     "label": "Tell me about the sword.",
+     "q": [
+      "tell me about the sword",
+      "what do you know about the sword",
+      "is the sword valuable",
+      "describe the sword",
+      "how much is the sword worth"
+     ],
+     "a": "Some old sword. The family is very proud of it. I deal with speakers, not swords."
+    },
+    {
+     "id": "money",
+     "label": "Do you need money?",
+     "q": [
+      "do you need money",
+      "do you have debts",
+      "are you in debt",
+      "are you having money problems",
+      "who is v antiques",
+      "do you want your own studio"
+     ],
+     "a": "Everyone needs money. I want my own studio one day. Is that a crime?"
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see"
+     ],
+     "a": "From the desk? Only the drama. And that antique man staring at the sword this afternoon, like a hungry cat."
+    },
+    {
+     "id": "boots",
+     "label": "What shoes are you wearing?",
+     "q": [
+      "what shoes are you wearing",
+      "are those rubber boots",
+      "tell me about your boots",
+      "what are you wearing",
+      "why are your boots muddy"
+     ],
+     "a": "Rubber boots. I stand in puddles with electric cables. I'm not stupid. They're muddy because it's raining, detective."
+    },
+    {
+     "id": "car",
+     "label": "Where is the crew car?",
+     "q": [
+      "where is the crew car",
+      "did you go to the garage",
+      "have you been to the car",
+      "where did you park",
+      "tell me about the garage"
+     ],
+     "a": "In the garage. I haven't been there since we unloaded at six."
+    },
+    {
+     "id": "phone",
+     "label": "Where is your phone?",
+     "q": [
+      "where is your phone",
+      "can i see your phone",
+      "do you have your phone",
+      "did you lose your phone"
+     ],
+     "a": "My phone? In my pocket... no. Must be at the desk. Why do you care?"
+    },
+    {
+     "id": "prakash",
+     "label": "What do you think of Prakash Hegde?",
+     "q": [
+      "what about prakash",
+      "tell me about prakash",
+      "what do you think of prakash",
+      "is prakash suspicious",
+      "the antique dealer",
+      "what do you think of the chief guest"
+     ],
+     "a": "The antique man? He offered Ajji twenty lakh for that sword. Twenty! If I were you, I'd look at him."
+    }
+   ],
+   "present": {
+    "C3": {
+     "a": "Okay, okay. I left the desk for a few minutes. Bathroom. Is that a crime now?",
+     "sets": "manojLied"
+    },
+    "C4": {
+     "a": "Fine! So I wasn't at the desk. I went outside for some fresh air. Ten minutes. Big deal.",
+     "sets": "manojLied"
+    },
+    "C6": {
+     "a": "Hey, that's my phone! V. Antiques is... a client. For old speakers. Antique speakers.",
+     "sets": "phoneIsManoj"
+    },
+    "C7": "It's a speaker-stand bag. Speaker stands go in it. What's strange about that?",
+    "C1": "Red tape? Every electrician in Mysuru has red tape.",
+    "C8": "Half the crew wear rubber boots in the rain.",
+    "C2": "Big boots, so what? Everyone on the crew wears them.",
+    "C5": "The gardener stole sugarcane? There's your thief, detective."
+   },
+   "presentDefault": "Never seen it. Can I go back to my desk now?",
+   "deflect": [
+    "What? Too much noise in my ears. Ask something else.",
+    "Next question, detective. That one makes no sense.",
+    "I don't do riddles. Ask me about the show."
+   ],
+   "personal": {
+    "greet": "Hello, detective. Make it fast, I have a show running.",
+    "how": "Busy. Wet cables, a drama, and now police questions. Great night.",
+    "name": "Manoj Pillai. Future owner of Pillai Sound and Light. Right now, I work for someone else.",
+    "age": "Thirty-four.",
+    "job": "Sound technician. Speakers, microphones, mixing desk. If you can hear the drums tonight, thank me.",
+    "family": "My parents are in Kochi. My brother runs a tea shop there. They want me to come home.",
+    "married": "Not married. Who marries a man who works every festival night?",
+    "kids": "No kids. Just speakers. They are louder.",
+    "home": "Kochi, originally. Now I share a room in Mysuru with two crew boys and a lot of cables.",
+    "food": "Kerala parotta back home. Here, whatever is left after the show.",
+    "hobby": "I make music on my laptop at night. Beats, remixes. One day people will dance to them.",
+    "music": "Anything with big bass. Film music, electronic. The drums tonight are good too.",
+    "film": "Anything with great sound design. I watch films with headphones, to hear every detail.",
+    "cricket": "I play cricket on my phone. Real cricket is too slow.",
+    "wedding": "I did the sound for Meera's wedding last year. Twelve speakers. The whole street complained.",
+    "ajji": "Ajji? She is fine. She told me my speakers were too loud. Twice.",
+    "house": "Old house, thick walls. Terrible for sound. Echoes everywhere.",
+    "rain": "Rain and electricity, detective. My two worst enemies. That's why I wear these boots.",
+    "childhood": "Kochi, near the harbour. I took apart my father's radio when I was eight. He was not happy.",
+    "dream": "My own studio. Pillai Sound. Big, proper, with my name in lights.",
+    "fear": "A shock from a wet cable. And working for someone else forever.",
+    "secret": "A secret? Sometimes I play recorded drums instead of live ones, and nobody notices the difference.",
+    "guilty": "Me? I'm a sound man, not a thief. Look somewhere else.",
+    "who": "The antique man, obviously. He offered Ajji twenty lakh for it. Who wants an old sword that badly?",
+    "tea": "Black coffee. Lots of it. Shows go late.",
+    "joke": "Mic check. One, two. One, two. That's the only joke sound men know.",
+    "thanks": "Yeah, yeah. Can I go back to my desk now?",
+    "bye": "Bye. I'll be at the sound desk.",
+    "compliment": "Thanks. Crew T-shirt. Very black, very fashionable.",
+    "sleep": "Sleep? After Dasara. Ten shows in ten nights.",
+    "education": "Electronics diploma, Kochi Polytechnic. Top of my class, by the way.",
+    "rich": "Rich? I earn twelve hundred a night carrying speakers in the rain. Do I look rich?",
+    "colour": "Black. Everything on the crew is black, so the audience doesn't see us.",
+    "festival": "Onam back home. Here, Dasara pays the best. So, Dasara.",
+    "pet": "No pets. I am never home.",
+    "language": "Malayalam, Kannada, Tamil and English. Sound men talk to everyone.",
+    "friends": "The crew boys. We eat together, carry speakers together, and complain together."
+   }
+  }
+ ],
+ "solution": {
+  "culprit": "manoj",
+  "proof": [
+   "C1",
+   "C3",
+   "C4",
+   "C6",
+   "C7",
+   "C8"
+  ],
+  "caught": [
+   "manojLied",
+   "babuConfessed",
+   "phoneIsManoj"
+  ],
+  "gotcha": [
+   "manojLied",
+   "phoneIsManoj"
+  ],
+  "reveal": [
+   {
+    "who": "narrator",
+    "text": "Manoj stares down at his muddy boots. On the stage, the drums fall silent."
+   },
+   {
+    "who": "manoj",
+    "text": "Fine. It was me. A dealer offered me fifteen lakh. Enough for my own studio. I put the music on auto-play and slipped away."
+   },
+   {
+    "who": "manoj",
+    "text": "I climbed in through the window, put the sword in a speaker-stand bag, and hid it in the crew car. I was going to drive it to the dhaba at midnight."
+   },
+   {
+    "who": "ajji",
+    "text": "That sword has protected this family for a hundred and twenty years. Tonight, it found a detective to protect it."
+   },
+   {
+    "who": "narrator",
+    "text": "The sword is found in the speaker-stand bag, wrapped in a stage curtain. On Vijayadashami morning it goes back on its cradle, under fresh flowers."
+   },
+   {
+    "who": "narrator",
+    "text": "Case closed. The Dasara Sword is home."
+   }
+  ],
+  "wrong": {
+   "prakash": "The stage recording proves Prakash Hegde was speaking on stage when the sword vanished. Wanting something is not stealing it.",
+   "babu": "Babu only took sugarcane for his sisters, and the boot prints belong to a big man in rubber boots. Look again at who left his post."
+  },
+  "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them."
+ }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120c22"/>
+      <stop offset="0.55" stop-color="#1c1233"/>
+      <stop offset="1" stop-color="#2a1022"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe2a8"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#e11d48" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <g opacity="0.22" stroke="#9aa4c7" stroke-width="1.4" stroke-linecap="round">
+    <line x1="80" y1="30" x2="72" y2="62"/><line x1="210" y1="120" x2="202" y2="152"/><line x1="330" y1="40" x2="322" y2="72"/>
+    <line x1="470" y1="300" x2="462" y2="332"/><line x1="610" y1="20" x2="602" y2="52"/><line x1="760" y1="350" x2="752" y2="382"/>
+    <line x1="880" y1="60" x2="872" y2="92"/><line x1="1010" y1="250" x2="1002" y2="282"/><line x1="1150" y1="30" x2="1142" y2="62"/>
+    <line x1="1220" y1="330" x2="1212" y2="362"/><line x1="140" y1="320" x2="132" y2="352"/><line x1="380" y1="200" x2="372" y2="232"/>
+    <line x1="940" y1="180" x2="932" y2="212"/><line x1="1100" y1="140" x2="1092" y2="172"/><line x1="40" y1="210" x2="32" y2="242"/>
+  </g>
+  <g fill="none" stroke="#ffb347" stroke-opacity="0.18" stroke-width="2">
+    <path d="M60 420 V250 a90 90 0 0 1 180 0 V420"/>
+    <path d="M1040 420 V250 a90 90 0 0 1 180 0 V420"/>
+  </g>
+  <circle cx="150" cy="150" r="90" fill="url(#lamp)"/>
+  <circle cx="1130" cy="150" r="90" fill="url(#lamp)"/>
+  <line x1="150" y1="0" x2="150" y2="140" stroke="#ffb347" stroke-opacity="0.35"/>
+  <line x1="1130" y1="0" x2="1130" y2="140" stroke="#ffb347" stroke-opacity="0.35"/>
+  <ellipse cx="150" cy="150" rx="9" ry="13" fill="#ffd27a"/>
+  <ellipse cx="1130" cy="150" rx="9" ry="13" fill="#ffd27a"/>
+  <g transform="translate(640 112)">
+    <circle r="46" fill="none" stroke="url(#title)" stroke-width="7"/>
+    <line x1="33" y1="33" x2="66" y2="66" stroke="url(#title)" stroke-width="10" stroke-linecap="round"/>
+    <g stroke="#ffd27a" stroke-width="5" stroke-linecap="round">
+      <line x1="-22" y1="-8" x2="-22" y2="8"/><line x1="-11" y1="-18" x2="-11" y2="18"/>
+      <line x1="0" y1="-26" x2="0" y2="26"/><line x1="11" y1="-14" x2="11" y2="14"/><line x1="22" y1="-6" x2="22" y2="6"/>
+    </g>
+  </g>
+  <text x="640" y="252" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="url(#title)">Sound of the Crime</text>
+  <text x="640" y="298" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#d9d3ec">An audio detective mystery you can play with your eyes closed</text>
+  <path d="M240 350 Q 300 326 360 350 T 480 350 T 600 350 T 720 350 T 840 350 T 960 350 T 1040 350" fill="none" stroke="url(#wave)" stroke-width="3"/>
+  <text x="640" y="392" text-anchor="middle" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" letter-spacing="4" fill="#ffb347">GAME FOR GOOD 2026  ·  PS02 ACCESSQUEST  ·  INTEL OPENVINO</text>
+</svg>

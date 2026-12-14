@@ -1,0 +1,917 @@
+{
+ "id": "necklace",
+ "num": 2,
+ "title": "The Peacock Necklace",
+ "blurb": "Ajji's emerald necklace vanishes during the Diwali fireworks.",
+ "place": "Rao Haveli, Mysuru",
+ "time": "Diwali night, 10:40 PM",
+ "endLine": "solved The Peacock Necklace. The peacock shines again.",
+ "intro": [
+  {
+   "who": "narrator",
+   "text": "Mysuru, one year later. Diwali night. Oil lamps glow on every step of the Rao Haveli, and a light rain has just begun."
+  },
+  {
+   "who": "ajji",
+   "text": "Detective, you found our veena last year. Now I need you again."
+  },
+  {
+   "who": "ajji",
+   "text": "My mother's Peacock Necklace is gone. Gold and twelve emeralds, a hundred and fifty years old. Meera was going to wear it tomorrow."
+  },
+  {
+   "who": "ajji",
+   "text": "After the Lakshmi puja I left it on the velvet stand in the music room. At half past nine we all went to the courtyard for the fireworks. At quarter past ten, the stand was empty."
+  },
+  {
+   "who": "ajji",
+   "text": "Three people in the house tonight are not family. Please, find my necklace before morning."
+  },
+  {
+   "who": "narrator",
+   "text": "Explore the rooms by listening. Question the suspects. When you are sure, make your accusation."
+  }
+ ],
+ "smalltalkExtra": {
+  "guilty": [
+   "did you steal the necklace",
+   "did you take the necklace",
+   "did you steal the peacock necklace"
+  ],
+  "who": [
+   "who do you think took the necklace",
+   "who stole the necklace",
+   "who has the necklace"
+  ]
+ },
+ "clues": {
+  "C1": {
+   "name": "Red polish on the latch",
+   "room": "music",
+   "text": "Red fibres and a pink, waxy smear on the window latch. It looks like jeweller's rouge, the red polish used to shine gold."
+  },
+  "C2": {
+   "name": "Empty velvet stand",
+   "room": "music",
+   "text": "The velvet stand is empty. Small, wet sandal prints go from the window to the stand and back. Small feet."
+  },
+  "C3": {
+   "name": "Fireworks photos",
+   "room": "courtyard",
+   "text": "Joseph's camera on the stage took a photo every minute from half past nine to ten. Every guest is in them. Anita Desai is in none of them."
+  },
+  "C4": {
+   "name": "Sparkler note",
+   "room": "courtyard",
+   "text": "A half-empty box of fireworks. A note inside says: Took two boxes of sparklers for my grandchildren. I will pay Ajji back. S."
+  },
+  "C5": {
+   "name": "Open polishing kit",
+   "room": "kitchen",
+   "text": "Anita's jewellery polishing kit lies open beside a tray of Diwali sweets. Her red polishing cloth is missing."
+  },
+  "C6": {
+   "name": "Buzzing phone",
+   "room": "garden",
+   "text": "A phone buzzing in the flower bed. A message from R. Gold, Bengaluru: Bring the peacock piece to the bus stand by eleven. Cash ready. The lock screen shows a shop sign: Desai Jewel Works."
+  },
+  "C7": {
+   "name": "Bundle in the boot",
+   "room": "garden",
+   "text": "The car boot is open. Under the spare tyre is a heavy bundle wrapped tight in a red polishing cloth. Beside it, two boxes of sparklers."
+  },
+  "C8": {
+   "name": "Sandal trail",
+   "room": "garden",
+   "text": "Small sandal prints lead from the music room window, through the mud, straight to the garage."
+  }
+ },
+ "rooms": [
+  {
+   "id": "music",
+   "name": "Music Room",
+   "short": "Where the necklace was kept",
+   "desc": "Oil lamps flicker on the windowsill. Rain taps the glass. The velvet stand is empty.",
+   "ambient": [
+    "rain",
+    "clock"
+   ],
+   "palette": [
+    "#2A1B3D",
+    "#5B2A4E"
+   ],
+   "spots": [
+    {
+     "id": "clock",
+     "name": "Grandfather clock",
+     "pos": -0.75,
+     "sound": "clock",
+     "text": "The old grandfather clock. Twenty to eleven. Ajji wound it before the puja, as she does every evening."
+    },
+    {
+     "id": "stand",
+     "name": "Empty velvet stand",
+     "pos": 0,
+     "sound": "drip",
+     "clue": "C2"
+    },
+    {
+     "id": "window",
+     "name": "Rattling window",
+     "pos": 0.75,
+     "sound": "window",
+     "clue": "C1"
+    }
+   ]
+  },
+  {
+   "id": "courtyard",
+   "name": "Diwali Courtyard",
+   "short": "Lamps, rangoli and a stage",
+   "desc": "Fireworks smoke hangs in the air. Guests laugh. Water drips from the canopy.",
+   "ambient": [
+    "crowd",
+    "rainSoft"
+   ],
+   "palette": [
+    "#3B1E12",
+    "#7A3B12"
+   ],
+   "spots": [
+    {
+     "id": "stage",
+     "name": "Photographer's stage",
+     "pos": -0.7,
+     "sound": "nadaswaram",
+     "clue": "C3"
+    },
+    {
+     "id": "fountain",
+     "name": "Stone fountain",
+     "pos": 0.05,
+     "sound": "fountain",
+     "text": "The fountain is full of floating clay lamps and marigold petals. Pretty, but there is no clue here."
+    },
+    {
+     "id": "fireworks",
+     "name": "Fireworks box",
+     "pos": 0.75,
+     "sound": "drip",
+     "clue": "C4"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "short": "Food for two hundred guests",
+   "desc": "Jalebis fry in hot ghee. Plates clatter. The back door creaks in the wind.",
+   "ambient": [
+    "sizzle"
+   ],
+   "palette": [
+    "#2B2310",
+    "#6B4E14"
+   ],
+   "spots": [
+    {
+     "id": "stove",
+     "name": "Bubbling ghee pan",
+     "pos": -0.7,
+     "sound": "bubble",
+     "text": "Jalebis frying in a pan of ghee. Sweet, sticky, and not a clue."
+    },
+    {
+     "id": "tray",
+     "name": "Sweet tray",
+     "pos": 0.1,
+     "sound": "clink",
+     "clue": "C5"
+    },
+    {
+     "id": "door",
+     "name": "Creaking back door",
+     "pos": 0.8,
+     "sound": "creak",
+     "text": "The back door opens onto the garden. From here you can reach the garage without crossing the courtyard."
+    }
+   ]
+  },
+  {
+   "id": "garden",
+   "name": "Garden & Garage",
+   "short": "Rain, frogs and a garage",
+   "desc": "Wet leaves, frogs, and the smell of fireworks smoke. Something buzzes in the flowers.",
+   "ambient": [
+    "rain",
+    "frogs"
+   ],
+   "palette": [
+    "#0F2A22",
+    "#1F5641"
+   ],
+   "spots": [
+    {
+     "id": "flowers",
+     "name": "Buzzing flower bed",
+     "pos": -0.75,
+     "sound": "buzz",
+     "clue": "C6"
+    },
+    {
+     "id": "path",
+     "name": "Muddy path",
+     "pos": 0,
+     "sound": "squelch",
+     "clue": "C8"
+    },
+    {
+     "id": "garage",
+     "name": "Garage",
+     "pos": 0.75,
+     "sound": "metal",
+     "clue": "C7"
+    }
+   ]
+  }
+ ],
+ "toasts": {
+  "witness": "New lead: Sundar saw a woman in a yellow saree open the car boot."
+ },
+ "hints": [
+  {
+   "all": [
+    "C3"
+   ],
+   "asked": [
+    "anita",
+    "where"
+   ],
+   "not": [
+    "anitaLied"
+   ],
+   "text": "Anita says she watched the fireworks next to Ajji. Joseph's photos show she was not there. Show her the Fireworks photos."
+  },
+  {
+   "any": [
+    "sawSundar",
+    "C4"
+   ],
+   "not": [
+    "sundarConfessed"
+   ],
+   "text": "Joseph saw Sundar slip into the garage. Ask Sundar about the garage, or show him the Sparkler note."
+  },
+  {
+   "all": [
+    "sundarConfessed"
+   ],
+   "not": [
+    "witness"
+   ],
+   "text": "Sundar was in the garage during the fireworks. Ask him if he saw anything."
+  },
+  {
+   "all": [
+    "C6"
+   ],
+   "not": [
+    "phoneIsAnita"
+   ],
+   "text": "Someone lost a phone in the garden. The lock screen shows Desai Jewel Works. Show it to Anita."
+  }
+ ],
+ "askFirst": [
+  [
+   "joseph",
+   "saw",
+   "Ask Joseph if he saw anything strange from the stage."
+  ],
+  [
+   "joseph",
+   "anita",
+   "Ask Joseph about Anita."
+  ],
+  [
+   "anita",
+   "where",
+   "Ask Anita where she was during the fireworks."
+  ]
+ ],
+ "finalHint": "You have enough evidence. Who lied about where they were? Make your accusation with two clues that point at them.",
+ "suspects": [
+  {
+   "id": "joseph",
+   "name": "Joseph D'Souza",
+   "role": "Photographer, 29",
+   "accent": "#38BDF8",
+   "desc": "Hired to photograph the Diwali party. Never puts his camera down. From Mangaluru.",
+   "look": {
+    "sex": "m",
+    "skin": "#9A6446",
+    "hair": "wavy",
+    "hc": "#15100D",
+    "outfit": "trench",
+    "cloth": "#2F4858",
+    "cloth2": "#243848",
+    "shirt": "#E8EEF2",
+    "stubble": true,
+    "accent": "#38BDF8"
+   },
+   "voice": {
+    "pitch": 1.1,
+    "rate": 1.08,
+    "gender": "male"
+   },
+   "greeting": "Hi, detective! Joseph, the photographer. Ask me anything. I see everything through my lens.",
+   "default": "Sorry, I didn't get that. Ask me about tonight.",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you during the fireworks?",
+     "q": [
+      "where were you during the fireworks",
+      "where were you at ten",
+      "where were you tonight",
+      "what's your alibi",
+      "what were you doing tonight",
+      "where were you between nine thirty and ten thirty",
+      "where were you when the necklace went missing"
+     ],
+     "a": "On the stage, with my camera on a tripod, from half past nine to ten. I took a photo every single minute."
+    },
+    {
+     "id": "necklace",
+     "label": "Tell me about the necklace.",
+     "q": [
+      "tell me about the necklace",
+      "what do you know about the necklace",
+      "is the necklace valuable",
+      "describe the necklace",
+      "what does the necklace look like"
+     ],
+     "a": "I photographed it before the puja. Green stones shaped like peacock feathers. The most beautiful thing I have ever put in front of a lens."
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see",
+      "did you see anyone near the garage"
+     ],
+     "a": "At quarter to ten I saw Sundar, the driver, slip into the garage with a box under his arm. He looked guilty.",
+     "sets": "sawSundar"
+    },
+    {
+     "id": "anita",
+     "label": "Was Anita at the fireworks?",
+     "q": [
+      "what about anita",
+      "tell me about anita",
+      "what do you think of anita",
+      "is anita suspicious",
+      "was anita at the fireworks",
+      "where was anita",
+      "the jeweller",
+      "the jewellery lady"
+     ],
+     "a": "No! I wanted her in the family group photo at quarter to ten. I looked everywhere. She was not at the fireworks.",
+     "sets": "noAnita"
+    },
+    {
+     "id": "photos",
+     "label": "Can I see your photos?",
+     "q": [
+      "can i see your photos",
+      "did you take photos",
+      "show me your photos",
+      "what is on your camera",
+      "where is your camera"
+     ],
+     "a": "Of course. Everything is on my camera, on the stage. One photo a minute. Go and look for yourself."
+    },
+    {
+     "id": "fireworks",
+     "label": "When were the fireworks?",
+     "q": [
+      "when were the fireworks",
+      "tell me about the fireworks",
+      "what time were the fireworks",
+      "when did the rain start"
+     ],
+     "a": "Half past nine to ten. Rockets, flower pots, chakras, everything. The rain only started after."
+    },
+    {
+     "id": "sundar",
+     "label": "What do you think of Sundar?",
+     "q": [
+      "what about sundar",
+      "tell me about sundar",
+      "what do you think of sundar",
+      "is sundar suspicious",
+      "what do you think of the driver",
+      "the driver"
+     ],
+     "a": "Nice man. Thirty years with this family. Not much money, though, and seven grandchildren."
+    }
+   ],
+   "present": {
+    "C3": "Yes, those are mine. One photo every minute. Look closely: no Anita, anywhere.",
+    "C4": "So that is what Sundar was hiding. Sparklers for his grandchildren. Poor man.",
+    "C6": "Desai Jewel Works. That is Anita's shop. I photographed her shop sign this afternoon.",
+    "C7": "A red cloth? Anita had a red cloth this afternoon, when she polished the necklace.",
+    "C1": "Jeweller's rouge? I have seen that on Anita's fingers. Pink and waxy.",
+    "C5": "Anita's kit. She polished the necklace in the kitchen, where the light is good."
+   },
+   "presentDefault": "Sorry, detective, I don't know anything about that.",
+   "deflect": [
+    "Sorry, I didn't get that. Ask me about tonight, or about me.",
+    "Hmm, that one is out of focus for me. Try asking another way?",
+    "I'm better with cameras than with riddles, detective."
+   ],
+   "personal": {
+    "greet": "Hey, detective! Smile... sorry, habit. Hello!",
+    "how": "Wet, tired and a little worried. Rain and cameras are not friends.",
+    "name": "Joseph D'Souza. Everyone calls me Joe. I photograph weddings, festivals, and anyone who stands still.",
+    "age": "Twenty-nine. Thirty next month, so please don't remind me.",
+    "job": "Photographer. Weddings, Diwali parties, baby showers. I photographed Meera's wedding last year too.",
+    "family": "My parents and my younger sister live in Mangaluru. Dad fixes boat engines, Mum runs everything else.",
+    "married": "Not yet. My mother sends me a photo of a new girl every week. A photographer getting photos. Funny, right?",
+    "kids": "No kids. Just two cameras and seven lenses. They are expensive enough.",
+    "home": "I grew up in Mangaluru, near the sea. Now I rent a small room in Mysuru, above a bakery. It always smells of bread.",
+    "food": "Fish curry and rice, Mangaluru style. And tonight, about nine of Lakshmi-amma's jalebis.",
+    "hobby": "On my days off I photograph birds. Birds never complain about their double chin.",
+    "music": "Old Konkani songs and a bit of rock. I cannot sing, but I can photograph singers very nicely.",
+    "film": "Anything with beautiful camera work. Old black-and-white films are my favourite. The light is magic.",
+    "cricket": "I play beach cricket at home. A terrible bowler, but a very fair umpire.",
+    "wedding": "Meera's wedding last year was my best shoot ever. Two thousand photos. Ajji cried at every one.",
+    "ajji": "Ajji is wonderful. She gives me tea, scolds me for being thin, and always wants to see the photos first.",
+    "house": "This haveli is a photographer's dream. Old pillars, carved windows, beautiful morning light.",
+    "rain": "The rain started just after the fireworks ended. Good timing, at least for my photos.",
+    "childhood": "I grew up on the beach with my grandfather's old film camera. I wasted a lot of film on seagulls.",
+    "dream": "One day, a photo of mine on the cover of a big magazine. Maybe a tiger. Maybe a very famous wedding.",
+    "fear": "Dropping my camera in water. Or losing a memory card full of wedding photos. Nightmare.",
+    "secret": "A secret? I close my eyes in half of my own selfies. Nobody knows. Until now.",
+    "guilty": "Me? No! I was behind my camera the whole time. My photos prove where I was, minute by minute.",
+    "who": "I do not like to accuse people. But Anita was not where she says she was. Check my photos.",
+    "tea": "Coffee. Strong filter coffee. Photographers run on coffee.",
+    "joke": "Why did the photographer go to jail? He was caught framing people. Sorry. I tell that one at every wedding.",
+    "thanks": "Anytime, detective. Do you want a photo for your case file?",
+    "bye": "Bye, detective. I'll be on the stage with my camera.",
+    "compliment": "Thank you! You have a good face for photos. Serious eyes. Very detective.",
+    "sleep": "I slept at two last night, editing photos. My eyes are burning, but the party goes on.",
+    "education": "I studied commerce and hated it. I taught myself photography from library books.",
+    "rich": "Rich? I spend everything on lenses. My bank balance is smaller than my memory card.",
+    "colour": "Gold. The colour of the light just before sunset. Photographers call it the golden hour.",
+    "festival": "Christmas at home, with my grandmother's plum cake. But Diwali gives me the best photos.",
+    "pet": "We had a cat called Shutter. She sat on my camera bag every time I needed it.",
+    "language": "Konkani at home, Tulu with friends, Kannada in Mysuru, and English with clients.",
+    "friends": "My best friend Rohan shoots videos. We do weddings together. He talks, I click."
+   }
+  },
+  {
+   "id": "sundar",
+   "name": "Sundar",
+   "role": "Family driver, 58",
+   "accent": "#E8B04B",
+   "desc": "Has driven the Rao family for thirty years. A ring of keys jingles on his belt.",
+   "look": {
+    "sex": "m",
+    "age": "old",
+    "skin": "#7E4F34",
+    "hair": "short",
+    "hc": "#9A958F",
+    "outfit": "kurta",
+    "cloth": "#B9A27A",
+    "cloth2": "#7C6844",
+    "mustache": "#3A3530",
+    "accent": "#E8B04B"
+   },
+   "voice": {
+    "pitch": 0.8,
+    "rate": 0.88,
+    "gender": "male"
+   },
+   "greeting": "Namaskara, detective. I am Sundar, the driver. Ask me anything.",
+   "default": "Sorry, detective, I did not understand. Ask me about tonight.",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you during the fireworks?",
+     "q": [
+      "where were you during the fireworks",
+      "where were you at ten",
+      "where were you tonight",
+      "what's your alibi",
+      "what were you doing tonight",
+      "where were you between nine thirty and ten thirty",
+      "where were you when the necklace went missing"
+     ],
+     "a": "At the front gate, sir, watching the fireworks over the wall. All evening."
+    },
+    {
+     "id": "garage",
+     "label": "Did you go to the garage?",
+     "q": [
+      "did you go to the garage",
+      "what were you doing in the garage",
+      "joseph saw you in the garage",
+      "what did you hide",
+      "what were you carrying",
+      "what was in the box"
+     ],
+     "a": "The garage? No, no. Why would I go to the garage on Diwali night?",
+     "alt": [
+      {
+       "if": [
+        "sawSundar",
+        "C4"
+       ],
+       "a": "Alright, I will tell the truth. At quarter to ten I took two boxes of sparklers for my grandchildren and hid them in the car boot. I will pay Ajji back, I swear.",
+       "sets": "sundarConfessed"
+      }
+     ]
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see",
+      "did you see anyone in the garage"
+     ],
+     "a": "Nothing, detective. Only the fireworks.",
+     "alt": [
+      {
+       "if": [
+        "sundarConfessed"
+       ],
+       "a": "Yes. When I was in the garage, someone came in from the garden in the dark. A woman, small, in a yellow saree. She opened my car boot and pushed something inside. I hid behind the car. I was afraid she would see my sparklers.",
+       "sets": "witness"
+      }
+     ]
+    },
+    {
+     "id": "car",
+     "label": "Tell me about the car.",
+     "q": [
+      "tell me about the car",
+      "where is the car",
+      "who drives the car",
+      "are you driving anyone tonight",
+      "where are you going tonight"
+     ],
+     "a": "Ajji's old car. I keep it shining. Tonight at eleven, I must drive Anita madam to the bus stand."
+    },
+    {
+     "id": "necklace",
+     "label": "Tell me about the necklace.",
+     "q": [
+      "tell me about the necklace",
+      "what do you know about the necklace",
+      "is the necklace valuable",
+      "describe the necklace"
+     ],
+     "a": "Thirty years I have seen it on Ajji at every wedding. Green stones like peacock feathers. It is part of her."
+    },
+    {
+     "id": "anita",
+     "label": "What do you think of Anita?",
+     "q": [
+      "what about anita",
+      "tell me about anita",
+      "what do you think of anita",
+      "is anita suspicious",
+      "the jeweller",
+      "the jewellery lady"
+     ],
+     "a": "Polite lady. But she asked me three times what time we leave for the bus stand. Three times!"
+    },
+    {
+     "id": "joseph",
+     "label": "What do you think of Joseph?",
+     "q": [
+      "what about joseph",
+      "tell me about joseph",
+      "what do you think of joseph",
+      "is joseph suspicious",
+      "the photographer",
+      "what do you think of the photographer"
+     ],
+     "a": "The camera boy. Running here and there. He even photographed my car."
+    }
+   ],
+   "present": {
+    "C4": {
+     "a": "You found my note. Yes. I took two boxes of sparklers for my grandchildren and hid them in the car boot. I will pay Ajji back. I am sorry.",
+     "sets": "sundarConfessed"
+    },
+    "C7": "That red bundle is not mine! I only put the sparklers in the boot. I never touched that cloth.",
+    "C6": "Desai Jewel Works? That is the jewellery lady's shop. Anita madam.",
+    "C8": "Small prints. My feet are big, like boats. Look.",
+    "C2": "Small feet. Not mine, detective.",
+    "C3": "The camera boy's photos? I was at the gate, not in the courtyard."
+   },
+   "presentDefault": "I do not know about that, detective.",
+   "deflect": [
+    "Sorry, detective, I am only a driver. Ask me something simple.",
+    "I do not understand. Ask me about tonight?",
+    "Aiyyo, that is too difficult for me. Ask again, slowly?"
+   ],
+   "personal": {
+    "greet": "Namaskara, detective. I am only the driver, but I will help how I can.",
+    "how": "My knees hurt in the rain, and my heart is worried for Ajji. Otherwise fine.",
+    "name": "Sundar. Sundaresh, really, but for thirty years everyone calls me Sundar.",
+    "age": "Fifty-eight. My son says I must stop driving at sixty. We will see.",
+    "job": "I drive the family car. Ajji to the temple, children to school, everybody to weddings. Thirty years.",
+    "family": "My wife Gowri, two sons, one daughter, and seven grandchildren. Seven! The house is never quiet.",
+    "married": "Thirty-five years with Gowri. She still tells me how to drive.",
+    "kids": "Two sons and a daughter. One son drives a bus in Bengaluru. My daughter is a schoolteacher. I am proud.",
+    "home": "A small house near the railway station in Mysuru. I can hear every train at night.",
+    "food": "Ragi mudde with soppu saaru. And Lakshmi-amma's Diwali sweets, but my doctor must not know.",
+    "hobby": "On Sundays I wash the car and listen to old Rajkumar songs. That is my holiday.",
+    "music": "Dr. Rajkumar's songs, only. I sing them loudly in the car when Ajji is not in it.",
+    "film": "Rajkumar films. Every one. I have seen Bangarada Manushya fourteen times.",
+    "cricket": "My grandsons make me bowl to them every Sunday. I get them out, then I let them win.",
+    "wedding": "Last year I drove Meera-amma to her wedding in a car full of jasmine. The best day of my job.",
+    "ajji": "Ajji is like my elder sister. When my wife was sick, Ajji paid the hospital. I will never forget.",
+    "house": "I know every corner of this haveli. Thirty years. I can find the garage with my eyes closed.",
+    "rain": "Rain is bad for the car and good for the fields. My village people are happy tonight.",
+    "childhood": "I grew up near Mandya, in sugarcane fields. I drove a bullock cart before I ever drove a car.",
+    "dream": "To see all seven grandchildren finish school. And one last long drive to Goa, with Gowri.",
+    "fear": "Losing Ajji's trust. Without that, what am I in this house?",
+    "secret": "A secret? I am afraid of the dark. Fifty-eight years old, and I still sleep with a light on.",
+    "guilty": "Never! I have driven that necklace to fifty weddings, on Ajji's neck. I would cut off my hand first.",
+    "who": "I do not know. But the jewellery lady asked me three times what time we leave tonight. Three times.",
+    "tea": "Strong tea with lots of sugar. The doctor says no sugar. I say, then what is the point of tea?",
+    "joke": "My grandson asked: Thatha, why do you drive so slowly? I said: the road is not going anywhere.",
+    "thanks": "No need to thank me, detective. Just find Ajji's necklace.",
+    "bye": "Go safely, detective. If you need a car, you know who to ask.",
+    "compliment": "Thank you. My wife says I look like a film star. A very old film star.",
+    "sleep": "I can sleep anywhere. In the car, on a bench, standing up. A driver's gift.",
+    "education": "Fifth standard, in the village school. But I know every road in Karnataka.",
+    "rich": "Rich? With seven grandchildren? Every rupee already has a name on it.",
+    "colour": "White. Like a clean car and a clean heart.",
+    "festival": "Diwali, of course. My grandchildren love sparklers more than sweets. Every year they want more.",
+    "pet": "My brother's cow in the village. Her name is Lakshmi, like the cook. Please don't tell the cook.",
+    "language": "Kannada, properly. A little Hindi from the truck drivers, and English words like clutch and brake.",
+    "friends": "The other drivers at the temple car park. We drink tea and complain about our bosses. Not Ajji, of course."
+   }
+  },
+  {
+   "id": "anita",
+   "name": "Anita Desai",
+   "role": "Jewellery restorer, 36",
+   "accent": "#FACC15",
+   "desc": "Came this afternoon to polish the necklace for the puja. Wears a yellow silk saree.",
+   "look": {
+    "sex": "f",
+    "blush": true,
+    "skin": "#B07650",
+    "hair": "pony",
+    "hc": "#1A1210",
+    "outfit": "saree",
+    "cloth": "#D9A21E",
+    "cloth2": "#B7820F",
+    "border": "#9F1239",
+    "bindi": true,
+    "earrings": true,
+    "accent": "#FACC15"
+   },
+   "voice": {
+    "pitch": 1.12,
+    "rate": 1.04,
+    "gender": "female"
+   },
+   "greeting": "Good evening, detective. Please be quick. I have a bus to catch at eleven.",
+   "default": "I'm sorry, I didn't follow. Ask me something about tonight.",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you during the fireworks?",
+     "q": [
+      "where were you during the fireworks",
+      "where were you at ten",
+      "where were you tonight",
+      "what's your alibi",
+      "what were you doing tonight",
+      "where were you between nine thirty and ten thirty",
+      "where were you when the necklace went missing"
+     ],
+     "a": "In the courtyard with everyone, watching the fireworks. I stood right next to Ajji the whole time.",
+     "contradicts": [
+      "C3",
+      "noAnita"
+     ],
+     "contraHint": "That doesn't add up. Joseph says Anita was not at the fireworks. Find proof."
+    },
+    {
+     "id": "necklace",
+     "label": "Tell me about the necklace.",
+     "q": [
+      "tell me about the necklace",
+      "what do you know about the necklace",
+      "is the necklace valuable",
+      "describe the necklace",
+      "how much is the necklace worth"
+     ],
+     "a": "Gold, with twelve Burmese emeralds shaped like peacock feathers. A hundred and fifty years old. I polished it this afternoon. Worth forty lakh, at least."
+    },
+    {
+     "id": "money",
+     "label": "Is your shop doing well?",
+     "q": [
+      "is your shop doing well",
+      "do you need money",
+      "do you have debts",
+      "are you in debt",
+      "how is business",
+      "who is r gold",
+      "do you owe money"
+     ],
+     "a": "My shop is doing very well, thank you. Why does everyone ask me about money tonight?"
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see"
+     ],
+     "a": "Nothing strange. Fireworks, smoke, and that driver creeping around near the garage."
+    },
+    {
+     "id": "leaving",
+     "label": "How are you going home tonight?",
+     "q": [
+      "how are you going home",
+      "when are you leaving",
+      "where are you going tonight",
+      "are you leaving tonight",
+      "how will you get to the bus stand"
+     ],
+     "a": "Sundar is driving me to the bus stand at eleven. I take the night bus to Bengaluru. Business."
+    },
+    {
+     "id": "phone",
+     "label": "Where is your phone?",
+     "q": [
+      "where is your phone",
+      "can i see your phone",
+      "do you have your phone",
+      "did you lose your phone"
+     ],
+     "a": "In my handbag. Or... I must have left it somewhere. Why?"
+    },
+    {
+     "id": "sundar",
+     "label": "What do you think of Sundar?",
+     "q": [
+      "what about sundar",
+      "tell me about sundar",
+      "what do you think of sundar",
+      "is sundar suspicious",
+      "what do you think of the driver",
+      "the driver"
+     ],
+     "a": "The driver? He was sneaking around the garage all evening. Ask him what he was hiding."
+    },
+    {
+     "id": "joseph",
+     "label": "What do you think of Joseph?",
+     "q": [
+      "what about joseph",
+      "tell me about joseph",
+      "what do you think of joseph",
+      "is joseph suspicious",
+      "the photographer",
+      "what do you think of the photographer"
+     ],
+     "a": "The photographer? Always pointing his camera in people's faces. Very rude."
+    }
+   ],
+   "present": {
+    "C3": {
+     "a": "Fine. I was not at the fireworks. I stepped away to call my mother. Alone. That is not a crime.",
+     "sets": "anitaLied"
+    },
+    "C6": {
+     "a": "That is... my phone. R. Gold is a customer. A normal customer. Give it back, please.",
+     "sets": "phoneIsAnita"
+    },
+    "C5": "My kit. I must have left the cloth somewhere. Jewellers lose cloths all the time.",
+    "C7": "A red cloth? Every jeweller has one. And that is the driver's car, not mine.",
+    "C1": "Rouge is in every jeweller's kit in Mysuru.",
+    "C8": "Half the women here wear sandals, detective.",
+    "C2": "Small feet? So do half the women at this party.",
+    "C4": "The driver stole sparklers? There, you see. He is a thief."
+   },
+   "presentDefault": "I don't see what that has to do with me.",
+   "deflect": [
+    "I'm sorry, I don't follow. Ask me about tonight, or about the necklace.",
+    "That's an odd question, detective. Try another.",
+    "I'm not sure what you mean. Can you ask it differently?"
+   ],
+   "personal": {
+    "greet": "Good evening, detective. What a terrible night for Ajji.",
+    "how": "Upset, honestly. I polished that necklace with my own hands this afternoon.",
+    "name": "Anita Desai. I run Desai Jewel Works, near the Devaraja Market.",
+    "age": "Thirty-six. Old enough to know jewellery, young enough to still love it.",
+    "job": "I restore old jewellery. Cleaning, repairs, re-setting stones. Old families trust me with their treasures.",
+    "family": "My father started our shop forty years ago. He passed away two years ago. Now it is only me and my mother.",
+    "married": "No. My shop is my marriage. Long hours, very demanding.",
+    "kids": "No children. My little nephew calls me Gold Aunty. I like that.",
+    "home": "I live above the shop, near the market. Every morning the flower sellers wake me up.",
+    "food": "Masala dosa from Mylari. I could eat it every day.",
+    "hobby": "I sketch jewellery designs. Peacocks, mostly. Today I could not stop looking at the real one.",
+    "music": "Ghazals. Soft, sad and beautiful. They help me concentrate when I work.",
+    "film": "Old Hindi films full of jewellery. I watch the necklaces more than the actors.",
+    "cricket": "Not really. My father loved it. I only remember him shouting at the television.",
+    "wedding": "I wasn't at Meera's wedding. I only know the family through the necklace.",
+    "ajji": "Ajji is very kind. She trusted my father for years, and now she trusts me.",
+    "house": "Old houses like this are full of old gold. Every cupboard has a story.",
+    "rain": "I hate the rain. It ruins silk and turns the streets to mud.",
+    "childhood": "I grew up in my father's shop, sorting tiny stones on a white cloth. Rubies in one pile, emeralds in another.",
+    "dream": "To make Desai Jewel Works famous. My father's name on a big shop in Bengaluru.",
+    "fear": "Losing my father's shop. It is all I have left of him.",
+    "secret": "A jeweller keeps everyone's secrets, detective. That is the job.",
+    "guilty": "Of course not. I am a professional. Do you know what that would do to my name?",
+    "who": "If I were you, I would ask the driver what he was doing in the garage all evening.",
+    "tea": "Green tea, no sugar. Coffee makes my hands shake, and I work with very small stones.",
+    "joke": "How does a jeweller say sorry? She sends a ring. Not funny tonight, I know.",
+    "thanks": "You are welcome. I hope you find it soon. I really do.",
+    "bye": "Goodbye, detective. I must catch my bus soon.",
+    "compliment": "Thank you. This saree is Mysuru silk. My mother chose it.",
+    "sleep": "Tired, yes. I will sleep on the night bus to Bengaluru.",
+    "education": "I studied gemology in Mumbai. Two years of looking at stones under a microscope.",
+    "rich": "Everyone thinks jewellers are rich. We hold other people's gold, not our own.",
+    "colour": "Emerald green. Rich and deep, like the peacock necklace.",
+    "festival": "Diwali. Our busiest season. Everyone wants their gold to shine for the Lakshmi puja.",
+    "pet": "No pets. Cats knock things off tables, and my tables are covered in diamonds.",
+    "language": "Gujarati at home, Kannada in the market, English and Hindi for customers.",
+    "friends": "Not many, these days. Work keeps me busy. My oldest friend lives in Bengaluru."
+   }
+  }
+ ],
+ "solution": {
+  "culprit": "anita",
+  "proof": [
+   "C1",
+   "C3",
+   "C5",
+   "C6",
+   "C7",
+   "C8"
+  ],
+  "caught": [
+   "anitaLied",
+   "sundarConfessed",
+   "phoneIsAnita"
+  ],
+  "gotcha": [
+   "anitaLied",
+   "phoneIsAnita"
+  ],
+  "reveal": [
+   {
+    "who": "narrator",
+    "text": "Anita's hands begin to shake. Out in the courtyard, the last sparkler fizzles out."
+   },
+   {
+    "who": "anita",
+    "text": "Yes. It was me. My shop is drowning in debt. A buyer in Bengaluru offered me forty lakh. I told myself nobody would ever know."
+   },
+   {
+    "who": "anita",
+    "text": "During the fireworks I took the necklace and climbed out through the window. I wrapped it in my polishing cloth and hid it in the car boot. Sundar was driving me to the bus stand at eleven. I would take it out there."
+   },
+   {
+    "who": "ajji",
+    "text": "Anita, you polished it so lovingly this afternoon. You should have come to me with your troubles."
+   },
+   {
+    "who": "narrator",
+    "text": "The Peacock Necklace is found in the boot, safe in its red cloth. Sundar returns the sparklers, and Ajji gives them straight back to him, for his grandchildren."
+   },
+   {
+    "who": "narrator",
+    "text": "Case closed. The peacock shines again."
+   }
+  ],
+  "wrong": {
+   "joseph": "Joseph took a photo from the stage every minute. He never left his camera.",
+   "sundar": "Sundar only took sparklers for his grandchildren, and he saw someone else open the boot. Look again at who lied about the fireworks."
+  },
+  "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them."
+ }
+}

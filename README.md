@@ -1,0 +1,223 @@
+<div align="center">
+
+<img src="docs/banner.svg" alt="Sound of the Crime: an audio detective mystery you can play with your eyes closed" width="100%">
+
+<br>
+
+**Explore by listening. Question suspects with your own voice. Catch the lie.**
+
+<br>
+
+![Game for Good 2026](https://img.shields.io/badge/Game_for_Good-2026-f97316?style=for-the-badge)
+![PS02 AccessQuest](https://img.shields.io/badge/PS02-AccessQuest-e11d48?style=for-the-badge)
+![Intel OpenVINO](https://img.shields.io/badge/Intel-OpenVINO_GenAI-0071C5?style=for-the-badge&logo=intel&logoColor=white)
+
+![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square&logo=threedotjs)
+![Vanilla JS](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-server-3776AB?style=flat-square&logo=python&logoColor=white)
+![Web Audio](https://img.shields.io/badge/Web_Audio-HRTF_3D_sound-8b5cf6?style=flat-square)
+![Offline](https://img.shields.io/badge/runs-100%25_offline-22c55e?style=flat-square)
+![Blind accessible](https://img.shields.io/badge/playable-eyes_closed-ffb347?style=flat-square)
+
+[How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
+
+</div>
+
+---
+
+## 🔎 What is it?
+
+Something precious has vanished from the **Rao Haveli in Mysuru** on a festival night. You are the detective.
+
+You explore four rooms through **3D sound**, collect **eight clues**, interrogate **three suspects out loud**, catch a lie with evidence, and name the thief with proof.
+
+- **Built for blind and low-vision players.** Every screen, choice and clue is narrated. You can finish the whole game with your eyes closed.
+- **Also built for players who cannot hear.** Every line is captioned, and every sound shows a visual pulse on the sound radar.
+- **Ask anything.** Hold <kbd>Space</kbd> and ask a question in your own words. Whisper and BGE on Intel OpenVINO run on your own PC and pick the right answer.
+- **Suspects stay in character.** Ask about their family, their food or cricket, and they answer as themselves (37 personal topics each).
+
+<div align="center">
+<img src="docs/screenshots/veena-music.png" alt="The Music Room in The Missing Veena: a 3D haveli room with a grandfather clock, an empty veena stand and a rattling window, with the goal panel and narrator caption" width="90%">
+</div>
+
+## 🗂️ Three cases
+
+Pick a detective, then open a case file. Each case has its own story, three suspects, eight clues, a lie to catch and a culprit. Each also has its own **dressed 3D haveli**. Progress and star ratings are saved separately for each case.
+
+| | Case | Night | Suspects | The haveli looks like |
+|:-:|---|---|---|---|
+| 1 | 🎻 **The Missing Veena** | A wedding sangeet | Pandit Raghavan · Vikram Rao · Lakshmi | Monsoon rain, lanterns, a maroon wedding car |
+| 2 | 🦚 **The Peacock Necklace** | Diwali | Joseph D'Souza · Sundar · Anita Desai | Rangoli, diyas, paper kandils, fairy lights and slow fireworks in the window |
+| 3 | ⚔️ **The Dasara Sword** | Ayudha Puja | Prakash Hegde · Babu · Manoj Pillai | A heavy storm, Mysuru-palace bulb outlines, mango-leaf torans, marigolds and brass lamps |
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/cases.png" alt="Case Files screen with three case cards"><br><sub><b>Case Files</b>: choose one of three mysteries</sub></td>
+    <td width="50%"><img src="docs/screenshots/talk.png" alt="Interrogating Manoj Pillai, the sound technician"><br><sub><b>Interrogation</b>: speak, type, or pick a numbered question</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/necklace-courtyard.png" alt="Diwali Courtyard with rangoli and lamps"><br><sub><b>The Peacock Necklace</b>: Diwali Courtyard</sub></td>
+    <td><img src="docs/screenshots/sword-courtyard.png" alt="Dasara Courtyard lit with palace bulb outlines in the rain"><br><sub><b>The Dasara Sword</b>: Dasara Courtyard</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/necklace-music.png" alt="Music Room dressed for Diwali"><br><sub><b>The Peacock Necklace</b>: Music Room</sub></td>
+    <td><img src="docs/screenshots/sword-music.png" alt="Music Room dressed for Ayudha Puja"><br><sub><b>The Dasara Sword</b>: Music Room</sub></td>
+  </tr>
+</table>
+
+## 🚀 How to run
+
+> Windows, Python 3 and a modern browser. Use headphones for the 3D sound.
+
+```bat
+setup.bat      :: first time only: creates .venv, installs OpenVINO GenAI, downloads the two models (~400 MB)
+start.bat      :: starts the server on http://127.0.0.1:8770 and opens the game
+```
+
+| Option | What it does |
+|---|---|
+| `start.bat --device GPU` | Run the AI on another OpenVINO device (CPU, GPU, NPU) |
+| `start.bat --port 8770` | Choose the port |
+| `start.bat --no-browser` | Don't open a browser tab |
+| `start.bat --no-ai` | Skip the models. Typed and numbered questions still work |
+
+## 🎮 How to play
+
+| Where | Keys | What happens |
+|---|---|---|
+| Room | <kbd>←</kbd> <kbd>→</kbd> | Turn toward a sound. The focused sound gets louder and its name is read out |
+| Room | <kbd>Enter</kbd> | Examine it. Clues fly into your notebook |
+| Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Hint · Accuse |
+| Interrogation | hold <kbd>Space</kbd> | Ask any question out loud (Whisper on OpenVINO) |
+| Interrogation | type, or <kbd>1</kbd>–<kbd>8</kbd> | Type a question, or pick a listed one |
+| Interrogation | <kbd>E</kbd> then a number | Show a clue to the suspect |
+| Case Files | <kbd>1</kbd>–<kbd>3</kbd>, <kbd>Enter</kbd> | Pick a case and open it |
+
+The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
+
+## 🧠 On-device AI (Intel® OpenVINO™ GenAI)
+
+```mermaid
+flowchart LR
+    A([🎙️ Player's voice]) --> B[Whisper base<br/><i>speech → text</i>]
+    T([⌨️ Typed question]) --> C
+    B --> C[BGE base embeddings<br/><i>text → closest question</i>]
+    C -->|confident| D[✅ Pre-written answer<br/>in character]
+    C -->|off-topic| E[🙅 Polite refusal +<br/>“Did you mean…”]
+    D --> F([🔊 Narrated + captioned])
+    E --> F
+```
+
+- **Speech recognition:** `OpenVINO/whisper-base-fp16-ov` through `openvino_genai.WhisperPipeline`.
+- **Question understanding:** `OpenVINO/bge-base-en-v1.5-fp16-ov` through `openvino_genai.TextEmbeddingPipeline`. The player can word a question any way. Cosine similarity matches it to the closest question in that suspect's list, and a confidence threshold decides whether to answer.
+- **Why the answers are pre-written:** the AI only decides *which* answer fits. A suspect can never invent a clue or contradict the mystery, so every case stays fair and the demo never breaks.
+- **Fallbacks:** if the models are missing or still loading, typed questions use keyword matching and every question is also a numbered button. The game can always be finished.
+- **AI panel** (top right): device picker, model names, live latency of the last transcription and match, and a benchmark across every OpenVINO device. Results are saved to `results/`.
+
+### Measured on the development laptop
+
+AMD Ryzen 5 8645HS, OpenVINO 2026.5.1:
+
+| Device | Whisper, 3 s of speech | Question match |
+|---|:-:|:-:|
+| CPU | **203 ms** | **15 ms** |
+| NVIDIA RTX 3050 (GPU.0) | not supported by the OpenVINO GPU plugin | |
+| Radeon 760M (GPU.1) | not supported by the OpenVINO GPU plugin | |
+
+The OpenVINO GPU plugin targets Intel graphics, so on an Intel PC the GPU (and NPU, where present) can be selected from the AI panel.
+
+Question matching on reworded questions:
+
+| Player says | Matched to | Score |
+|---|---|:-:|
+| "do you have any gambling problems" | *money* | 0.83 |
+| "what colour is your shirt" | *clothes* | 0.83 |
+| "who is the prime minister" | refused | 0.51 |
+
+## ♿ Accessibility
+
+| For | What the game does |
+|---|---|
+| 🦯 **Blind and low-vision players** | Narration of every screen · 3D HRTF positional sound · sound names read out on focus · numbered choices everywhere |
+| 🧏 **Deaf and hard-of-hearing players** | Captions for every line · sound radar with pulse rings for every sound · large, high-contrast text |
+| 🧩 **Cognitive comfort** | No timers and no game over · a wrong accusation gets a gentle explanation and you carry on · hints that know what you have already found |
+| 🎛️ **Settings** | Narrator voice · captions · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) |
+| ⌨️ **Input** | Keyboard only, mouse only, or voice · visible focus rings |
+
+## 📊 Measurable results
+
+The end screen and the saved stats record, for each case:
+
+- clues found (out of 8)
+- questions asked by voice, typed or picked from the list
+- hints used
+- wrong accusations
+- case time
+- a 1–3 star rank
+
+## 🏗️ How it fits together
+
+```mermaid
+flowchart TB
+    subgraph Browser["🌐 Browser (web/)"]
+        UI[index.html<br/>UI · narration · Web Audio 3D sound · portraits]
+        S3D[scene3d.js<br/>three.js haveli rooms<br/>themed for each case]
+        CASES[(cases.json<br/>case.json · case_necklace.json · case_sword.json)]
+        UI --> S3D
+        CASES --> UI
+    end
+    subgraph Server["🐍 Local Python server (server.py)"]
+        API[/api/stt · /api/match · /api/ai<br/>/api/device · /api/benchmark/]
+        AI[ai.py<br/>OpenVINO GenAI engine]
+        USERS[users.py<br/>local accounts]
+    end
+    UI <-->|HTTP on 127.0.0.1| API
+    API --> AI
+    API --> USERS
+    CASES --> AI
+```
+
+## 📁 Project structure
+
+```text
+SoundOfCrime/
+├── server.py              Local web server, accounts and AI endpoints
+├── ai.py                  OpenVINO GenAI engine: Whisper + embeddings, device switching, benchmark
+├── users.py               Local accounts (PBKDF2-SHA256 password hashes) in data/users.json
+├── download_models.py     Downloads the two pre-converted OpenVINO models from Hugging Face
+├── setup.bat / start.bat  One-click setup and launch
+├── requirements.txt
+├── docs/                  README banner and screenshots
+└── web/
+    ├── index.html         The whole game: UI, procedural 3D audio, narration, portraits
+    ├── scene3d.js         Real-time 3D haveli rooms with per-case festival dressing
+    ├── cases.json         The list of case files, in order
+    ├── case.json          Case 1: rooms, sounds, clues, suspects, answers, 37 small-talk topics, solution
+    ├── case_necklace.json Case 2 (same format; reuses case 1's detectives and small talk)
+    ├── case_sword.json    Case 3
+    └── vendor/three/      three.js r187 (MIT licence), so the game runs fully offline
+```
+
+Every sound is generated live with the Web Audio API, and every prop and character is drawn in code, so the game has **no downloaded art or audio files**. Narration uses the voices built into Windows, through the browser.
+
+### Adding a new case
+
+1. Copy `web/case_necklace.json` and edit the story, clues, suspects and solution.
+2. Add the file name to `web/cases.json`.
+3. Keep suspect ids unique across all cases.
+
+The game, the hint system and the AI question bank pick the new case up automatically.
+
+## 🔒 Privacy
+
+- Speech is processed in memory on this PC. It is never recorded, saved or sent anywhere.
+- Accounts and progress stay in `data/` on this PC.
+- The game makes no network calls outside `127.0.0.1`.
+
+---
+
+<div align="center">
+<sub>Made for <b>Game for Good 2026</b> (CMRIT AI&amp;DS × Intel), problem statement <b>PS02 AccessQuest</b>.</sub>
+</div>

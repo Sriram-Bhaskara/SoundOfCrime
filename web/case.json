@@ -1,0 +1,1329 @@
+{
+ "id": "veena",
+ "num": 1,
+ "title": "The Missing Veena",
+ "blurb": "A 200-year-old veena vanishes during a wedding party.",
+ "place": "Rao Haveli, Mysuru",
+ "time": "The night of Meera's sangeet, 10:40 PM",
+ "endLine": "solved The Missing Veena. Saraswati's Voice sings again.",
+ "intro": [
+  {
+   "who": "narrator",
+   "text": "Mysuru. A rainy night. The Rao Haveli is full of music, lights and two hundred wedding guests."
+  },
+  {
+   "who": "ajji",
+   "text": "Detective, thank you for coming. I am Kamala Rao. Everyone calls me Ajji."
+  },
+  {
+   "who": "ajji",
+   "text": "Our family veena, Saraswati's Voice, is gone. It is two hundred years old. My husband played it on our wedding day."
+  },
+  {
+   "who": "ajji",
+   "text": "At half past nine I polished it with sandalwood oil, like every evening, and locked the music room. At half past ten, it had vanished."
+  },
+  {
+   "who": "ajji",
+   "text": "Three people were near the music room tonight. Please, find out who took it before the wedding tomorrow."
+  },
+  {
+   "who": "narrator",
+   "text": "Explore the rooms by listening. Question the suspects. When you are sure, make your accusation."
+  }
+ ],
+ "ajji": {
+  "name": "Ajji (Kamala Rao)",
+  "voice": {
+   "pitch": 0.9,
+   "rate": 0.85,
+   "gender": "female"
+  }
+ },
+ "detectives": [
+  {
+   "id": "kavya",
+   "name": "Inspector Kavya Iyer",
+   "title": "The Listener",
+   "desc": "She can tell where a sound comes from with her eyes closed. Her hints point you toward sounds you haven't checked yet.",
+   "accent": "#F97316",
+   "voice": {
+    "pitch": 1.08,
+    "rate": 0.98,
+    "gender": "female"
+   },
+   "hint": "sound"
+  },
+  {
+   "id": "arjun",
+   "name": "Detective Arjun Menon",
+   "title": "The Logician",
+   "desc": "Facts first, feelings later. His hints connect clues you have found to what suspects told you.",
+   "accent": "#38BDF8",
+   "voice": {
+    "pitch": 0.95,
+    "rate": 1,
+    "gender": "male"
+   },
+   "hint": "logic"
+  },
+  {
+   "id": "iqbal",
+   "name": "Professor Iqbal Siddiqui",
+   "title": "The Veteran",
+   "desc": "Forty years of cases and never in a hurry. Calm, slow narration and gentle encouragement.",
+   "accent": "#E8B04B",
+   "voice": {
+    "pitch": 0.82,
+    "rate": 0.86,
+    "gender": "male"
+   },
+   "hint": "calm"
+  }
+ ],
+ "clues": {
+  "C1": {
+   "name": "Maroon silk thread",
+   "room": "music",
+   "text": "A thread of maroon silk is caught on the window latch. Someone climbed through here wearing silk."
+  },
+  "C2": {
+   "name": "Wet footprints",
+   "room": "music",
+   "text": "Wet, muddy shoe prints go from the window to the empty veena stand and back. Big prints, a man's shoes."
+  },
+  "C3": {
+   "name": "Wedding video",
+   "room": "courtyard",
+   "text": "The videographer's camera shows Pandit Raghavan singing on stage, without a break, from nine until quarter to eleven."
+  },
+  "C4": {
+   "name": "Cancelled fireworks",
+   "room": "courtyard",
+   "text": "A soaked box of fireworks, never lit. A note says: Fireworks cancelled, rain at 10 PM. There were no fireworks tonight."
+  },
+  "C5": {
+   "name": "Laddoo note",
+   "room": "kitchen",
+   "text": "An empty sweet tray with a note: Forty laddoos for the staff children at the gate. Sorry, Ajji. L."
+  },
+  "C6": {
+   "name": "Buzzing phone",
+   "room": "garden",
+   "text": "A phone buzzing in the flower bed. A message from Kumar Finance: Last warning. Bring the instrument tonight. The lock screen shows a red motorbike."
+  },
+  "C7": {
+   "name": "Sandalwood blanket",
+   "room": "garden",
+   "text": "Vikram's car boot is open. Inside, a wet blanket smells strongly of sandalwood oil, the oil Ajji polishes the veena with."
+  },
+  "C8": {
+   "name": "Garden trail",
+   "room": "garden",
+   "text": "Muddy footprints lead from the music room window, through the rain, straight to the garage."
+  }
+ },
+ "rooms": [
+  {
+   "id": "music",
+   "name": "Music Room",
+   "short": "Where the veena was kept",
+   "desc": "Rain beats on a window. An old clock ticks. The veena stand is empty.",
+   "ambient": [
+    "rain",
+    "clock"
+   ],
+   "palette": [
+    "#2A1B3D",
+    "#5B2A4E"
+   ],
+   "spots": [
+    {
+     "id": "clock",
+     "name": "Grandfather clock",
+     "pos": -0.75,
+     "sound": "clock",
+     "text": "An old grandfather clock. It ticks loudly. Twenty to eleven."
+    },
+    {
+     "id": "stand",
+     "name": "Empty veena stand",
+     "pos": 0,
+     "sound": "drip",
+     "clue": "C2"
+    },
+    {
+     "id": "window",
+     "name": "Rattling window",
+     "pos": 0.75,
+     "sound": "window",
+     "clue": "C1"
+    }
+   ]
+  },
+  {
+   "id": "courtyard",
+   "name": "Wedding Courtyard",
+   "short": "Music, guests and a stage",
+   "desc": "Wedding music plays under a canopy. Guests chatter. Water drips everywhere.",
+   "ambient": [
+    "crowd",
+    "rainSoft"
+   ],
+   "palette": [
+    "#3B1E12",
+    "#7A3B12"
+   ],
+   "spots": [
+    {
+     "id": "stage",
+     "name": "Music stage",
+     "pos": -0.7,
+     "sound": "nadaswaram",
+     "clue": "C3"
+    },
+    {
+     "id": "fountain",
+     "name": "Stone fountain",
+     "pos": 0.05,
+     "sound": "fountain",
+     "text": "A stone fountain full of marigold petals and wishing coins. Nothing useful here."
+    },
+    {
+     "id": "fireworks",
+     "name": "Soggy cardboard box",
+     "pos": 0.75,
+     "sound": "drip",
+     "clue": "C4"
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "short": "Food for two hundred guests",
+   "desc": "Pots bubble and oil sizzles. A back door creaks in the wind.",
+   "ambient": [
+    "sizzle"
+   ],
+   "palette": [
+    "#2B2310",
+    "#6B4E14"
+   ],
+   "spots": [
+    {
+     "id": "stove",
+     "name": "Bubbling stove",
+     "pos": -0.7,
+     "sound": "bubble",
+     "text": "A huge pot of sambar, bubbling away. It smells wonderful, but it is not a clue."
+    },
+    {
+     "id": "tray",
+     "name": "Clattering tray",
+     "pos": 0.1,
+     "sound": "clink",
+     "clue": "C5"
+    },
+    {
+     "id": "door",
+     "name": "Creaking back door",
+     "pos": 0.8,
+     "sound": "creak",
+     "text": "The back door opens onto the garden. It is the only way to the gate without crossing the courtyard."
+    }
+   ]
+  },
+  {
+   "id": "garden",
+   "name": "Garden & Garage",
+   "short": "Rain, frogs and a garage",
+   "desc": "Rain in the leaves. Frogs croak. Something is buzzing in the flowers.",
+   "ambient": [
+    "rain",
+    "frogs"
+   ],
+   "palette": [
+    "#0F2A22",
+    "#1F5641"
+   ],
+   "spots": [
+    {
+     "id": "flowers",
+     "name": "Buzzing flower bed",
+     "pos": -0.75,
+     "sound": "buzz",
+     "clue": "C6"
+    },
+    {
+     "id": "path",
+     "name": "Muddy path",
+     "pos": 0,
+     "sound": "squelch",
+     "clue": "C8"
+    },
+    {
+     "id": "garage",
+     "name": "Garage",
+     "pos": 0.75,
+     "sound": "metal",
+     "clue": "C7"
+    }
+   ]
+  }
+ ],
+ "suspects": [
+  {
+   "id": "raghavan",
+   "name": "Pandit Raghavan",
+   "role": "Music teacher, 68",
+   "accent": "#E8B04B",
+   "desc": "Taught three generations of the family on the veena. Wears white cotton.",
+   "voice": {
+    "pitch": 0.75,
+    "rate": 0.82,
+    "gender": "male"
+   },
+   "greeting": "Namaste, detective. Ask me anything. I have nothing to hide.",
+   "default": "I am sorry, detective, I do not understand. Ask me something about tonight.",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you at ten o'clock?",
+     "q": [
+      "where were you at ten",
+      "where were you tonight",
+      "what were you doing at ten o'clock",
+      "where were you when the veena went missing",
+      "what's your alibi",
+      "where were you between nine thirty and ten thirty"
+     ],
+     "a": "On the stage in the courtyard, singing with the musicians, from nine until quarter to eleven. The video man filmed every song."
+    },
+    {
+     "id": "veena",
+     "label": "Tell me about the veena.",
+     "q": [
+      "tell me about the veena",
+      "what do you know about the veena",
+      "is the veena valuable",
+      "describe the instrument",
+      "why is the veena special"
+     ],
+     "a": "Saraswati's Voice. Two hundred years old. I taught Meera's mother on it. Every note I know lives in that wood."
+    },
+    {
+     "id": "motive",
+     "label": "Did you want the veena for yourself?",
+     "q": [
+      "did you want the veena",
+      "were you promised the veena",
+      "do you want to own it",
+      "why would you steal it",
+      "were you angry about the veena"
+     ],
+     "a": "Yes. Kamala's husband promised it to me before he died, and she said no. It hurt me. But I would never steal from this family."
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see"
+     ],
+     "a": "From the stage I can see the corridor. At about twenty past ten, Lakshmi hurried past with a big cloth bundle. Odd, at a wedding.",
+     "sets": "heardBundle"
+    },
+    {
+     "id": "fireworks",
+     "label": "Did you see the fireworks?",
+     "q": [
+      "did you see the fireworks",
+      "were there fireworks",
+      "when were the fireworks",
+      "tell me about the fireworks"
+     ],
+     "a": "Fireworks? There were none. At ten o'clock the man on the microphone said the rain had cancelled them.",
+     "sets": "noFireworks"
+    },
+    {
+     "id": "vikram",
+     "label": "What do you think of Vikram?",
+     "q": [
+      "what about vikram",
+      "tell me about vikram",
+      "what do you think of vikram",
+      "is vikram suspicious",
+      "the cousin"
+     ],
+     "a": "Charming boy. But lately he asks everyone for money. He even asked me, a poor music teacher."
+    },
+    {
+     "id": "lakshmi",
+     "label": "What do you think of Lakshmi?",
+     "q": [
+      "what about lakshmi",
+      "tell me about lakshmi",
+      "what do you think of the cook",
+      "is lakshmi honest",
+      "the caterer"
+     ],
+     "a": "She has cooked for this family for twenty years. A kind woman. I cannot imagine her stealing."
+    }
+   ],
+   "present": {
+    "C3": "You see? I was singing the whole time. Ask the video man.",
+    "C1": "Maroon silk? Detective, I only ever wear white cotton.",
+    "C2": "Big shoes, muddy shoes. I have not stepped out of the courtyard all night.",
+    "C4": "Yes, the fireworks were cancelled at ten. I told you.",
+    "C6": "A red motorbike? Vikram rides a red motorbike. Everyone knows that."
+   },
+   "presentDefault": "I do not know anything about that, detective.",
+   "personal": {
+    "greet": "Namaskara, detective. Sit, sit. These old knees prefer company to standing.",
+    "how": "Tired, and worried. That veena is like a grandchild to me. But I am glad someone is finally looking for it.",
+    "name": "Raghavan. Pandit Raghavan. The children call me Panditji, the parents call me Sir, and Kamala calls me stubborn.",
+    "age": "Sixty-eight. My voice is younger than my knees, thankfully.",
+    "job": "I teach Carnatic music, veena and voice. Fifty years now, in this very house and in a small room near Chamundi Hill.",
+    "family": "My wife Saroja passed away six years ago. My students are my family now. Some of them are grandparents themselves!",
+    "married": "I was married forty years to Saroja. She sang better than me, but never told anyone. Now it is only me and my tanpura.",
+    "kids": "One son, Mohan. An engineer in Bengaluru. He thinks music cannot pay the electricity bill. He is not entirely wrong.",
+    "home": "I live in Mysuru, near the old palace road. Small house, big jasmine plant. I walk here every week for lessons.",
+    "food": "Tonight? Bisi bele bath and two pieces of Mysore pak. Lakshmi's cooking. My doctor would not approve.",
+    "hobby": "Music, music, and when I am tired of music, more music. Also the newspaper crossword. In ink, never pencil.",
+    "music": "Thyagaraja, always. Give me one good kriti and a quiet evening, and I need nothing else.",
+    "film": "Films? The last one I saw in a theatre had no colour. Saroja loved the old Kannada films. I went for her.",
+    "cricket": "I listen on the radio. Watching makes me too nervous. A good spinner is like a good singer: all control, no hurry.",
+    "wedding": "A beautiful wedding. Meera was my student when she was six. Tonight I sang for her. That is a teacher's reward.",
+    "ajji": "Kamala? I have known her forty years. Sharp as a veena string. We argue about everything, and I would trust her with my life.",
+    "house": "This haveli sings better than any concert hall in Mysuru. Old wood and stone, they sing back to you.",
+    "rain": "Rain is good for the voice and bad for the knees. Tonight it was bad for the fireworks too.",
+    "childhood": "I grew up in a village near Mandya. My grandfather taught me my first song under a mango tree. I still remember those mangoes.",
+    "dream": "To hear that veena played again, at Meera's first child's naming ceremony. That is all an old man wants.",
+    "fear": "Forgetting. Forgetting songs, forgetting faces. Music is how I hold on.",
+    "secret": "A secret? Hmm. I cannot read Western sheet music. Fifty years of teaching, and I still learn everything by ear. Don't tell my students.",
+    "guilty": "No, detective. I wanted that veena, yes. But wanting is not taking. Ask the video man. I was singing all night.",
+    "who": "I will not accuse anyone without proof. But listen carefully to who keeps changing their story.",
+    "tea": "Filter coffee. Strong, with a little extra sugar. Tea is for people who are in a hurry.",
+    "joke": "A student once asked why the veena has so many strings. I said, so that when you break one, you have plenty left to practise on. He did not laugh either.",
+    "thanks": "Thank you, detective. Bring Saraswati's Voice home.",
+    "bye": "Go well, detective. I will be near the stage if you need me.",
+    "compliment": "You are kind. Saroja ironed my shirts like this. I still do it her way.",
+    "sleep": "At my age I sleep at nine and wake at four to practise. Tonight is a long night for these old bones.",
+    "education": "Twelve years with my guru in Thanjavur. A school of patience, mostly.",
+    "rich": "Rich? I am a music teacher, detective. Rich in students, poor in everything else.",
+    "colour": "White. Like cotton, like jasmine, like a clean page of music. Easy to stain, so you learn to be careful.",
+    "festival": "Dasara. All of Mysuru glows, and for nine nights there is music in every street. Nothing is more beautiful.",
+    "pet": "A neighbourhood cat visits me every morning during practice. She only comes for the high notes. A true critic.",
+    "language": "Kannada at home, Tamil from my guru, Sanskrit for the songs, and enough English to argue with my son.",
+    "friends": "Most of my friends are in old photographs now. Kamala is the oldest one left. And my students, of course."
+   },
+   "deflect": [
+    "Hmm. That question is beyond an old music teacher. Ask me about tonight, or about myself.",
+    "Forgive me, I do not follow. My ears are better with music than with riddles.",
+    "Detective, I am not sure how to answer that. Perhaps ask it another way?"
+   ],
+   "look": {
+    "sex": "m",
+    "age": "old",
+    "skin": "#8A583C",
+    "hair": "bald",
+    "hc": "#F1F0EE",
+    "outfit": "shawl",
+    "cloth": "#F3EFE6",
+    "cloth2": "#D9A441",
+    "mustache": "#F1F0EE",
+    "glasses": true,
+    "accent": "#E8B04B"
+   }
+  },
+  {
+   "id": "vikram",
+   "name": "Vikram Rao",
+   "role": "Ajji's grandson, 30",
+   "accent": "#F43F5E",
+   "desc": "The bride's cousin. Smooth talker. Wears a maroon silk kurta.",
+   "voice": {
+    "pitch": 1.05,
+    "rate": 1.12,
+    "gender": "male"
+   },
+   "greeting": "Detective! Big case, huh? Make it quick, I have a party to get back to.",
+   "default": "What? I didn't catch that. Ask me something sensible.",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you at ten o'clock?",
+     "q": [
+      "where were you at ten",
+      "where were you tonight",
+      "what were you doing at ten o'clock",
+      "where were you when the veena went missing",
+      "what's your alibi",
+      "where were you between nine thirty and ten thirty"
+     ],
+     "a": "Up on the terrace, from quarter to ten until half past ten, watching the fireworks. Beautiful colours. You should have seen them.",
+     "contradicts": [
+      "C4",
+      "noFireworks"
+     ],
+     "contraHint": "That doesn't add up. Someone told you there were no fireworks tonight. Find proof."
+    },
+    {
+     "id": "veena",
+     "label": "Tell me about the veena.",
+     "q": [
+      "tell me about the veena",
+      "what do you know about the veena",
+      "is the veena valuable",
+      "describe the instrument",
+      "how much is the veena worth"
+     ],
+     "a": "Old wooden thing. Ajji loves it more than her grandchildren. Ha, I'm joking. Mostly."
+    },
+    {
+     "id": "money",
+     "label": "Do you owe anyone money?",
+     "q": [
+      "do you owe money",
+      "do you have debts",
+      "are you in debt",
+      "do you gamble",
+      "do you need money",
+      "are you having money problems",
+      "who is kumar finance"
+     ],
+     "a": "Debts? Who told you that? I am doing fine. Business is... fine."
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see"
+     ],
+     "a": "From the terrace? Just the fireworks. And the rain, at the end."
+    },
+    {
+     "id": "clothes",
+     "label": "What are you wearing tonight?",
+     "q": [
+      "what are you wearing",
+      "tell me about your kurta",
+      "what clothes are you wearing",
+      "is your kurta silk",
+      "what colour is your kurta"
+     ],
+     "a": "This? Pure maroon silk, from Mysuru. Only the best for my cousin's wedding."
+    },
+    {
+     "id": "car",
+     "label": "Where is your car?",
+     "q": [
+      "where is your car",
+      "did you go to the garage",
+      "have you been to your car",
+      "do you have a car",
+      "tell me about the garage"
+     ],
+     "a": "My car is in the garage. Why? I haven't touched it all night."
+    },
+    {
+     "id": "phone",
+     "label": "Where is your phone?",
+     "q": [
+      "where is your phone",
+      "can i see your phone",
+      "do you have your phone",
+      "did you lose your phone",
+      "what bike do you ride"
+     ],
+     "a": "My phone? I must have left it somewhere. Why do you care? And yes, I ride a red motorbike. So?"
+    },
+    {
+     "id": "raghavan",
+     "label": "What do you think of Pandit Raghavan?",
+     "q": [
+      "what about raghavan",
+      "tell me about the teacher",
+      "what do you think of raghavan",
+      "is raghavan suspicious",
+      "the music teacher"
+     ],
+     "a": "The old teacher? He always wanted that veena. If I were you, I would look at him."
+    }
+   ],
+   "present": {
+    "C4": {
+     "a": "Okay, okay. Maybe there were no fireworks. I was on the terrace, just... thinking. Alone.",
+     "sets": "vikramLied"
+    },
+    "C1": "Lots of people wear maroon silk. Half this wedding is wearing silk.",
+    "C6": {
+     "a": "That's my phone! Give it back. Those messages are private. Kumar is just... a friend.",
+     "sets": "phoneIsVikram"
+    },
+    "C7": "Someone else must have put that blanket in my car. Anyone can open a boot.",
+    "C8": "Everyone walks in the garden. So what?",
+    "C2": "Big shoes? Lots of men have big shoes, detective.",
+    "C3": "Good for the old man. What does that prove?"
+   },
+   "presentDefault": "Why are you showing me this? It means nothing to me.",
+   "personal": {
+    "greet": "Hey, detective! Welcome to the most expensive party in Mysuru. Make it quick, yes?",
+    "how": "Me? Fantastic. Never better. Totally relaxed. Why, do I look nervous?",
+    "name": "Vikram Rao. Kamala Rao's favourite grandson. Well, only grandson. Same thing.",
+    "age": "Thirty. The prime of my life, detective. The prime.",
+    "job": "I'm an entrepreneur. Start-ups. Very big ideas. The money is... coming.",
+    "family": "Ajji, my mother in Bengaluru, cousins everywhere. Meera is the bride. My father? Let's not talk about him.",
+    "married": "Married? Me? No, no. I'm keeping my options open. Ajji keeps showing me photographs, though.",
+    "kids": "Kids? Detective, I can barely look after myself. Ask Ajji, she'll agree.",
+    "home": "Bengaluru, mostly. Indiranagar. Fancy flat. Well, a flat. I come to the haveli when Ajji calls.",
+    "food": "Tonight? Biryani, three plates. Lakshmi makes it better than any five-star hotel. Don't tell her I said so.",
+    "hobby": "Bikes. Fast ones. Every weekend I ride to Coorg and back. Nothing beats an empty highway.",
+    "music": "Bollywood remixes, loud. Not Panditji's three-hour ragas, that's for sure.",
+    "film": "Action films. Anything with a bike chase. I watched one last week three times.",
+    "cricket": "Love it. RCB, every season, every heartbreak. One year we'll win, you'll see.",
+    "wedding": "Great party, right? Meera deserves it. Expensive, though. Very expensive. Not that I'm paying.",
+    "ajji": "Ajji? She's tough. Loves me, but won't lend me a single rupee. Says I have to learn. Ha.",
+    "house": "Old house, old rules. Beautiful, sure. If it were mine, I'd turn it into a boutique hotel.",
+    "rain": "Rain ruins everything. My shoes, my plans, the... the sky. Never mind.",
+    "childhood": "Every summer here. Ajji used to chase me out of the music room with a broom. I was always touching things.",
+    "dream": "A big company. My name on a building. Then nobody will tell me what to do.",
+    "fear": "Afraid? Me? Nothing. Well. Maybe of people who lend money with interest. Hypothetically.",
+    "secret": "A secret? Detective, I'm an open book. A very short, very boring book.",
+    "guilty": "Me? Steal from my own grandmother? Come on. I was on the terrace the whole time. Ask anyone.",
+    "who": "Raghavan. Obviously. He's wanted that veena for years. Do your job, detective.",
+    "tea": "Cold coffee. Lots of ice. Tea is for old people.",
+    "joke": "What do you call a detective who can't find anything? Busy. Like you. Ha! Okay, that was bad.",
+    "thanks": "Sure, sure. Are we done now?",
+    "bye": "Finally. I mean, goodbye, detective. Enjoy the party.",
+    "compliment": "Thanks. Pure silk. You have good taste, detective.",
+    "sleep": "Sleep? I'll sleep after the wedding. After I sort out a few... business things.",
+    "education": "An MBA. Well, almost an MBA. I left in the second year. Too busy with real business.",
+    "rich": "Rich? Of course. Very. Why does everyone keep asking about my money tonight?",
+    "colour": "Maroon. Obviously. It looks expensive. Like me.",
+    "festival": "Diwali. Lights, sweets, card parties. Well. Card parties used to be fun.",
+    "pet": "Pets? No time. My bike is my pet. It eats petrol instead of biscuits.",
+    "language": "English, Kannada, Hindi, and the language of business, detective. Smiling.",
+    "friends": "Lots of friends. Hundreds. They all want to borrow my bike, though. Funny how that works."
+   },
+   "deflect": [
+    "What? Ask me something that makes sense, detective.",
+    "Is that a trick question? I don't answer riddles.",
+    "You detectives ask the strangest things. Next question."
+   ],
+   "look": {
+    "sex": "m",
+    "skin": "#AA724E",
+    "hair": "wavy",
+    "hc": "#120D0B",
+    "outfit": "kurta",
+    "cloth": "#7A1E3A",
+    "cloth2": "#E8B04B",
+    "stubble": true,
+    "smirk": true,
+    "accent": "#F43F5E"
+   }
+  },
+  {
+   "id": "lakshmi",
+   "name": "Lakshmi",
+   "role": "Head cook, 45",
+   "accent": "#34D399",
+   "desc": "Has cooked for the Rao family for twenty years. Wears a green cotton saree.",
+   "voice": {
+    "pitch": 1.2,
+    "rate": 0.95,
+    "gender": "female"
+   },
+   "greeting": "Detective, two hundred guests and I have pots on the fire. What do you want to know?",
+   "default": "Sorry, detective, the kitchen is so noisy. Ask me again?",
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you at ten o'clock?",
+     "q": [
+      "where were you at ten",
+      "where were you tonight",
+      "what were you doing at ten o'clock",
+      "where were you when the veena went missing",
+      "what's your alibi",
+      "did you leave the kitchen"
+     ],
+     "a": "In the kitchen, all evening. Two hundred guests, detective! I did not leave once."
+    },
+    {
+     "id": "bundle",
+     "label": "What was in the cloth bundle?",
+     "q": [
+      "what was in the bundle",
+      "what were you carrying",
+      "raghavan saw you with a bundle",
+      "why did you have a cloth bundle",
+      "what was in the cloth",
+      "where did you take the bundle"
+     ],
+     "a": "What bundle? I was cooking.",
+     "alt": [
+      {
+       "if": [
+        "heardBundle",
+        "C5"
+       ],
+       "a": "Laddoos. Leftover laddoos for the staff children waiting at the gate. I went out through the back door at twenty past ten. Please don't tell Ajji.",
+       "sets": "lakshmiConfessed"
+      }
+     ]
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anything strange?",
+     "q": [
+      "did you see anything",
+      "did you notice anything strange",
+      "did you see anyone near the music room",
+      "anything unusual tonight",
+      "who did you see",
+      "did you see anyone in the garden"
+     ],
+     "a": "Nothing. I was cooking the whole night.",
+     "alt": [
+      {
+       "if": [
+        "lakshmiConfessed"
+       ],
+       "a": "When I went to the gate, I saw a tall man in the rain near the music room window. He carried something long, wrapped in a blanket, and went toward the garage. He wore a shiny kurta. Silk, I think.",
+       "sets": "witness"
+      }
+     ]
+    },
+    {
+     "id": "veena",
+     "label": "Tell me about the veena.",
+     "q": [
+      "tell me about the veena",
+      "what do you know about the veena",
+      "is the veena valuable",
+      "describe the instrument",
+      "does the veena smell"
+     ],
+     "a": "I don't know music. But Ajji polishes it every evening with sandalwood oil. The whole corridor smells of it."
+    },
+    {
+     "id": "vikram",
+     "label": "What do you think of Vikram?",
+     "q": [
+      "what about vikram",
+      "tell me about vikram",
+      "what do you think of vikram",
+      "is vikram suspicious",
+      "the cousin"
+     ],
+     "a": "Vikram-babu came to my kitchen at nine o'clock asking me for a loan. At a wedding! I said no."
+    },
+    {
+     "id": "raghavan",
+     "label": "What do you think of Pandit Raghavan?",
+     "q": [
+      "what about raghavan",
+      "tell me about the teacher",
+      "what do you think of raghavan",
+      "is raghavan suspicious",
+      "the music teacher"
+     ],
+     "a": "Panditji was singing all night. I could hear him from the kitchen, every song."
+    },
+    {
+     "id": "door",
+     "label": "Is there a back door?",
+     "q": [
+      "is there a back door",
+      "where does the kitchen door go",
+      "tell me about the back door",
+      "can you get to the garden from here"
+     ],
+     "a": "Yes, it opens to the garden. It is the only way to the gate without crossing the courtyard."
+    }
+   ],
+   "present": {
+    "C5": {
+     "a": "You found my note. Yes, the laddoos were for the staff children. I went out through the back door at twenty past ten. I am sorry.",
+     "sets": "lakshmiConfessed"
+    },
+    "C1": "Maroon silk? Detective, my saree is green cotton.",
+    "C7": "Sandalwood! That is the veena's oil. Nothing else in this house smells like that.",
+    "C6": "Kumar Finance? Those are moneylenders. Dangerous people.",
+    "C2": "Those are not my shoes, detective. Look at my little feet."
+   },
+   "presentDefault": "I don't know anything about that, detective.",
+   "personal": {
+    "greet": "Namaskara, detective. Please, sit. Have you eaten? There is still food in the kitchen.",
+    "how": "My feet hurt and my heart is heavy. Two hundred guests, and now this trouble.",
+    "name": "Lakshmi. Just Lakshmi. In this house everyone calls me Lakshmi-amma.",
+    "age": "Forty-five. I came to this house at twenty-five, a new bride from the village.",
+    "job": "I am the head cook. Breakfast, lunch, dinner, festivals, weddings. Twenty years in this kitchen.",
+    "family": "My husband Ramesh drives an auto in town. We have two children. They are my whole world.",
+    "married": "Twenty-two years to Ramesh. He snores like a pressure cooker, but he is a good man.",
+    "kids": "Two. My daughter Divya is studying nursing, the first in our family to go to college. My son Raju is twelve and only thinks about cricket.",
+    "home": "We live behind the market in Mysuru. A small house. My mother's village is near Hassan. I still go there every Sankranti.",
+    "food": "Ragi mudde with spicy saaru. After cooking for two hundred people, I want simple food.",
+    "hobby": "Hobby? Hmm. Kannada serials at night. And I grow curry leaves and tulsi on my roof.",
+    "music": "I don't know ragas. I sing old film songs while I cook. Panditji says I am off-key, but the food tastes better.",
+    "film": "Old Kannada films. My daughter laughs at me, but they make me cry every time.",
+    "cricket": "My son Raju plays every evening. I only watch to make sure he comes home for dinner.",
+    "wedding": "Such a big wedding. Meera-amma was a little girl stealing laddoos from my kitchen. Now she is a bride.",
+    "ajji": "Ajji gave me work when I had nothing. She paid my daughter's school fees. I would never hurt her.",
+    "house": "The house is beautiful, but the kitchen is its heart. Every festival begins there.",
+    "rain": "The rain made the courtyard muddy. Everyone walked mud into my clean kitchen tonight.",
+    "childhood": "I grew up near Hassan. We were poor, but my mother made the best holige in the village. That is where I learned to cook.",
+    "dream": "To see my daughter in a white nurse's uniform. And maybe one day, a small tiffin shop of my own.",
+    "fear": "Losing this job. Without it, my children's schooling stops. That is why tonight frightens me.",
+    "secret": "Every cook has secrets, detective. Mine are in my recipes. A pinch of jaggery in the rasam. Now you know one.",
+    "guilty": "No! I swear on my children, I did not touch that veena. I would not even know how to hold one.",
+    "who": "I don't want to blame anyone. But Vikram-babu has been asking everyone for money.",
+    "tea": "Tea with ginger and cardamom. Shall I make you some? Five minutes only.",
+    "joke": "My son asks: why did the dosa go to school? To become a little crispier. He laughs for ten minutes. I don't understand.",
+    "thanks": "Thank you, detective. Take a laddoo before you go.",
+    "bye": "Go safely, detective. I will be in the kitchen.",
+    "compliment": "Aiyyo, you are too kind. Go, go, eat something.",
+    "sleep": "I woke at four this morning to grind the batter. I will sleep when the last plate is washed.",
+    "education": "I studied till seventh standard, then I had to help at home. That is why my daughter must study.",
+    "rich": "Rich? Detective, I count every rupee twice. But we are happy.",
+    "colour": "Green. Like a fresh banana leaf before the food is served. Green means everything is new.",
+    "festival": "Sankranti. I make ellu bella for the whole street, and my children help. Well, they eat.",
+    "pet": "We have a street dog who sleeps at our door. My son named him Kohli. He eats better than we do.",
+    "language": "Kannada, of course. A little Tamil from the market, and a little English from my daughter.",
+    "friends": "The other kitchen women are my friends. We laugh while we chop. Two hundred onions go faster that way."
+   },
+   "deflect": [
+    "Sorry, detective, I don't understand. Ask me about tonight, or about me.",
+    "Aiyyo, that is too difficult for a cook. Ask me something simpler?",
+    "I am not sure what you mean, detective. The kitchen noise is still in my ears."
+   ],
+   "look": {
+    "sex": "f",
+    "blush": true,
+    "nosering": true,
+    "skin": "#966042",
+    "hair": "bun",
+    "hc": "#16100D",
+    "outfit": "saree",
+    "cloth": "#1F7A55",
+    "cloth2": "#145C3F",
+    "border": "#E8B04B",
+    "bindi": true,
+    "earrings": true,
+    "accent": "#34D399"
+   }
+  }
+ ],
+ "solution": {
+  "culprit": "vikram",
+  "proof": [
+   "C1",
+   "C4",
+   "C6",
+   "C7",
+   "C8"
+  ],
+  "reveal": [
+   {
+    "who": "narrator",
+    "text": "Vikram goes pale. The music in the courtyard stops."
+   },
+   {
+    "who": "vikram",
+    "text": "Fine. It was me. I owe Kumar Finance three lakh rupees. They said bring the veena tonight, or else."
+   },
+   {
+    "who": "vikram",
+    "text": "There were no fireworks. I climbed in through the window, wrapped the veena in a blanket and hid it in my car. It is under the back seat."
+   },
+   {
+    "who": "ajji",
+    "text": "Oh, Vikram. You only had to ask me for help."
+   },
+   {
+    "who": "narrator",
+    "text": "The veena is found under the back seat, safe and dry. The next morning, Pandit Raghavan plays it at Meera's wedding."
+   },
+   {
+    "who": "narrator",
+    "text": "Case closed. Saraswati's Voice sings again."
+   }
+  ],
+  "wrong": {
+   "raghavan": "The wedding video shows Pandit Raghavan singing on stage the whole time. He could not have been in the music room.",
+   "lakshmi": "Lakshmi only took laddoos for the children, and the footprints are a man's big shoes. Look again at who lied tonight."
+  },
+  "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them.",
+  "caught": [
+   "vikramLied",
+   "lakshmiConfessed",
+   "phoneIsVikram"
+  ],
+  "gotcha": [
+   "vikramLied",
+   "phoneIsVikram"
+  ]
+ },
+ "smalltalk": [
+  {
+   "id": "greet",
+   "q": [
+    "hello",
+    "hi",
+    "hi there",
+    "namaste",
+    "namaskara",
+    "good evening",
+    "nice to meet you",
+    "hey"
+   ]
+  },
+  {
+   "id": "how",
+   "q": [
+    "how are you",
+    "how are you feeling",
+    "are you okay",
+    "how is your night going",
+    "are you nervous",
+    "are you alright",
+    "how do you feel right now"
+   ]
+  },
+  {
+   "id": "name",
+   "q": [
+    "what is your name",
+    "who are you",
+    "introduce yourself",
+    "tell me about yourself",
+    "what should i call you",
+    "what is your full name"
+   ]
+  },
+  {
+   "id": "age",
+   "q": [
+    "how old are you",
+    "what is your age",
+    "when were you born",
+    "when is your birthday",
+    "are you young or old"
+   ]
+  },
+  {
+   "id": "job",
+   "q": [
+    "what do you do",
+    "what is your job",
+    "what do you do for a living",
+    "what is your profession",
+    "what is your occupation",
+    "what kind of work do you do"
+   ]
+  },
+  {
+   "id": "family",
+   "q": [
+    "tell me about your family",
+    "do you have family",
+    "who is in your family",
+    "are your parents alive",
+    "do you have brothers or sisters",
+    "do you have any siblings"
+   ]
+  },
+  {
+   "id": "married",
+   "q": [
+    "are you married",
+    "do you have a wife",
+    "do you have a husband",
+    "are you single",
+    "do you have a girlfriend",
+    "do you have a boyfriend",
+    "who is your partner",
+    "are you in love",
+    "tell me about your wife",
+    "tell me about your husband",
+    "who is your wife",
+    "who is your husband",
+    "what is your wife like",
+    "what is your husband like"
+   ]
+  },
+  {
+   "id": "kids",
+   "q": [
+    "do you have children",
+    "do you have kids",
+    "how many children do you have",
+    "do you have a son or a daughter",
+    "tell me about your children"
+   ]
+  },
+  {
+   "id": "home",
+   "q": [
+    "where do you live",
+    "where are you from",
+    "where is your home",
+    "which city are you from",
+    "where did you grow up",
+    "what is your hometown"
+   ]
+  },
+  {
+   "id": "food",
+   "q": [
+    "what is your favourite food",
+    "what do you like to eat",
+    "did you eat dinner",
+    "what did you eat tonight",
+    "do you like sweets",
+    "what is your favourite dish",
+    "are you hungry"
+   ]
+  },
+  {
+   "id": "hobby",
+   "q": [
+    "what are your hobbies",
+    "what do you do for fun",
+    "what do you do in your free time",
+    "what do you enjoy doing",
+    "do you have any hobbies"
+   ]
+  },
+  {
+   "id": "music",
+   "q": [
+    "what music do you like",
+    "do you like music",
+    "can you sing",
+    "do you play an instrument",
+    "who is your favourite singer",
+    "what songs do you like"
+   ]
+  },
+  {
+   "id": "film",
+   "q": [
+    "what is your favourite movie",
+    "do you watch films",
+    "who is your favourite actor",
+    "do you like movies",
+    "what films do you like"
+   ]
+  },
+  {
+   "id": "cricket",
+   "q": [
+    "do you like cricket",
+    "do you play any sports",
+    "who is your favourite cricketer",
+    "do you watch cricket",
+    "which team do you support"
+   ]
+  },
+  {
+   "id": "wedding",
+   "q": [
+    "are you enjoying the wedding",
+    "what do you think of the wedding",
+    "who is getting married",
+    "tell me about the bride",
+    "how do you know the bride",
+    "tell me about meera"
+   ]
+  },
+  {
+   "id": "ajji",
+   "q": [
+    "what do you think of ajji",
+    "how do you know kamala rao",
+    "do you like ajji",
+    "how long have you known ajji",
+    "tell me about kamala rao",
+    "what is ajji like"
+   ]
+  },
+  {
+   "id": "house",
+   "q": [
+    "what do you think of this house",
+    "tell me about the haveli",
+    "do you like this house",
+    "how long have you been coming to this house"
+   ]
+  },
+  {
+   "id": "rain",
+   "q": [
+    "do you like the rain",
+    "what do you think of the weather",
+    "is it still raining",
+    "how is the weather",
+    "do you like the monsoon"
+   ]
+  },
+  {
+   "id": "childhood",
+   "q": [
+    "tell me about your childhood",
+    "what was your childhood like",
+    "what is your best memory",
+    "what was it like growing up",
+    "what is your happiest memory"
+   ]
+  },
+  {
+   "id": "dream",
+   "q": [
+    "what is your dream",
+    "what do you want in life",
+    "what are your plans for the future",
+    "what makes you happy",
+    "what is your goal in life"
+   ]
+  },
+  {
+   "id": "fear",
+   "q": [
+    "what are you afraid of",
+    "what scares you",
+    "what is your biggest fear",
+    "are you scared",
+    "what worries you"
+   ]
+  },
+  {
+   "id": "secret",
+   "q": [
+    "tell me a secret",
+    "do you have any secrets",
+    "what is something nobody knows about you",
+    "tell me something personal"
+   ]
+  },
+  {
+   "id": "guilty",
+   "q": [
+    "did you steal the veena",
+    "did you take it",
+    "are you the thief",
+    "did you do it",
+    "are you guilty",
+    "are you lying to me",
+    "why should i trust you",
+    "did you take the veena"
+   ]
+  },
+  {
+   "id": "who",
+   "q": [
+    "who do you think took the veena",
+    "who is the thief",
+    "who stole it",
+    "do you suspect anyone",
+    "who do you think did it",
+    "who should i suspect"
+   ]
+  },
+  {
+   "id": "tea",
+   "q": [
+    "do you drink tea or coffee",
+    "would you like some tea",
+    "do you like coffee",
+    "what do you like to drink",
+    "tea or coffee"
+   ]
+  },
+  {
+   "id": "joke",
+   "q": [
+    "tell me a joke",
+    "make me laugh",
+    "say something funny",
+    "do you know any jokes"
+   ]
+  },
+  {
+   "id": "thanks",
+   "q": [
+    "thank you",
+    "thanks for your help",
+    "thank you for your time",
+    "thanks a lot"
+   ]
+  },
+  {
+   "id": "bye",
+   "q": [
+    "goodbye",
+    "bye",
+    "see you later",
+    "that is all for now",
+    "i am done for now"
+   ]
+  },
+  {
+   "id": "compliment",
+   "q": [
+    "you look nice",
+    "i like your clothes",
+    "you are a good person",
+    "you seem kind",
+    "nice outfit"
+   ]
+  },
+  {
+   "id": "sleep",
+   "q": [
+    "are you tired",
+    "did you sleep well",
+    "when do you go to bed",
+    "are you sleepy",
+    "what time do you wake up"
+   ]
+  },
+  {
+   "id": "education",
+   "q": [
+    "did you go to school",
+    "where did you study",
+    "what did you study",
+    "are you educated",
+    "which college did you go to"
+   ]
+  },
+  {
+   "id": "rich",
+   "q": [
+    "are you rich",
+    "how much money do you make",
+    "what is your salary",
+    "how much do you earn",
+    "are you wealthy"
+   ]
+  },
+  {
+   "id": "colour",
+   "q": [
+    "what is your favourite colour",
+    "which colour do you like",
+    "what colour do you like best",
+    "favourite colour"
+   ]
+  },
+  {
+   "id": "festival",
+   "q": [
+    "what is your favourite festival",
+    "do you celebrate diwali",
+    "which festival do you like",
+    "how do you celebrate festivals",
+    "do you like dasara"
+   ]
+  },
+  {
+   "id": "pet",
+   "q": [
+    "do you have a pet",
+    "do you like animals",
+    "do you have a dog",
+    "do you have a cat",
+    "what is your favourite animal"
+   ]
+  },
+  {
+   "id": "language",
+   "q": [
+    "what languages do you speak",
+    "do you speak kannada",
+    "do you speak english",
+    "which language do you speak at home",
+    "do you speak hindi"
+   ]
+  },
+  {
+   "id": "friends",
+   "q": [
+    "do you have friends",
+    "who is your best friend",
+    "do you have many friends",
+    "who are your friends here"
+   ]
+  }
+ ],
+ "toasts": {
+  "witness": "New lead: Lakshmi saw someone in a silk kurta."
+ },
+ "hints": [
+  {
+   "all": [
+    "C4"
+   ],
+   "asked": [
+    "vikram",
+    "where"
+   ],
+   "not": [
+    "vikramLied"
+   ],
+   "text": "Vikram says he watched fireworks. You found proof there were none. Show him the Cancelled fireworks."
+  },
+  {
+   "any": [
+    "heardBundle",
+    "C5"
+   ],
+   "not": [
+    "lakshmiConfessed"
+   ],
+   "text": "Raghavan saw Lakshmi with a bundle. Ask Lakshmi what was in it, or show her the Laddoo note."
+  },
+  {
+   "all": [
+    "lakshmiConfessed"
+   ],
+   "not": [
+    "witness"
+   ],
+   "text": "Lakshmi went outside at twenty past ten. Ask her if she saw anything."
+  },
+  {
+   "all": [
+    "C6"
+   ],
+   "not": [
+    "phoneIsVikram"
+   ],
+   "text": "Someone lost a phone in the garden. Raghavan or Vikram might know whose red motorbike that is."
+  }
+ ],
+ "askFirst": [
+  [
+   "raghavan",
+   "saw",
+   "Ask Pandit Raghavan if he saw anything strange from the stage."
+  ],
+  [
+   "vikram",
+   "where",
+   "Ask Vikram where he was at ten o'clock."
+  ]
+ ],
+ "finalHint": "You have enough evidence. Who lied about where they were? Make your accusation with two clues that point at them."
+}

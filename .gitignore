@@ -1,0 +1,7 @@
+.venv/
+.browser/
+__pycache__/
+models/
+results/
+data/
+*.log
