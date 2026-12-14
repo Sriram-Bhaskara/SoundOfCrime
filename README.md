@@ -20,7 +20,7 @@
 ![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 ![Blind accessible](https://img.shields.io/badge/playable-eyes_closed-ffb347?style=flat-square)
 
-[How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
+[Why it exists](#-why-this-game-exists) · [How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
 
 </div>
 
@@ -40,6 +40,25 @@ You explore four rooms through **3D sound**, collect **eight clues**, interrogat
 <div align="center">
 <img src="docs/screenshots/veena-music.png" alt="The Music Room in The Missing Veena: a 3D haveli room with a grandfather clock, an empty veena stand and a rattling window, with the goal panel and narrator caption" width="90%">
 </div>
+
+## 💛 Why this game exists
+
+**Most video games are built for the eyes.** Clues are things you see, menus are things you read, and puzzles are things you point at. For a blind player, that usually means the game can't be played at all. Players who are deaf or hard of hearing miss every spoken line and every sound cue.
+
+These players are not a small group. The WHO estimates that [at least **2.2 billion** people have a near or distance vision impairment](https://www.who.int/publications/i/item/9789241516570), and that [over **1.5 billion** people live with some degree of hearing loss](https://www.who.int/publications/i/item/9789240020481).
+
+Sound of the Crime starts from the opposite direction. **It is designed for players with disabilities first, not adapted for them afterwards:**
+
+| Barrier in most games | How this game removes it |
+|---|---|
+| Clues are visual | Clues are **sounds**. You find them by turning toward them in 3D audio |
+| Menus and text must be read | **Everything is narrated**, with numbered choices, so you never need the screen |
+| Talking to characters means reading dialogue options | You **ask out loud in your own words**. On-device AI (Intel OpenVINO) understands the question |
+| Sound cues are lost on deaf players | **Captions** for every line and a **sound radar** that shows every sound as a visual pulse |
+| Timers, reflexes and fail states add stress | **No timers, no game over.** Mistakes get a gentle explanation and you carry on |
+| Fine mouse aiming | Play with **just the keyboard, just the mouse, or your voice** |
+
+The aim is a game that blind, deaf and sighted players can all enjoy **in the same way, on equal terms**: a real mystery, not a simplified "accessible version".
 
 ## 🗂️ Three cases
 
