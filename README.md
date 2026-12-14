@@ -127,7 +127,7 @@ The `web/` folder also works on its own as a static website, for example on Verc
 - Questions are typed (matched by keywords) or picked from the numbered list.
 - Voice questions and AI question matching need OpenVINO, so they run only in the full version above.
 
-To deploy on Vercel, import this repository, set **Root Directory** to `web`, **Framework Preset** to **Other**, leave the build command empty, and deploy.
+The live demo redeploys automatically from `main` on every push. To host your own copy on Vercel, import this repository, set **Root Directory** to `web`, **Framework Preset** to **Other**, leave the build command empty, and deploy.
 
 ## 🎮 How to play
 
