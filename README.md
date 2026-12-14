@@ -46,10 +46,12 @@ You explore four rooms through **3D sound**, collect **eight clues**, interrogat
 ## 🎬 Demo video
 
 <div align="center">
-<a href="https://sound-of-the-crime.vercel.app"><img src="docs/screenshots/sword-courtyard.png" alt="Sound of the Crime gameplay: the Dasara Courtyard in the rain" width="90%"></a>
+<a href="docs/demo.mp4"><img src="docs/demo-preview.gif" alt="Gameplay preview: finding a clue in the garden, catching Anita's lie with evidence (Gotcha!), and solving the case as Master Detective" width="90%"></a>
 <br>
-<sub>🎧 The video walkthrough is coming with the submission. Until then, click the picture to play the web demo in your browser.</sub>
+<sub><b><a href="docs/demo.mp4">▶ Watch the full 2.5-minute playthrough (MP4)</a></b> · The Peacock Necklace, solved from start to finish</sub>
 </div>
+
+The playthrough shows the case files, the story, finding clues in all four rooms, questioning Anita, catching her lie with evidence, the accusation and the end-screen stats. It was recorded from the web demo, so it has **no sound**. You can follow it through the captions, just as a deaf player would. For the narration, 3D sound and voice questions, play it yourself with headphones.
 
 ## 💛 Why this game exists
 
