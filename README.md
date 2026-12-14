@@ -20,6 +20,8 @@
 ![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 ![Blind accessible](https://img.shields.io/badge/playable-eyes_closed-ffb347?style=flat-square)
 
+<a href="https://sound-of-the-crime.vercel.app"><img src="https://img.shields.io/badge/▶_Play_the_web_demo-sound--of--the--crime.vercel.app-f97316?style=for-the-badge" alt="Play the web demo"></a>
+
 [Why it exists](#-why-this-game-exists) · [How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
 
 </div>
@@ -115,6 +117,8 @@ start.bat      :: starts the server on http://127.0.0.1:8770 and opens the game
 | `start.bat --no-ai` | Skip the models. Typed and numbered questions still work |
 
 ### 🌐 Web demo (no install)
+
+**Play it now: https://sound-of-the-crime.vercel.app**
 
 The `web/` folder also works on its own as a static website, for example on Vercel. When no game server is found, the game switches to **web demo** mode:
 

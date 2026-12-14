@@ -5,3 +5,7 @@ models/
 results/
 data/
 *.log
+
+.vercel/
+.env*
+
