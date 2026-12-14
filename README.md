@@ -95,6 +95,17 @@ start.bat      :: starts the server on http://127.0.0.1:8770 and opens the game
 | `start.bat --no-browser` | Don't open a browser tab |
 | `start.bat --no-ai` | Skip the models. Typed and numbered questions still work |
 
+### 🌐 Web demo (no install)
+
+The `web/` folder also works on its own as a static website, for example on Vercel. When no game server is found, the game switches to **web demo** mode:
+
+- It skips the login and plays as a guest, and progress is saved in the browser.
+- The 3D rooms, 3D sound, narration, captions and all three cases work.
+- Questions are typed (matched by keywords) or picked from the numbered list.
+- Voice questions and AI question matching need OpenVINO, so they run only in the full version above.
+
+To deploy on Vercel, import this repository, set **Root Directory** to `web`, **Framework Preset** to **Other**, leave the build command empty, and deploy.
+
 ## 🎮 How to play
 
 | Where | Keys | What happens |

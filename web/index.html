@@ -434,6 +434,10 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
   .talk-left .portrait { width: 180px; height: 190px; }
   .paper { grid-template-columns: 1fr; }
 }
+#aipanel.web > :not(:first-child):not(#webNote) { display: none !important; }
+#webNote { margin-top: 14px; line-height: 1.55; }
+#webNote p { margin: 0 0 12px; }
+#webNote a { color: #FDBA21; }
 </style>
 </head>
 <body>
@@ -654,6 +658,12 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
 
 <aside id="aipanel" aria-label="On-device AI panel">
   <div style="display:flex;justify-content:space-between;align-items:center"><h3><svg class="i"><use href="#i-cpu"/></svg>On-device AI</h3><button class="btn icon" id="aiClose" aria-label="Close AI panel"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div id="webNote" class="hidden">
+    <p><b>You are playing the web demo.</b> The whole game runs here in your browser: the 3D rooms, the 3D sound, narration, captions and all three cases.</p>
+    <p>Voice questions and question understanding use <b>Intel® OpenVINO™ GenAI</b> (Whisper and BGE). They run on the player's own PC, privately and offline, so they are only in the full version.</p>
+    <p>Here, type a question (matched by keywords) or pick a numbered one with <span class="kbd">1</span>–<span class="kbd">8</span>. Your progress is saved in this browser.</p>
+    <p>Full version and setup: <a href="https://github.com/Sriram-Bhaskara/SoundOfCrime" target="_blank" rel="noopener">github.com/Sriram-Bhaskara/SoundOfCrime</a></p>
+  </div>
   <div class="muted" style="margin-top:4px">Intel® OpenVINO™ GenAI, running locally on this PC</div>
   <div class="flow"><div><svg class="i"><use href="#i-mic"/></svg><br>Your voice</div><svg class="i"><use href="#i-right"/></svg><div>Whisper<br>speech → text</div><svg class="i"><use href="#i-right"/></svg><div>BGE embeddings<br>text → question</div></div>
   <h4>Inference device</h4>
@@ -1088,10 +1098,20 @@ function closeOverlays(silent) { if (S.ctx === 'talk' || S.ctx === 'accuse') set
 $$('[data-close]').forEach(b => b.addEventListener('click', () => closeOverlays()));
 $$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOverlays(); }));
 
-let saveT = 0;
+let saveT = 0, WEB = false;
+const SERVER = fetch('/api/ai', { cache: 'no-store' }).then(r => r.ok && (r.headers.get('content-type') || '').includes('json')).catch(() => false);
+const WEB_KEY = 'soc_web_v1';
+function webLoad() { try { return JSON.parse(localStorage.getItem(WEB_KEY)) || {}; } catch (e) { return {}; } }
+function webSave() { try { localStorage.setItem(WEB_KEY, JSON.stringify({ settings: S.set, stats: S.stats, saves: S.saves })); } catch (e) {} }
+function enterWebDemo() {
+  WEB = true; S.ai = { state: 'off', reason: 'web' };
+  $('#aiTxt').textContent = 'Web demo'; $('#aiDot').className = 'dot';
+  $('#aipanel').classList.add('web'); $('#webNote').classList.remove('hidden');
+}
 function persist() {
   if (S.screen === 'game') updateObjective();
   if (S.save && CASE) { S.save.case = CASE.id; S.saves[CASE.id] = S.save; }
+  if (WEB && S.user) return webSave();
   if (!S.user || S.guest) return;
   clearTimeout(saveT);
   saveT = setTimeout(() => fetch('/api/data', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: S.set, stats: S.stats, save: S.save || {}, saves: S.saves }) }).catch(() => {}), 500);
@@ -1126,7 +1146,7 @@ $('#authForm').addEventListener('submit', async e => {
 $('#guestBtn').onclick = () => onLoggedIn({ name: 'Guest', username: 'guest', data: {} }, true);
 function onLoggedIn(user, guest) {
   S.user = user; S.guest = guest;
-  const d = guest ? {} : (user.data || {});
+  const d = user.data || {};
   S.set = { ...DEF_SET, ...(d.settings || {}) }; delete S.set.blind;
   S.stats = { solved: 0, best: 0, ...(d.stats || {}) };
   S.saves = { ...(d.saves || {}) };
@@ -1140,7 +1160,7 @@ function onLoggedIn(user, guest) {
 }
 async function logout() {
   if (!S.guest) await fetch('/api/logout', { method: 'POST' }).catch(() => {});
-  S.user = null; S.save = null; S.saves = {}; $('#userChip').classList.add('hidden'); setAuthMode('login'); setAmbience('menu'); go('auth');
+  S.user = null; S.save = null; S.saves = {}; $('#userChip').classList.add('hidden'); setAuthMode('login'); setAmbience('menu'); go(WEB ? 'splash' : 'auth');
 }
 $('#detLogout').onclick = logout;
 
@@ -1579,7 +1599,7 @@ const REC = { on: false, busy: false, chunks: [], stream: null, ctx: null, proc:
 function aiReady() { return S.ai.state === 'ready'; }
 function updateMicState() {
   const m = $('#mic'); m.disabled = !aiReady() && !REC.on;
-  $('#micHelp').innerHTML = aiReady() ? 'Hold <span class="kbd">Space</span> (or click the mic) and ask out loud, type any question, or pick one with <span class="kbd">1</span>–<span class="kbd">8</span>.' : (S.ai.state === 'loading' ? 'Voice AI is loading… meanwhile type a question or pick one with <span class="kbd">1</span>–<span class="kbd">8</span>.' : (S.ai.reason === 'offline' ? 'Voice is off: the game server is not running. Start it again with <b>start.bat</b>; voice comes back by itself.' : S.ai.state === 'error' ? 'Voice is off: the speech model failed to load (' + esc(S.ai.error || 'unknown error') + '). Open the AI panel to try another device.' : 'Voice is off because the server was started without AI. Restart with <b>start.bat</b>.') + ' You can still type, or pick a question with <span class="kbd">1</span>–<span class="kbd">8</span>.');
+  $('#micHelp').innerHTML = aiReady() ? 'Hold <span class="kbd">Space</span> (or click the mic) and ask out loud, type any question, or pick one with <span class="kbd">1</span>–<span class="kbd">8</span>.' : (S.ai.state === 'loading' ? 'Voice AI is loading… meanwhile type a question or pick one with <span class="kbd">1</span>–<span class="kbd">8</span>.' : (S.ai.reason === 'web' ? 'Web demo: voice questions use Intel OpenVINO AI, which runs in the full version on your own PC (see the AI panel).' : S.ai.reason === 'offline' ? 'Voice is off: the game server is not running. Start it again with <b>start.bat</b>; voice comes back by itself.' : S.ai.state === 'error' ? 'Voice is off: the speech model failed to load (' + esc(S.ai.error || 'unknown error') + '). Open the AI panel to try another device.' : 'Voice is off because the server was started without AI. Restart with <b>start.bat</b>.') + ' You can still type, or pick a question with <span class="kbd">1</span>–<span class="kbd">8</span>.');
 }
 async function startRec() {
   if (REC.on || REC.busy || !aiReady()) return;
@@ -1835,6 +1855,7 @@ const panel = $('#aipanel');
 $('#btnAI').onclick = () => { panel.classList.toggle('open'); if (panel.classList.contains('open')) pollAI(); };
 $('#aiClose').onclick = () => panel.classList.remove('open');
 async function pollAI() {
+  if (WEB) return;
   try {
     const st = await (await fetch('/api/ai')).json();
     S.ai = st;
@@ -1853,7 +1874,7 @@ async function pollAI() {
   } catch (e) { S.ai = { state: 'off', reason: 'offline' }; $('#aiTxt').textContent = 'Server offline'; $('#aiDot').className = 'dot'; }
   if (S.ctx === 'talk') updateMicState();
 }
-setInterval(pollAI, 2000); pollAI();
+setInterval(pollAI, 2000); SERVER.then(ok => { if (ok) pollAI(); });
 $('#devSel').onchange = async e => {
   $('#devName').textContent = 'Loading models on ' + e.target.value + '…';
   try { const r = await (await fetch('/api/device', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: e.target.value }) })).json(); if (!r.ok) toast('Could not use ' + e.target.value + ': ' + r.error, 5000); } catch (err) {}
@@ -1875,6 +1896,12 @@ $('#benchBtn').onclick = async () => {
 
 $('#btnBegin').onclick = async () => {
   audio(); setAmbience('menu');
+  if (!(await SERVER)) {
+    enterWebDemo();
+    onLoggedIn({ name: 'Guest', username: 'guest', data: webLoad() }, true);
+    toast('Web demo: type or pick questions. Voice AI runs in the full Intel OpenVINO version.', 6000);
+    return;
+  }
   try { const j = await (await fetch('/api/me')).json(); if (j.user) return onLoggedIn(j.user, false); } catch (e) {}
   go('auth');
   say('narrator', 'Welcome to Sound of the Crime. Log in, sign up, or play as a guest.', { noCaption: true });
@@ -1892,6 +1919,7 @@ $('#btnBegin').onclick = async () => {
   });
   CASE = base;
   applySettings();
+  if (!(await SERVER)) enterWebDemo();
 })();
 </script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
