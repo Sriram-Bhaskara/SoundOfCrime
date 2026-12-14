@@ -68,9 +68,20 @@ Pick a detective, then open a case file. Each case has its own story, three susp
   </tr>
 </table>
 
+## 🏆 Track and judging criteria
+
+**Track 1: Gaming for Social Impact, PS02 AccessQuest: Gaming Without Barriers.** The goal is an inclusive game that tackles the barriers people with disabilities face, through assistive and intelligent game mechanics.
+
+| Criterion | How Sound of the Crime meets it |
+|---|---|
+| **Creativity and gameplay innovation** (3) | A detective game played **by ear**. You find clues by turning toward 3D sounds, and you question suspects **out loud** in your own words. Three cases, each with its own dressed haveli, lie to catch and culprit |
+| **Real-world relevance and impact** (2) | Most mystery and adventure games are unplayable for blind players. This one can be finished with the eyes closed, and also with the sound off (captions and sound radar). It is set in Mysuru, with Indian festivals and characters |
+| **Meaningful Intel technology integration** (3) | **OpenVINO™ GenAI** runs Whisper (speech → text) and BGE embeddings (question understanding) **on the device**, with live CPU / GPU / NPU switching and a built-in benchmark. It works offline, and no voice data leaves the PC. Without this AI, voice interrogation for blind players wouldn't work |
+| **Technical execution and measurable demonstration** (2) | Live latency in the AI panel, a benchmark saved to `results/`, and stats for each case (clues, voice vs typed questions, hints, wrong accusations, time, stars). Fallbacks mean the game can always be finished |
+
 ## 🚀 How to run
 
-> Windows, Python 3 and a modern browser. Use headphones for the 3D sound.
+> An Intel®-powered Windows PC (Intel® Core™ Ultra recommended), Python 3 and a modern browser. Use headphones for the 3D sound.
 
 ```bat
 setup.bat      :: first time only: creates .venv, installs OpenVINO GenAI, downloads the two models (~400 MB)
@@ -117,17 +128,15 @@ flowchart LR
 - **Fallbacks:** if the models are missing or still loading, typed questions use keyword matching and every question is also a numbered button. The game can always be finished.
 - **AI panel** (top right): device picker, model names, live latency of the last transcription and match, and a benchmark across every OpenVINO device. Results are saved to `results/`.
 
-### Measured on the development laptop
+### Intel CPU, GPU and NPU
 
-AMD Ryzen 5 8645HS, OpenVINO 2026.5.1:
+The AI panel lists every OpenVINO device on the PC. On an Intel® Core™ Ultra PC, that means the **CPU**, the **Intel Arc / integrated GPU** and the **NPU**. You can switch devices live, and **Run benchmark** times Whisper and question matching on each one. The results are saved to `results/`, so the numbers in the table below come straight from the game.
 
-| Device | Whisper, 3 s of speech | Question match |
+| Device (Intel® Core™ Ultra) | Whisper, 3 s of speech | Question match |
 |---|:-:|:-:|
-| CPU | **203 ms** | **15 ms** |
-| NVIDIA RTX 3050 (GPU.0) | not supported by the OpenVINO GPU plugin | |
-| Radeon 760M (GPU.1) | not supported by the OpenVINO GPU plugin | |
-
-The OpenVINO GPU plugin targets Intel graphics, so on an Intel PC the GPU (and NPU, where present) can be selected from the AI panel.
+| CPU | *run benchmark* | *run benchmark* |
+| GPU | *run benchmark* | *run benchmark* |
+| NPU | *run benchmark* | *run benchmark* |
 
 Question matching on reworded questions:
 
