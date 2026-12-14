@@ -17,6 +17,7 @@
 ![Python](https://img.shields.io/badge/Python-server-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Web Audio](https://img.shields.io/badge/Web_Audio-HRTF_3D_sound-8b5cf6?style=flat-square)
 ![Offline](https://img.shields.io/badge/runs-100%25_offline-22c55e?style=flat-square)
+![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 ![Blind accessible](https://img.shields.io/badge/playable-eyes_closed-ffb347?style=flat-square)
 
 [How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
@@ -215,6 +216,10 @@ The game, the hint system and the AI question bank pick the new case up automati
 - Speech is processed in memory on this PC. It is never recorded, saved or sent anywhere.
 - Accounts and progress stay in `data/` on this PC.
 - The game makes no network calls outside `127.0.0.1`.
+
+## 📜 License
+
+[MIT](LICENSE) © 2026 Sriram Bhaskara. three.js in `web/vendor/three/` keeps its own MIT licence.
 
 ---
 
