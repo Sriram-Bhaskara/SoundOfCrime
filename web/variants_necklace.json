@@ -503,7 +503,32 @@
     },
     "savitri": {}
    }
-  }
+  },
+  "overheard": [
+   {
+    "id": "O1",
+    "room": "courtyard",
+    "after": 3,
+    "where": "behind the rangoli stand",
+    "label": "Whispers by the rangoli",
+    "lines": [
+     [
+      "anita",
+      "Joseph, please, delete that photo. At quarter to ten I was out in the garden. Ajji would never forgive me for leaving the puja."
+     ],
+     [
+      "joseph",
+      "Your secret is safe with me. But the detective is asking everyone."
+     ]
+    ],
+    "reveals": [
+     "savitriSawAnita"
+    ],
+    "sets": [
+     "heardAnita"
+    ]
+   }
+  ]
  },
  "joseph": {
   "clues": {
@@ -975,6 +1000,31 @@
     },
     "savitri": {}
    }
-  }
+  },
+  "overheard": [
+   {
+    "id": "O1",
+    "room": "kitchen",
+    "after": 3,
+    "where": "behind the kitchen door",
+    "label": "Whispers in the kitchen",
+    "lines": [
+     [
+      "sundar",
+      "Amma, at quarter to ten I was in the garage, fixing the car. I told the detective I was at the gate. I didn't want to lose my job."
+     ],
+     [
+      "savitri",
+      "Foolish boy. A lie is how innocent people get blamed. Tell the truth."
+     ]
+    ],
+    "reveals": [
+     "sundarInGarage"
+    ],
+    "sets": [
+     "heardSundar"
+    ]
+   }
+  ]
  }
 }

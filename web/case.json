@@ -1652,5 +1652,30 @@
     "by": "lakshmi"
    }
   }
- }
+ },
+ "overheard": [
+  {
+   "id": "O1",
+   "room": "kitchen",
+   "after": 3,
+   "where": "behind the kitchen door",
+   "label": "Whispers in the kitchen",
+   "lines": [
+    [
+     "lakshmi",
+     "Panditji, please don't tell Ajji. At quarter past ten I wasn't in the kitchen. I was out in the garden, giving laddoos to the children."
+    ],
+    [
+     "raghavan",
+     "Then say so, child. Hiding it only makes you look guilty."
+    ]
+   ],
+   "reveals": [
+    "lakshmiOut"
+   ],
+   "sets": [
+    "heardLakshmi"
+   ]
+  }
+ ]
 }

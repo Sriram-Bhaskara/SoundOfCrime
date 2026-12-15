@@ -1443,5 +1443,30 @@
     "thanks": "Go, go. And take a jalebi for the road."
    }
   }
+ ],
+ "overheard": [
+  {
+   "id": "O1",
+   "room": "kitchen",
+   "after": 3,
+   "where": "behind the kitchen door",
+   "label": "Whispers in the kitchen",
+   "lines": [
+    [
+     "sundar",
+     "Amma, at quarter to ten I was in the garage, fixing the car. I told the detective I was at the gate. I didn't want to lose my job."
+    ],
+    [
+     "savitri",
+     "Foolish boy. A lie is how innocent people get blamed. Tell the truth."
+    ]
+   ],
+   "reveals": [
+    "sundarInGarage"
+   ],
+   "sets": [
+    "heardSundar"
+   ]
+  }
  ]
 }

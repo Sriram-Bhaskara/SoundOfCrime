@@ -152,6 +152,9 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>B</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Case board · Hint · Accuse |
 | Walking (default) | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, click, <kbd>Enter</kbd> | Walk around each room in first person. Click an object (or its label) to walk to it and examine it, or walk up to it and press Enter. The narrator names what you are next to. While walking, <kbd>T</kbd> opens Suspects and <kbd>X</kbd> opens Accuse, because S and A walk |
 | Guided mode | <kbd>G</kbd> | For screen readers: the arrow keys jump between the sounds in the room and Enter steps up to one. <kbd>G</kbd> again to walk |
+| Overheard | <kbd>O</kbd> | After a few clues, you may overhear two people whispering behind a door. What you hear becomes evidence on your case board. <kbd>O</kbd> plays it again |
+| Casebook | <kbd>C</kbd> on the case screen | Each case has 3 possible thieves, so there are 9 to catch. The casebook shows who you have caught, your stars, and 11 badges (No help needed, Lie catcher, Sharp ears, Eavesdropper, Hard-boiled, Grand master and more). A replay prefers a thief you have not caught yet |
+| Hard mode | <kbd>D</kbd> on the case screen | Opens after your first solved case. The chime says only near or far (no left or right), each hint costs a star, and an accusation padded with extra evidence is turned down. Still no timers and no game over |
 | Case board | <kbd>1</kbd>–<kbd>4</kbd> | People (who is ruled out, who lied), Facts, Timeline, Notes. Read aloud as a list |
 | Interrogation | hold <kbd>Space</kbd> | Ask any question out loud (Whisper on OpenVINO) |
 | Interrogation | type, or <kbd>1</kbd>–<kbd>8</kbd> | Type a question, or pick a listed one |

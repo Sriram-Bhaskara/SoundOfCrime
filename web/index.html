@@ -346,6 +346,8 @@ body.nocap #caption .ctext { visibility: hidden; }
 .tl td.gap { color: var(--dim); }
 #boardNotes { width: 100%; border-radius: 14px; border: 1px solid var(--border); background: rgba(0, 0, 0, 0.3); color: inherit; font: 500 16px/1.5 var(--font-ui); padding: 12px 14px; resize: vertical; }
 .chain .clue.stmt { background: linear-gradient(180deg, #DCE6F2, #C3D2E6); }
+.chain .clue.stmt.heard { background: linear-gradient(180deg, #E8DDF3, #D2C2E8); }
+.chain .clue.stmt.heard .cid { color: #5B21B6; }
 .chain .clue.stmt .cid { color: #1E3A8A; }
 
 .talk { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; width: min(1220px, 100%); height: 100%; max-height: 820px; padding: 22px; }
@@ -420,6 +422,33 @@ body.nocap #caption .ctext { visibility: hidden; }
 .stat { padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); }
 .stat b { display: block; font: 700 32px var(--font-display); color: var(--marigold); }
 .stat span { color: var(--muted); font-size: 13.5px; letter-spacing: 1px; text-transform: uppercase; }
+.endbadges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: min(1000px, 100%); }
+.endbadges:empty { display: none; }
+.badge { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--card); text-align: left; }
+.badge .bi { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.06); color: var(--dim); flex: none; }
+.badge.on .bi { background: linear-gradient(140deg, #FDBA21, #F97316); color: #1A1205; }
+.badge b { display: block; font: 700 15px var(--font-ui); }
+.badge small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.badge:not(.on) { opacity: 0.62; }
+.badge.new { border-color: rgba(253, 186, 33, 0.65); box-shadow: 0 0 0 1px rgba(253, 186, 33, 0.25), 0 14px 34px -18px #FDBA21; animation: rise 0.8s var(--ease-out) both; animation-delay: calc(1.3s + var(--i, 0) * 140ms); }
+.badgegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; width: min(1100px, 100%); }
+#scr-book { flex-direction: column; align-items: center; justify-content: flex-start; padding: 84px 20px 40px; gap: 14px; overflow-y: auto; }
+#scr-book h2 { margin: 0; }
+.booksum { color: var(--muted); font-size: 17px; margin: 0; text-align: center; }
+.bookcases { display: grid; grid-template-columns: repeat(3, minmax(0, 340px)); gap: 18px; justify-content: center; width: 100%; }
+.bookcase { border-radius: 22px; border: 1px solid var(--border); background: linear-gradient(170deg, rgba(40, 34, 74, 0.9), rgba(14, 12, 30, 0.95)); padding: 18px; display: flex; flex-direction: column; gap: 10px; animation: rise 0.7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.bookcase .cnum { font: 600 12px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; color: var(--marigold); }
+.bookcase h3 { margin: 0; font: 700 21px var(--font-display); }
+.bookcase .bmeta { color: var(--muted); font-size: 14px; }
+.thieves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.thief { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.thief .portrait, .thief .qmark { width: 84px; height: 88px; }
+.thief .qmark { display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.05); border: 1px dashed rgba(255, 255, 255, 0.2); font: 700 36px var(--font-display); color: var(--dim); }
+.thief b { color: var(--text); font-size: 13px; }
+.thief.caught span { color: #86EFAC; }
+.booksub { margin: 6px 0 0; font: 700 22px var(--font-display); }
+#caseHard.hardon { border-color: rgba(244, 63, 94, 0.6); background: rgba(244, 63, 94, 0.14); }
+@media (max-width: 900px) { .bookcases { grid-template-columns: 1fr; } }
 
 #aipanel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 80; width: min(460px, 96vw); padding: 22px; overflow-y: auto; background: linear-gradient(180deg, rgba(22, 18, 50, 0.97), rgba(10, 8, 26, 0.98)); border-left: 1px solid rgba(99, 102, 241, 0.35); transform: translateX(104%); visibility: hidden; transition: transform 0.55s var(--ease-out), visibility 0s 0.55s; box-shadow: -30px 0 80px -30px rgba(99, 102, 241, 0.5); font-size: 15px; }
 #aipanel.open { transform: none; visibility: visible; transition: transform 0.55s var(--ease-out), visibility 0s; }
@@ -623,9 +652,22 @@ body.walking input, body.walking textarea { -webkit-user-select: text; user-sele
   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
     <button class="btn primary" id="caseGo" style="min-height:58px;padding:0 32px;font-size:18px"></button>
     <button class="btn hidden" id="caseRestart"><svg class="i"><use href="#i-redo"/></svg>Start over</button>
+    <button class="btn hidden" id="caseHard"></button>
+    <button class="btn" id="caseBook"><svg class="i"><use href="#i-book"/></svg>Casebook <span class="kbd">C</span></button>
     <button class="btn ghost" id="caseBack"><svg class="i"><use href="#i-left"/></svg>Change detective</button>
   </div>
-  <div class="muted"><span class="kbd">1</span>–<span class="kbd">3</span> or <span class="kbd">←</span> <span class="kbd">→</span> choose · <span class="kbd">Enter</span> open · <span class="kbd">Esc</span> back</div>
+  <div class="muted"><span class="kbd">1</span>–<span class="kbd">3</span> or <span class="kbd">←</span> <span class="kbd">→</span> choose · <span class="kbd">Enter</span> open · <span class="kbd">C</span> casebook · <span class="kbd">D</span> difficulty · <span class="kbd">Esc</span> back</div>
+</section>
+
+<section class="screen" id="scr-book">
+  <span class="eyebrow"><svg class="i"><use href="#i-book"/></svg>Casebook</span>
+  <h2>Your casebook</h2>
+  <p class="booksum" id="bookSum"></p>
+  <div class="bookcases" id="bookCases"></div>
+  <h3 class="booksub">Badges</h3>
+  <div class="badgegrid" id="bookBadges"></div>
+  <button class="btn" id="bookBack"><svg class="i"><use href="#i-left"/></svg>Back to cases</button>
+  <div class="muted"><span class="kbd">R</span> read again · <span class="kbd">Esc</span> back</div>
 </section>
 
 <section class="screen" id="scr-story">
@@ -684,6 +726,7 @@ body.walking input, body.walking textarea { -webkit-user-select: text; user-sele
     <p class="lead" id="endLine"></p>
     <p class="endgoal" id="endGoal" role="status"></p>
     <div class="statgrid" id="endStats"></div>
+    <div class="endbadges" id="endBadges" aria-label="New badges"></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
       <button class="btn primary" id="endCases"><svg class="i"><use href="#i-search"/></svg>Choose another case</button>
       <button class="btn" id="endAgain"><svg class="i"><use href="#i-redo"/></svg>Play again</button>
@@ -744,8 +787,8 @@ body.walking input, body.walking textarea { -webkit-user-select: text; user-sele
 <div id="toast" role="status"></div>
 <div class="sr" id="live" aria-live="assertive"></div>
 
-<script src="matcher.js?v=20261215za"></script>
-<script src="engine.js?v=20261215za"></script>
+<script src="matcher.js?v=20261216a"></script>
+<script src="engine.js?v=20261216a"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1014,7 +1057,8 @@ const SFX = {
   win() { if (!audio()) return; const t = T(); [392, 523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => blip(AU.sfx, { t: t + i * 0.12, type: 'triangle', f, d: 0.9, v: 0.15 })); },
   rec() { if (!audio()) return; blip(AU.sfx, { f: 660, f2: 990, d: 0.1, v: 0.12 }); },
   recEnd() { if (!audio()) return; blip(AU.sfx, { f: 990, f2: 660, d: 0.1, v: 0.12 }); },
-  step() { if (!audio()) return; burst(AU.sfx, { type: 'lowpass', f: 380 + Math.random() * 160, d: 0.09, v: 0.16 }); }
+  step() { if (!audio()) return; burst(AU.sfx, { type: 'lowpass', f: 380 + Math.random() * 160, d: 0.09, v: 0.16 }); },
+  murmur() { if (!audio()) return; const t = T(), s = noise(), f = F('bandpass', 420, 1.4), g = G(0); s.connect(f); f.connect(g); g.connect(AU.sfx); for (let i = 0; i < 14; i++) g.gain.setTargetAtTime(i % 3 === 2 ? 0.01 : 0.05 + Math.random() * 0.09, t + i * 0.13, 0.03); g.gain.setTargetAtTime(0.0001, t + 1.9, 0.08); setTimeout(() => s.stop(), 2400); }
 };
 
 const MUS = { bus: null, src: null, tension: 0, duck: false };
@@ -1144,7 +1188,7 @@ document.addEventListener('pointermove', e => {
 let hoverEl = null;
 document.addEventListener('pointerover', e => { const b = e.target.closest('.btn, .qchip, .scard, .orb, .dcard'); if (b && b !== hoverEl) { hoverEl = b; SFX.hover(); } });
 
-const SCREENS = ['splash', 'auth', 'detective', 'cases', 'story', 'game', 'end'];
+const SCREENS = ['splash', 'auth', 'detective', 'cases', 'book', 'story', 'game', 'end'];
 function go(name, at) {
   const pt = at || lastPt;
   S.screen = name; S.ctx = name; S.screenAt = performance.now();
@@ -1158,7 +1202,7 @@ function go(name, at) {
   sync3D();
 }
 function openOverlay(id) { endSearch(); closeOverlays(true); $('#ov-' + id).classList.add('open'); S.ctx = id; SFX.whoosh(); }
-function closeOverlays(silent) { if (S.ctx === 'talk' || S.ctx === 'accuse') setTension(0); const was = $$('.overlay.open').length; $$('.overlay').forEach(o => o.classList.remove('open')); if (S.ctx === 'talk') stopRec(true); S.ctx = S.screen; $('#evtray').classList.remove('open'); if (was && !silent && S.screen === 'game') document.activeElement && document.activeElement.blur(); }
+function closeOverlays(silent) { if (S.ctx === 'talk' || S.ctx === 'accuse') setTension(0); const was = $$('.overlay.open').length; $$('.overlay').forEach(o => o.classList.remove('open')); if (S.ctx === 'talk') stopRec(true); S.ctx = S.screen; $('#evtray').classList.remove('open'); if (was && !silent && S.screen === 'game') { document.activeElement && document.activeElement.blur(); setTimeout(checkOverheard, 300); } }
 $$('[data-close]').forEach(b => b.addEventListener('click', () => closeOverlays()));
 $$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOverlays(); }));
 
@@ -1213,6 +1257,7 @@ function onLoggedIn(user, guest) {
   const d = user.data || {};
   S.set = { ...DEF_SET, ...(d.settings || {}) }; delete S.set.blind;
   S.stats = { solved: 0, best: 0, ...(d.stats || {}) };
+  if (!S.stats.caught && S.stats.culprits) S.stats.caught = Object.fromEntries(Object.entries(S.stats.culprits).filter(([k]) => (S.stats.cases || {})[k]).map(([k, v]) => [k, [v]]));
   S.saves = { ...(d.saves || {}) }; Object.values(S.saves).forEach(SOCEngine.migrateSave);
   if (d.save && d.save.det && !S.saves[d.save.case || 'veena']) S.saves[d.save.case || 'veena'] = SOCEngine.migrateSave(d.save);
   useCase(S.stats.last);
@@ -1283,8 +1328,8 @@ function prepareCase() {
 function pickCulprit() {
   const b = baseCulprit(CASE), pool = [b, ...Object.keys(VARIANTS[CASE.id] || {}).filter(id => CASE.suspects.some(s => s.id === id))];
   if (!(S.stats.cases || {})[CASE.id] || pool.length < 2) return b;
-  const last = (S.stats.culprits || {})[CASE.id] || b, opts = pool.filter(id => id !== last);
-  return opts[Math.floor(Math.random() * opts.length)];
+  const last = (S.stats.culprits || {})[CASE.id] || b, opts = pool.filter(id => id !== last), got = (S.stats.caught || {})[CASE.id] || [], fresh = opts.filter(id => !got.includes(id)), from = fresh.length ? fresh : opts;
+  return from[Math.floor(Math.random() * from.length)];
 }
 function useCase(id) {
   CASE = CASES.find(c => c.id === id) || CASES[0];
@@ -1313,13 +1358,13 @@ function applyLayout() {
     r.spots = order;
   });
 }
-function newSave() { const replay = !!(S.stats.cases || {})[CASE.id]; return { version: SOCEngine.SAVE_VERSION, ev: [], case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, layout: replay ? shuffleLayout() : null, culprit: pickCulprit(), stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, start: Date.now() } }; }
+function newSave() { const replay = !!(S.stats.cases || {})[CASE.id]; return { version: SOCEngine.SAVE_VERSION, ev: [], case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, layout: replay ? shuffleLayout() : null, culprit: pickCulprit(), hard: !!S.stats.hard && hardOK(), stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, miss: 0, start: Date.now() } }; }
 let caseIdx = 0;
 function caseState(c) { return S.saves[c.id] ? 'progress' : (S.stats.cases || {})[c.id] ? 'solved' : 'new'; }
 function caseTag(c) {
   const st = caseState(c);
   if (st === 'progress') return `In progress · ${S.saves[c.id].found.length} of ${Object.keys(c.clues).length} clues`;
-  if (st === 'solved') return 'Solved · ' + S.stats.cases[c.id] + ' of 3 stars · replay for a new thief';
+  if (st === 'solved') return 'Solved · ' + S.stats.cases[c.id] + ' of 3 stars · ' + caughtIn(c).length + ' of ' + thievesOf(c).length + ' thieves caught';
   return 'New case';
 }
 function showCases() {
@@ -1336,7 +1381,53 @@ function renderCases() {
   const sv = S.saves[CASES[caseIdx].id];
   $('#caseGo').innerHTML = icon(sv ? 'i-play' : 'i-search') + (sv ? 'Continue case' : 'Open case file');
   $('#caseRestart').classList.toggle('hidden', !sv);
+  renderHard();
 }
+function hardOK() { return (S.stats.solved || 0) > 0; }
+function renderHard() {
+  const b = $('#caseHard'); b.classList.toggle('hidden', !hardOK()); b.classList.toggle('hardon', !!S.stats.hard);
+  b.innerHTML = icon('i-gauge') + 'Difficulty: ' + (S.stats.hard ? 'Hard' : 'Standard') + ' <span class="kbd">D</span>';
+}
+function toggleHard() {
+  if (!hardOK()) return say('narrator', 'Hard mode opens after you solve your first case.', { noCaption: true });
+  S.stats.hard = !S.stats.hard; persist(); renderHard(); SFX.click();
+  say('narrator', S.stats.hard ? 'Hard mode. The chime no longer tells you left or right, each hint costs a star, and your proof must be tight. Still no timers. It starts with your next new case.' : 'Standard mode.', { noCaption: true });
+}
+$('#caseHard').onclick = () => toggleHard();
+function thievesOf(c) { const b = baseCulprit(c); return [b, ...Object.keys(VARIANTS[c.id] || {}).filter(id => id !== b && c.suspects.some(s => s.id === id))]; }
+function caughtIn(c) { const t = thievesOf(c); return ((S.stats.caught || {})[c.id] || []).filter(id => t.includes(id)); }
+const totalThieves = () => CASES.reduce((n, c) => n + thievesOf(c).length, 0);
+const totalCaught = () => CASES.reduce((n, c) => n + caughtIn(c).length, 0);
+const BADGES = [
+  { id: 'first', name: 'First case closed', desc: 'Solve any case.', test: () => true },
+  { id: 'sweep', name: 'Clean sweep', desc: 'Find every clue in a case.', test: x => x.found === x.tot },
+  { id: 'nohint', name: 'No help needed', desc: 'Solve a case without any hints.', test: x => x.st.hints === 0 },
+  { id: 'firsttry', name: 'First try', desc: 'Solve a case with no wrong accusations.', test: x => x.st.wrong === 0 },
+  { id: 'lies', name: 'Lie catcher', desc: 'Catch every lie in a case.', test: x => x.liars > 0 && x.lies >= x.liars },
+  { id: 'ears', name: 'Sharp ears', desc: 'Find every clue with two or fewer empty searches.', test: x => x.found === x.tot && (x.st.miss || 0) <= 2 },
+  { id: 'eaves', name: 'Eavesdropper', desc: 'Overhear a secret conversation.', test: x => x.heard > 0 },
+  { id: 'voice', name: 'Voice detective', desc: 'Ask three questions with your voice.', test: x => (x.st.voice || 0) >= 3 },
+  { id: 'hard', name: 'Hard-boiled', desc: 'Solve a case on Hard.', test: x => x.hard },
+  { id: 'set', name: 'Full set', desc: 'Catch all three thieves of one case.', test: x => x.setDone },
+  { id: 'grand', name: 'Grand master', desc: 'Catch all nine thieves.', test: x => x.allDone }
+];
+function badgeHTML(b, on, extra, i) { return `<div class="badge ${on ? 'on' : ''} ${extra || ''}" style="--i:${i || 0}"><span class="bi"><svg class="i"><use href="#i-star"/></svg></span><span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></span></div>`; }
+function bookStars(c) { const n = (S.stats.cases || {})[c.id] || 0, h = (S.stats.hardStars || {})[c.id]; return (n ? n + ' of 3 stars' : 'Not solved yet') + (h ? ' · Hard: ' + h + ' of 3' : ''); }
+function showBook() {
+  go('book'); setAmbience('menu');
+  const got = S.stats.badges || {}, n = BADGES.filter(b => got[b.id]).length;
+  $('#bookSum').textContent = `You have caught ${totalCaught()} of ${totalThieves()} thieves and earned ${n} of ${BADGES.length} badges. Every replay can bring a new thief.`;
+  $('#bookCases').innerHTML = CASES.map((c, i) => { const g = caughtIn(c); return `<div class="bookcase" style="--i:${i}"><div class="cnum">Case ${c.num}</div><h3>${esc(c.title)}</h3><div class="bmeta">${esc(bookStars(c))}</div><div class="thieves">${thievesOf(c).map(id => { const sp = c.suspects.find(x => x.id === id); return g.includes(id) ? `<div class="thief caught">${portrait(id)}<b>${esc(sp.name)}</b><span>Caught</span></div>` : '<div class="thief"><div class="qmark">?</div><b>Unknown thief</b><span>Not caught yet</span></div>'; }).join('')}</div></div>`; }).join('');
+  $('#bookBadges').innerHTML = BADGES.map((b, i) => badgeHTML(b, !!got[b.id], '', i)).join('');
+  sayBook();
+}
+function sayBook() {
+  const got = S.stats.badges || {}, on = BADGES.filter(b => got[b.id]), off = BADGES.filter(b => !got[b.id]);
+  const cases = CASES.map(c => { const g = caughtIn(c), left = thievesOf(c).length - g.length; return `Case ${c.num}, ${c.title}: ${g.length ? 'caught ' + g.map(id => c.suspects.find(x => x.id === id).name).join(' and ') : 'no thieves caught yet'}${left ? `, ${left} still unknown` : ', all caught'}.`; }).join(' ');
+  say('narrator', `Casebook. ${$('#bookSum').textContent} ${cases} ${on.length ? 'Badges earned: ' + on.map(b => b.name).join(', ') + '.' : 'No badges yet.'} ${off.length ? 'Next badge to try: ' + off[0].name + '. ' + off[0].desc : ''} Press Escape to go back.`, { noCaption: true });
+}
+$('#caseBook').onclick = () => showBook();
+$('#bookBack').onclick = () => showCases();
 function pickCase(i, voice) {
   caseIdx = (i + CASES.length) % CASES.length; renderCases();
   const b = $$('#caseGrid .casecard')[caseIdx]; if (b) b.focus({ preventScroll: false });
@@ -1412,7 +1503,7 @@ async function enterRoom(id, mode) {
   if (mode === 'first') t += ' Use the left and right arrows to listen, and Enter to walk up to a sound. Clues are hidden, so search around each place. Press H any time for a hint.';
   if (mode === 'resume') t = 'Welcome back, detective. ' + t;
   await sleep(500);
-  say('narrator', t);
+  say('narrator', t).then(checkOverheard);
   if (mode === 'first' && !S.save.tut) setTimeout(() => { if (S.ctx === 'game') openCoach(); }, 900);
 }
 function renderOrbs() {
@@ -1460,12 +1551,12 @@ const SR = { on: false, i: 0, n: 1, tried: [] };
 function nooksFor(s) { return NOOKS[s.id] || ['The left side', 'The middle', 'The right side']; }
 function hideAt(r, s) { const h = S.save.hide || (S.save.hide = {}), k = r.id + s.id; if (h[k] === undefined) { h[k] = Math.floor(Math.random() * 3); persist(); } return h[k]; }
 function chime() { const r = CASE_ROOM(), h = hideAt(r, r.spots[SR.i]); return { d: Math.abs(h - SR.n), dir: Math.sign(h - SR.n) }; }
-function chimeWords() { const { d, dir } = chime(), w = dir < 0 ? 'left' : 'right'; return d === 0 ? 'The chime is loud, right here.' : d === 1 ? `The chime is close, to your ${w}.` : `The chime is faint, far to your ${w}.`; }
-function chimeTag() { const { d, dir } = chime(), a = dir < 0 ? '←' : '→'; return d === 0 ? 'Chime: loud here' : d === 1 ? `Chime: close ${a}` : `Chime: faint ${a}${a}`; }
+function chimeWords() { const { d, dir } = chime(), w = dir < 0 ? 'left' : 'right'; if (S.save && S.save.hard) return d === 0 ? 'The chime is loud, right here.' : d === 1 ? 'The chime is close.' : 'The chime is faint.'; return d === 0 ? 'The chime is loud, right here.' : d === 1 ? `The chime is close, to your ${w}.` : `The chime is faint, far to your ${w}.`; }
+function chimeTag() { const { d, dir } = chime(), a = dir < 0 ? '←' : '→'; if (S.save && S.save.hard) return d === 0 ? 'Chime: loud here' : d === 1 ? 'Chime: close' : 'Chime: faint'; return d === 0 ? 'Chime: loud here' : d === 1 ? `Chime: close ${a}` : `Chime: faint ${a}${a}`; }
 function searchPing() {
   if (!audio()) return;
   const { d, dir } = chime(), p = AU.ctx.createStereoPanner(), t = T();
-  p.pan.value = d ? dir * 0.85 : 0; p.connect(AU.sfx);
+  p.pan.value = d && !(S.save && S.save.hard) ? dir * 0.85 : 0; p.connect(AU.sfx);
   const f = [1568, 1046.5, 784][d], v = [0.2, 0.09, 0.035][d];
   blip(p, { t, f, d: 0.4, v });
   if (!d) blip(p, { t: t + 0.13, f: f * 1.5, d: 0.35, v: v * 0.7 });
@@ -1505,6 +1596,7 @@ function searchNook() {
   const r = CASE_ROOM(), s = r.spots[SR.i], h = hideAt(r, s), nk = nooksFor(s);
   if (SR.n === h) { flyClue(s.clue, $$('#search .nook')[SR.n]); endSearch(); return foundClue(s, nk[h]); }
   if (!SR.tried.includes(SR.n)) SR.tried.push(SR.n);
+  S.save.stats.miss = (S.save.stats.miss || 0) + 1;
   SFX.click(); renderSearch();
   say('narrator', `You search ${nk[SR.n].toLowerCase()}. Nothing there. ${chimeWords()}`);
 }
@@ -1519,8 +1611,29 @@ async function foundClue(s, where) {
   SFX.clue(); banner('New clue', c.name, true);
   updateOrbs(); updateProgress();
   await say('narrator', `Found it, ${where.toLowerCase()}! New clue: ${c.name}. ${c.text}`);
-  if (S.save.found.length === Object.keys(CASE.clues).length) say('narrator', 'You have found every clue. Question the suspects, then make your accusation.');
+  if (S.save.found.length === Object.keys(CASE.clues).length) await say('narrator', 'You have found every clue. Question the suspects, then make your accusation.');
+  checkOverheard();
 }
+const heardO = () => (CASE.overheard || []).filter(o => (S.save.ev || []).includes('o:' + o.id));
+let OVP = false;
+function pendingOverheard() {
+  if (OVP || !S.save || S.ctx !== 'game' || SR.on) return null;
+  return (CASE.overheard || []).find(o => o.room === S.room && S.save.found.length >= o.after && !(S.save.ev || []).includes('o:' + o.id)) || null;
+}
+function checkOverheard() { const o = pendingOverheard(); if (o) setTimeout(() => { if (pendingOverheard() === o) playOverheard(o, false); }, 700); }
+async function playOverheard(o, again) {
+  OVP = true;
+  try {
+    if (window.SCENE3D && SCENE3D.walkStop) SCENE3D.walkStop();
+    SFX.murmur(); banner('Overheard', o.label, true);
+    await say('narrator', again ? `You remember the voices ${o.where}.` : `Wait. You hear voices ${o.where}. Stay quiet, and listen.`);
+    for (const [who, t] of o.lines) { if (S.ctx !== 'game') return; await say(who, t); }
+    if (again || S.ctx !== 'game') return;
+    noteEv('o:' + o.id); (o.sets || []).forEach(addFlag); persist(); updateObjective();
+    say('narrator', 'You overheard something useful. It is on your case board now, and you can use it as evidence. Press O to hear it again.');
+  } finally { OVP = false; }
+}
+function replayOverheard() { const h = heardO(); if (!h.length) return say('narrator', 'You have not overheard anything yet. Keep searching, and keep your ears open.', { noCaption: true }); playOverheard(h[h.length - 1], true); }
 async function examine() {
   const r = CASE_ROOM(), s = r.spots[S.focus];
   if (s.clue && !S.save.found.includes(s.clue)) return startSearch();
@@ -1868,6 +1981,7 @@ async function judge() {
 }
 
 function hint() {
+  if (S.save.hard && !S.save.hardWarn) { S.save.hardWarn = 1; persist(); return say('narrator', 'In hard mode, each hint costs a star at the end. Press H again if you still want one.'); }
   S.save.stats.hints++; persist();
   const st = S.det.hint, f = S.save.found;
   const pre = st === 'calm' ? 'Take your time. ' : st === 'logic' ? 'Let us think. ' : '';
@@ -1889,29 +2003,38 @@ function showEnd() {
   const lies = liesUncovered();
   const st = S.save.stats, mins = Math.max(1, Math.round(((st.end || Date.now()) - st.start) / 60000));
   const found = S.save.found.length, tot = Object.keys(CASE.clues).length;
-  let stars = 3; if (st.wrong > 0) stars--; if (st.hints > 3 || found < tot - 2) stars--; stars = Math.max(1, stars);
+  const hard = !!S.save.hard, heard = heardO().length;
+  let stars = 3; if (st.wrong > 0) stars--; if (hard) { stars -= Math.min(2, st.hints); if (found < tot - 2) stars--; } else if (st.hints > 3 || found < tot - 2) stars--; stars = Math.max(1, stars);
   const rank = stars === 3 ? 'Master Detective' : stars === 2 ? 'Sharp Detective' : 'Rookie Detective';
   const prev = (S.stats.cases || {})[CASE.id] || 0;
   const tips = [];
   if (st.wrong > 0) tips.push('accuse only once, with no wrong guesses');
-  if (st.hints > 3) tips.push('use 3 hints or fewer');
+  if (hard ? st.hints > 0 : st.hints > 3) tips.push(hard ? 'use no hints, since each one costs a star on Hard' : 'use 3 hints or fewer');
   if (found < tot - 2) tips.push(`find at least ${tot - 2} of the ${tot} clues`);
   const goal = stars === 3 ? (prev === 3 ? 'Perfect again.' : 'Perfect case.') + ' Play again: the clues move, and the thief may be someone else.' : 'For more stars next time: ' + tips.join(', and ') + '. When you play again, the clues move, and the thief may be someone else.';
   S.stats.culprits = { ...(S.stats.culprits || {}), [CASE.id]: CASE.solution.culprit };
   S.stats.solved = (S.stats.solved || 0) + 1; S.stats.best = Math.max(S.stats.best || 0, stars);
   S.stats.cases = { ...(S.stats.cases || {}), [CASE.id]: Math.max((S.stats.cases || {})[CASE.id] || 0, stars) };
+  S.stats.caught = { ...(S.stats.caught || {}), [CASE.id]: [...new Set([...((S.stats.caught || {})[CASE.id] || []), CASE.solution.culprit])] };
+  if (hard) S.stats.hardStars = { ...(S.stats.hardStars || {}), [CASE.id]: Math.max((S.stats.hardStars || {})[CASE.id] || 0, stars) };
+  let liars = 0; try { liars = (SOCEngine.validate(CASE).info.liars || []).length; } catch (e) {}
+  const bx = { st, found, tot, lies: lies || 0, liars, heard, hard, setDone: caughtIn(CASE).length >= thievesOf(CASE).length, allDone: totalCaught() >= totalThieves() };
+  const had = S.stats.badges || {}, fresh = BADGES.filter(b => !had[b.id] && b.test(bx));
+  S.stats.badges = { ...had }; fresh.forEach(b => (S.stats.badges[b.id] = Date.now()));
+  const nextB = BADGES.find(b => !S.stats.badges[b.id]);
   delete S.saves[CASE.id]; S.save = null; persist();
   go('end');
   setAmbience('menu');
-  $('#endRank').textContent = rank;
+  $('#endRank').textContent = (hard ? 'Hard · ' : '') + rank;
+  $('#endBadges').innerHTML = fresh.map((b, i) => badgeHTML(b, true, 'new', i)).join('');
   $('#endStars').innerHTML = [0, 1, 2].map(i => `<svg class="i ${i < stars ? '' : 'off'}" style="--i:${i}"><use href="#i-star"/></svg>`).join('');
   $('#endLine').textContent = `${S.det.name} ${CASE.endLine}`;
-  $('#endGoal').textContent = (stars > prev && prev ? 'New personal best! ' : '') + goal;
+  $('#endGoal').textContent = (stars > prev && prev ? 'New personal best! ' : '') + goal + ` Thieves caught: ${totalCaught()} of ${totalThieves()}.` + (nextB ? ` Next badge: ${nextB.name}. ${nextB.desc}` : ' Every badge earned!');
   const items = [[`${found}/${tot}`, 'Clues found'], [st.voice, 'Questions by voice'], [st.typed + st.chips, 'Typed or chosen'], [st.hints, 'Hints used'], [st.wrong, 'Wrong accusations'], [`${mins} min`, 'Case time']];
   if (lies !== null) items.splice(4, 0, [lies, 'Lies uncovered']);
   $('#endStats').innerHTML = items.map(([v, k], i) => `<div class="stat" style="animation:rise .8s var(--ease-out) ${0.8 + i * 0.1}s both"><b>${v}</b><span>${k}</span></div>`).join('');
   SFX.win();
-  say('narrator', `Case closed. Your rank: ${rank}. ${stars} out of 3 stars. ${$('#endGoal').textContent}`, { noCaption: true });
+  say('narrator', `Case closed. Your rank: ${rank}${hard ? ', on Hard' : ''}. ${stars} out of 3 stars. ${fresh.length ? (fresh.length > 1 ? 'New badges: ' : 'New badge: ') + fresh.map(b => b.name).join(', ') + '. ' : ''}${$('#endGoal').textContent}`, { noCaption: true });
 }
 $('#endAgain').onclick = () => { S.save = newSave(); prepareCase(); persist(); runStory('intro'); };
 $('#endCases').onclick = () => showCases();
@@ -1992,7 +2115,14 @@ window.addEventListener('keydown', e => {
     if (k === 'ArrowLeft') setDet(detIdx - 1, true); else if (k === 'ArrowRight') setDet(detIdx + 1, true); else if (k === 'Enter' && performance.now() - S.screenAt > 700) { e.preventDefault(); chooseDetective(); }
     return;
   }
+  if (S.ctx === 'book') {
+    if (k === 'Escape' || k === 'Backspace' || k === 'c' || k === 'C') { e.preventDefault(); showCases(); }
+    else if (k === 'r' || k === 'R') sayBook();
+    return;
+  }
   if (S.ctx === 'cases') {
+    if (k === 'c' || k === 'C') return showBook();
+    if (k === 'd' || k === 'D') return toggleHard();
     if (k === 'ArrowLeft' || k === 'ArrowUp') pickCase(caseIdx - 1, true);
     else if (k === 'ArrowRight' || k === 'ArrowDown') pickCase(caseIdx + 1, true);
     else if (num && CASES[num - 1]) pickCase(num - 1, true);
@@ -2024,6 +2154,7 @@ window.addEventListener('keydown', e => {
     else if (k === 'm' || k === 'M') openMap();
     else if (k === 's' || k === 'S' || k === 't' || k === 'T') openSuspects();
     else if (k === 'n' || k === 'N') openNotebook('clues');
+    else if (k === 'o' || k === 'O') replayOverheard();
     else if (k === 'b' || k === 'B') openBoard();
     else if (k === 'h' || k === 'H') hint();
     else if (k === 'a' || k === 'A' || k === 'x' || k === 'X') openAccuse();
@@ -2136,6 +2267,7 @@ $('#benchBtn').onclick = async () => {
 
 $('#btnBegin').onclick = async () => {
   audio(); setAmbience('menu');
+  await BOOT;
   if (!(await SERVER)) {
     enterWebDemo();
     onLoggedIn({ name: 'Guest', username: 'guest', data: webLoad() }, true);
@@ -2147,7 +2279,7 @@ $('#btnBegin').onclick = async () => {
   say('narrator', 'Welcome to Sound of the Crime. Log in, sign up, or play as a guest.', { noCaption: true });
 };
 
-(async () => {
+const BOOT = (async () => {
   $$('.stagger').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
   const files = await (await fetch('cases.json', { cache: 'no-cache' })).json();
   CASES = await Promise.all(files.map(async p => (await fetch(p, { cache: 'no-cache' })).json()));
@@ -2164,8 +2296,8 @@ $('#btnBegin').onclick = async () => {
   if (!(await SERVER)) enterWebDemo();
 })();
 </script>
-<script src="board.js?v=20261215za"></script>
+<script src="board.js?v=20261216a"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
-<script type="module" src="scene3d.js?v=20261215za"></script>
+<script type="module" src="scene3d.js?v=20261216a"></script>
 </body>
 </html>

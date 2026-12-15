@@ -348,7 +348,32 @@
      "item": "sack"
     }
    }
-  }
+  },
+  "overheard": [
+   {
+    "id": "O1",
+    "room": "courtyard",
+    "after": 3,
+    "where": "behind the courtyard pillar",
+    "label": "Whispers by the pillar",
+    "lines": [
+     [
+      "vikram",
+      "Fine, Panditji, I wasn't on the terrace at quarter past ten. I had some private business. Please don't make a scene."
+     ],
+     [
+      "raghavan",
+      "Private business, on a night like this? The detective will want to hear about it."
+     ]
+    ],
+    "reveals": [
+     "vikramNotTerrace"
+    ],
+    "sets": [
+     "heardVikram"
+    ]
+   }
+  ]
  },
  "raghavan": {
   "clues": {
@@ -769,6 +794,31 @@
      "by": "lakshmi"
     }
    }
-  }
+  },
+  "overheard": [
+   {
+    "id": "O1",
+    "room": "courtyard",
+    "after": 3,
+    "where": "from the terrace stairs",
+    "label": "Voices on the stairs",
+    "lines": [
+     [
+      "lakshmi",
+      "Vikram-anna, you were up on that terrace the whole evening. I saw you every time I looked up."
+     ],
+     [
+      "vikram",
+      "Good. Then tell the detective that, before they start blaming me."
+     ]
+    ],
+    "reveals": [
+     "vikramTerrace"
+    ],
+    "sets": [
+     "heardTerrace"
+    ]
+   }
+  ]
  }
 }
