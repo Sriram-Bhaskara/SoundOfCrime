@@ -1412,7 +1412,7 @@ function objectiveSteps() {
   const caught = (CASE.solution.caught || []).some(f => S.save.flags.includes(f));
   return [
     { t: 'Find clues by listening', c: `${found}/${tot}`, ok: found >= tot, how: 'Use ← → (or click) to pick a sound. Press Enter to examine it. Amber rings have not been checked yet.' },
-    { t: 'Question every suspect', c: `${talked}/${CASE.suspects.length}`, ok: talked >= CASE.suspects.length, how: 'Press S, pick a suspect, then hold Space and ask out loud. You can also tap a numbered question.' },
+    { t: 'Question every suspect', c: `${talked}/${CASE.suspects.length}`, ok: talked >= CASE.suspects.length, how: WEB ? 'Press S and pick a suspect. Type any question, or tap a numbered one.' : 'Press S, pick a suspect, then hold Space and ask out loud. You can also tap a numbered question.' },
     { t: 'Catch a lie with evidence', c: caught ? '✓' : '', ok: caught, how: 'While questioning, press E and show a clue that breaks their story.' },
     { t: 'Name the thief with proof', c: '', ok: false, how: 'Press A. Pick the suspect, then the two clues that prove it.' }
   ];
@@ -1580,7 +1580,7 @@ function showAI(stt, m) {
   const parts = [];
   if (stt) parts.push(`<span>Whisper · ${stt.ms} ms</span>`);
   if (m) parts.push(`<span>BGE match · ${m.ms} ms</span>`, `<span>${m.intent ? 'intent “' + m.intent + '” · ' + m.score : 'no confident match · ' + m.score}</span>`, `<span>OpenVINO ${esc(S.ai.device || 'CPU')}</span>`);
-  else parts.push('<span>Offline keyword matching (AI not loaded)</span>');
+  else parts.push('<span>Offline question matching (AI not loaded)</span>');
   $('#aistrip').innerHTML = parts.join('');
 }
 const STOP = new Set('a an the is are was were do did does you your i me my to of in on at for and or what where when who why how it this that have has had be been can could would will tonight night please tell about there any'.split(' '));
