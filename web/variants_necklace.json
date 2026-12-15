@@ -282,23 +282,28 @@
    "items": {
     "grease": {
      "owner": "sundar",
-     "crime": true
+     "crime": true,
+     "name": "engine grease"
     },
     "duster": {
      "owner": "sundar",
-     "crime": true
+     "crime": true,
+     "name": "yellow duster"
     },
     "phone": {
      "owner": "sundar",
-     "crime": true
+     "crime": true,
+     "name": "lost phone"
     },
     "rouge": {
      "owner": "anita",
-     "crime": false
+     "crime": false,
+     "name": "jeweller's rouge"
     },
     "redcloth": {
      "owner": "anita",
-     "crime": false
+     "crime": false,
+     "name": "red polishing cloth"
     }
    },
    "truth": {
@@ -688,23 +693,28 @@
    "items": {
     "lenscloth": {
      "owner": "joseph",
-     "crime": true
+     "crime": true,
+     "name": "blue lens cloth"
     },
     "camerabag": {
      "owner": "joseph",
-     "crime": true
+     "crime": true,
+     "name": "spare camera bag"
     },
     "phone": {
      "owner": "joseph",
-     "crime": true
+     "crime": true,
+     "name": "lost phone"
     },
     "rouge": {
      "owner": "anita",
-     "crime": false
+     "crime": false,
+     "name": "jeweller's rouge"
     },
     "redcloth": {
      "owner": "anita",
-     "crime": false
+     "crime": false,
+     "name": "red polishing cloth"
     }
    },
    "truth": {

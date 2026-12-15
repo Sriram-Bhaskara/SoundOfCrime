@@ -324,6 +324,29 @@ body.nocap #caption .ctext { visibility: hidden; }
 .tcard ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .tcard li.flag { color: #FDA4AF; }
 .subtabs { display: flex; gap: 8px; }
+.blist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.blist li { border-radius: 16px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 15.5px; line-height: 1.45; }
+.blist li b { color: var(--brass); font-size: 16px; }
+.blist li.out { opacity: 0.72; }
+.blist li.open { border-color: rgba(253, 186, 33, 0.45); }
+.blist li .lie, .blist li.odd { color: #FDA4AF; }
+.blist li .tie { color: #86EFAC; }
+.blist li small { color: var(--dim); font-size: 13px; }
+.blist li:focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; }
+.bh { display: block; margin: 18px 0 8px; font: 700 15px var(--font-ui); letter-spacing: 1px; text-transform: uppercase; color: var(--brass); }
+.tl-wrap { overflow-x: auto; }
+.tl { border-collapse: separate; border-spacing: 4px; width: 100%; font-size: 14.5px; }
+.tl caption { text-align: left; color: var(--dim); font-size: 13px; padding-bottom: 6px; }
+.tl th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 8px; white-space: nowrap; }
+.tl th.crime { color: #FDE68A; }
+.tl td { padding: 10px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); text-align: center; }
+.tl td.crime { background: rgba(253, 186, 33, 0.12); }
+.tl td.at { color: #E2E8F0; font-weight: 600; }
+.tl td.away { color: #FDA4AF; }
+.tl td.gap { color: var(--dim); }
+#boardNotes { width: 100%; border-radius: 14px; border: 1px solid var(--border); background: rgba(0, 0, 0, 0.3); color: inherit; font: 500 16px/1.5 var(--font-ui); padding: 12px 14px; resize: vertical; }
+.chain .clue.talk { background: linear-gradient(180deg, #DCE6F2, #C3D2E6); }
+.chain .clue.talk .cid { color: #1E3A8A; }
 
 .talk { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; width: min(1220px, 100%); height: 100%; max-height: 820px; padding: 22px; }
 .talk-left { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; position: relative; }
@@ -618,6 +641,7 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
       <button class="btn" data-act="map"><svg class="i"><use href="#i-map"/></svg>Rooms <span class="kbd">M</span></button>
       <button class="btn" data-act="suspects"><svg class="i"><use href="#i-users"/></svg>Suspects <span class="kbd">S</span></button>
       <button class="btn" data-act="notebook"><svg class="i"><use href="#i-book"/></svg>Notebook <span class="kbd">N</span></button>
+      <button class="btn hidden" data-act="board" id="btnBoard"><svg class="i"><use href="#i-search"/></svg>Case board <span class="kbd">B</span></button>
       <button class="btn" data-act="hint"><svg class="i"><use href="#i-bulb"/></svg>Hint <span class="kbd">H</span></button>
       <button class="btn primary" data-act="accuse"><svg class="i"><use href="#i-gavel"/></svg>Accuse <span class="kbd">A</span></button>
     </div>
@@ -655,6 +679,7 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
 <div class="overlay" id="ov-map"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-map"/></svg><h2>Rooms of the mansion</h2><div class="spacer"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="grid-cards" id="mapGrid"></div></div></div>
 <div class="overlay" id="ov-suspects"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-users"/></svg><h2>Question a suspect</h2><div class="spacer"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="grid-cards" id="suspGrid"></div></div></div>
 <div class="overlay" id="ov-notebook"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-book"/></svg><h2>Detective's notebook</h2><div class="spacer"></div><div class="subtabs"><button class="btn sm" id="nbClues">Clues</button><button class="btn sm ghost" id="nbTest">Testimony</button></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="nbBody"></div></div></div>
+<div class="overlay" id="ov-board"><div class="panel card-glass" role="dialog" aria-modal="true" aria-labelledby="boardTitle"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-search"/></svg><h2 id="boardTitle">Case board</h2><div class="spacer"></div><div class="subtabs" id="boardTabs" role="tablist"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="boardBody" aria-live="polite"></div></div></div>
 <div class="overlay" id="ov-talk"><div class="talk card-glass" id="talkBox">
   <div class="talk-left" id="talkLeft"></div>
   <div class="talk-right">
@@ -1347,6 +1372,7 @@ function side(pos) { return pos < -0.3 ? 'on your left' : pos > 0.3 ? 'on your r
 
 function enterGame(roomId, resumed) {
   go('game');
+  $('#btnBoard').classList.toggle('hidden', !CASE.world);
   updateProgress();
   enterRoom(roomId, resumed ? 'resume' : 'first');
 }
@@ -1523,7 +1549,7 @@ function objectiveSteps() {
     { t: 'Find clues by listening', c: `${found}/${tot}`, ok: found >= tot, how: 'Use ← → (or click) to pick a sound and press Enter to walk up to it. Then move ← → around it and follow the chime to find the hidden clue. Amber rings have not been checked yet.' },
     { t: 'Question every suspect', c: `${talked}/${CASE.suspects.length}`, ok: talked >= CASE.suspects.length, how: WEB ? 'Press S and pick a suspect. Type any question, or tap a numbered one.' : 'Press S, pick a suspect, then hold Space and ask out loud. You can also tap a numbered question.' },
     { t: 'Catch a lie with evidence', c: caught ? '✓' : '', ok: caught, how: 'While questioning, press E and show a clue that breaks their story.' },
-    { t: 'Name the thief with proof', c: '', ok: false, how: 'Press A. Pick the suspect, then the two clues that prove it.' }
+    { t: 'Name the thief with proof', c: '', ok: false, how: CASE.world ? 'Press A. Pick the suspect, then the evidence that proves it. Press B to check your case board first.' : 'Press A. Pick the suspect, then the two clues that prove it.' }
   ];
 }
 function updateObjective() {
@@ -1541,7 +1567,7 @@ function updateObjective() {
 const COACH = [
   { ico: 'i-ear', t: 'Listen to the room', p: 'Every room has three sounds. Wear headphones: each sound comes from its real direction. Use the arrow keys, or click a label, to turn your torch towards a sound.', k: '<span class="kbd">←</span><span class="kbd">→</span> pick a sound' },
   { ico: 'i-search', t: 'Search for hidden clues', p: 'Press Enter on a sound to walk up to it. Clues are hidden around it: move left and right, and follow the chime. It gets louder and closer as you near the clue. Press Enter to search a place. Rings on the floor show progress: amber means not checked, grey means checked, green means you found a clue.', k: '<span class="kbd">Enter</span> walk up / search <span class="kbd">←</span><span class="kbd">→</span> move around <span class="kbd">Esc</span> step back' },
-  { ico: 'i-mic', t: 'Question, then accuse', p: 'Talk to suspects with your own voice. Show them evidence to catch a lie. When you are sure, accuse the thief with two clues as proof. The goal box on the left always shows your next step.', k: '<span class="kbd">S</span> suspects <span class="kbd">E</span> evidence <span class="kbd">A</span> accuse <span class="kbd">H</span> hint' }
+  { ico: 'i-mic', t: 'Question, then accuse', p: 'Talk to suspects with your own voice. Show them evidence to catch a lie. When you are sure, accuse the thief with two clues as proof. The goal box on the left always shows your next step.', k: '<span class="kbd">S</span> suspects <span class="kbd">E</span> evidence <span class="kbd">B</span> case board <span class="kbd">A</span> accuse <span class="kbd">H</span> hint' }
 ];
 let coachI = 0;
 function openCoach() { coachI = 0; renderCoach(); openOverlay('coach'); setTimeout(() => $('#coachNext').focus(), 60); }
@@ -1778,6 +1804,7 @@ $('#mic').addEventListener('click', () => { if (REC.on) stopRec(); else { REC.au
 let ACC = { step: 1, suspect: null, clues: [] };
 function openAccuse() {
   ACC = { step: 1, suspect: null, clues: [] };
+  $('#st2').textContent = CASE.world ? '2 · Evidence as proof' : '2 · Two clues as proof';
   renderAccuse(); openOverlay('accuse'); setTension(2);
   say('narrator', 'Who did it? ' + CASE.suspects.map((s, i) => `${i + 1}, ${s.name}`).join('. ') + '.', { noCaption: true });
 }
@@ -1788,6 +1815,8 @@ function renderAccuse() {
     $('#accBody').innerHTML = `<div class="grid-cards">${CASE.suspects.map((s, i) => `<button class="scard ${ACC.suspect === s.id ? 'sel' : ''}" style="--i:${i};--acc:${s.accent}" data-s="${s.id}" data-who="${s.id}"><span class="kbd num">${i + 1}</span>${portrait(s.id)}<div class="n">${esc(s.name)}</div><div class="r">${esc(s.role)}</div></button>`).join('')}</div>`;
     $$('#accBody .scard').forEach(b => b.onclick = () => pickSuspect(b.dataset.s));
     $('#accGo').disabled = true; $('#accGo').innerHTML = icon('i-right') + 'Next';
+  } else if (CASE.world) {
+    renderChain();
   } else {
     const found = S.save.found;
     $('#accBody').innerHTML = found.length ? `<div class="board">${found.map((id, i) => `<div class="clue pick ${ACC.clues.includes(id) ? 'sel' : ''}" style="--i:${i}" data-c="${id}" tabindex="0"><div class="cid">${i + 1} · CLUE ${id.slice(1)}</div><h4>${esc(CASE.clues[id].name)}</h4><p>${esc(CASE.clues[id].text)}</p></div>`).join('')}</div>` : '<p class="lead">You need clues before you can accuse anyone.</p>';
@@ -1795,10 +1824,10 @@ function renderAccuse() {
     $('#accGo').disabled = ACC.clues.length !== 2; $('#accGo').innerHTML = icon('i-gavel') + 'Accuse ' + esc(CASE.suspects.find(s => s.id === ACC.suspect).name);
   }
 }
-function pickSuspect(id) { ACC.suspect = id; ACC.step = 2; renderAccuse(); const f = S.save.found; say('narrator', `${CASE.suspects.find(s => s.id === id).name}. Now choose two clues as proof. ` + f.map((c, i) => `${i + 1}, ${CASE.clues[c].name}`).join('. '), { noCaption: true }); }
+function pickSuspect(id) { ACC.suspect = id; ACC.step = 2; ACC.ev = []; renderAccuse(); if (CASE.world) return sayChainStart(CASE.suspects.find(s => s.id === id).name); const f = S.save.found; say('narrator', `${CASE.suspects.find(s => s.id === id).name}. Now choose two clues as proof. ` + f.map((c, i) => `${i + 1}, ${CASE.clues[c].name}`).join('. '), { noCaption: true }); }
 function pickClue(id) { const k = ACC.clues.indexOf(id); if (k >= 0) ACC.clues.splice(k, 1); else { if (ACC.clues.length === 2) ACC.clues.shift(); ACC.clues.push(id); } $$('#accBody .clue').forEach(c => c.classList.toggle('sel', ACC.clues.includes(c.dataset.c))); $('#accGo').disabled = ACC.clues.length !== 2; say('narrator', CASE.clues[id].name + (ACC.clues.includes(id) ? ' selected.' : ' removed.') + (ACC.clues.length === 2 ? ' Press Enter to accuse.' : ''), { noCaption: true }); }
 $('#accBack').onclick = () => { ACC.step = 1; ACC.clues = []; renderAccuse(); };
-$('#accGo').onclick = () => { if (ACC.step === 2 && ACC.clues.length === 2) judge(); };
+$('#accGo').onclick = () => { if (ACC.step === 2 && CASE.world && (ACC.ev || []).length) judgeChain(); else if (ACC.step === 2 && ACC.clues.length === 2) judge(); };
 async function judge() {
   const sol = CASE.solution, s = CASE.suspects.find(x => x.id === ACC.suspect);
   closeOverlays(); setTension(2); setTimeout(() => setTension(0), 4000);
@@ -1829,13 +1858,14 @@ function hint() {
     if (room) {
       const sp = room.spots.find(s => s.clue && !f.includes(s.clue));
       h = st === 'sound' ? `Go to the ${room.name} and listen ${side(sp.pos).replace('straight ahead', 'straight ahead of you')}. Examine the ${sp.name.toLowerCase()}.` : `There is still a clue in the ${room.name}.`;
-    } else { const a = (CASE.askFirst || []).find(x => !askedIt(x[0], x[1])); h = a ? a[2] : CASE.finalHint; }
+    } else { const a = (CASE.askFirst || []).find(x => !askedIt(x[0], x[1])); h = engineHint() || (a ? a[2] : CASE.finalHint); }
   }
   toast(h, 6000);
   say('detective', pre + h);
 }
 
 function showEnd() {
+  const lies = liesUncovered();
   const st = S.save.stats, mins = Math.max(1, Math.round(((st.end || Date.now()) - st.start) / 60000));
   const found = S.save.found.length, tot = Object.keys(CASE.clues).length;
   let stars = 3; if (st.wrong > 0) stars--; if (st.hints > 3 || found < tot - 2) stars--; stars = Math.max(1, stars);
@@ -1857,6 +1887,7 @@ function showEnd() {
   $('#endLine').textContent = `${S.det.name} ${CASE.endLine}`;
   $('#endGoal').textContent = (stars > prev && prev ? 'New personal best! ' : '') + goal;
   const items = [[`${found}/${tot}`, 'Clues found'], [st.voice, 'Questions by voice'], [st.typed + st.chips, 'Typed or chosen'], [st.hints, 'Hints used'], [st.wrong, 'Wrong accusations'], [`${mins} min`, 'Case time']];
+  if (lies !== null) items.splice(4, 0, [lies, 'Lies uncovered']);
   $('#endStats').innerHTML = items.map(([v, k], i) => `<div class="stat" style="animation:rise .8s var(--ease-out) ${0.8 + i * 0.1}s both"><b>${v}</b><span>${k}</span></div>`).join('');
   SFX.win();
   say('narrator', `Case closed. Your rank: ${rank}. ${stars} out of 3 stars. ${$('#endGoal').textContent}`, { noCaption: true });
@@ -1866,7 +1897,7 @@ $('#endCases').onclick = () => showCases();
 $('#endDet').onclick = () => showDetectives();
 
 $$('[data-act]').forEach(b => b.addEventListener('click', () => gameAct(b.dataset.act)));
-function gameAct(a) { ({ map: openMap, suspects: openSuspects, notebook: () => openNotebook('clues'), hint, accuse: openAccuse })[a](); }
+function gameAct(a) { ({ map: openMap, suspects: openSuspects, notebook: () => openNotebook('clues'), board: () => openBoard(), hint, accuse: openAccuse })[a](); }
 
 const SETTINGS = [
   ['music', 'i-music', 'Suspense music', 'Background score with heartbeat'],
@@ -1919,7 +1950,7 @@ window.addEventListener('keydown', e => {
     if (k === 'Enter' || k === ' ') { e.preventDefault(); return searchNook(); }
     if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); endSearch(); return say('narrator', 'You step back.', { noCaption: true }); }
     if (k === 'r' || k === 'R') return say('narrator', `${nooksFor(CASE_ROOM().spots[SR.i])[SR.n]}. ${chimeWords()}`);
-    if ('mMsSnNhHaA'.includes(k)) endSearch();
+    if ('mMsSnNhHaAbB'.includes(k)) endSearch();
   }
   if (S.ctx === 'game') {
     const r = CASE_ROOM();
@@ -1930,15 +1961,18 @@ window.addEventListener('keydown', e => {
     else if (k === 'm' || k === 'M') openMap();
     else if (k === 's' || k === 'S') openSuspects();
     else if (k === 'n' || k === 'N') openNotebook('clues');
+    else if (k === 'b' || k === 'B') openBoard();
     else if (k === 'h' || k === 'H') hint();
     else if (k === 'a' || k === 'A') openAccuse();
     return;
   }
+  if (S.ctx === 'board' && boardKey(e)) return;
   if (S.ctx === 'map' && num && CASE.rooms[num - 1]) { closeOverlays(); enterRoom(CASE.rooms[num - 1].id); return; }
   if (S.ctx === 'suspects' && num && CASE.suspects[num - 1]) return openTalk(CASE.suspects[num - 1].id);
   if (S.ctx === 'accuse') {
     if (ACC.step === 1 && num && CASE.suspects[num - 1]) return pickSuspect(CASE.suspects[num - 1].id);
-    if (ACC.step === 2 && num && S.save.found[num - 1]) return pickClue(S.save.found[num - 1]);
+    if (CASE.world && ACC.step === 2) { if (chainKey(e)) return; }
+    else if (ACC.step === 2 && num && S.save.found[num - 1]) return pickClue(S.save.found[num - 1]);
     if (k === 'Enter') { e.preventDefault(); $('#accGo').click(); }
     if (k === 'Backspace') { ACC.step = 1; ACC.clues = []; renderAccuse(); }
     return;
@@ -2067,6 +2101,7 @@ $('#btnBegin').onclick = async () => {
   if (!(await SERVER)) enterWebDemo();
 })();
 </script>
+<script src="board.js"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
 <script type="module" src="scene3d.js"></script>
 </body>

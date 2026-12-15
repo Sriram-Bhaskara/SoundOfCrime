@@ -1064,19 +1064,23 @@
   "items": {
    "rouge": {
     "owner": "anita",
-    "crime": true
+    "crime": true,
+    "name": "jeweller's rouge"
    },
    "redcloth": {
     "owner": "anita",
-    "crime": true
+    "crime": true,
+    "name": "red polishing cloth"
    },
    "phone": {
     "owner": "anita",
-    "crime": true
+    "crime": true,
+    "name": "lost phone"
    },
    "sparklers": {
     "owner": "sundar",
-    "crime": false
+    "crime": false,
+    "name": "box of sparklers"
    }
   },
   "truth": {

@@ -14,3 +14,12 @@ Choices made during the investigation upgrade, so they can be reviewed later.
 - **Variants.** A variant may carry a `world` block. Its keys replace the base world's keys, except `facts` and `items`, which merge by id; `null` deletes a fact that is no longer true for that thief.
 - **Matcher moved out of `index.html`** into `web/matcher.js`, unchanged, so `tools/test_matcher.mjs` tests the exact code the game runs. The held-out test set is the one used for the README numbers (recovered from the earlier test run).
 - **The `/api/ai` probe.** In the web demo the game asks the page's own server for `/api/ai` to find out whether the full version is running. On a static host this returns 404, which shows in the console as a failed request. It is not an outbound request and was already there before the upgrade; it is left as is.
+
+## Phase 2 (first part)
+
+- **Scope for the deadline.** The case board, the timeline, the proof-chain accusation and engine hints come first, for The Peacock Necklace. Witnesses, records, time-aware questions and converting the other two cases are next.
+- **Board is a list first.** The People tab is the default: one entry per suspect with plain sentences ("Ruled out: proven to be at the courtyard during the theft."). The timeline is a real table with headers, and its gaps are also given as sentences. Every tab is read aloud when opened; keys 1 to 4 switch tabs and R repeats.
+- **A claim counts once it is heard.** A lie is flagged on the board only after the player has asked that suspect where they were.
+- **Accusation.** For cases with a world model the player picks any number of clues and statements. Strong (others ruled out, thief tied to the theft) solves the case. The thief with weak evidence gets "not enough proof" plus the engine's reason. An innocent suspect gets the case's own explanation, plus the engine's reason when the evidence directly clears them. Both count as a wrong accusation, as before.
+- **Stars are unchanged.** The new end-screen stat "Lies uncovered" is shown but does not change the star rules, so old and new cases are scored the same way.
+- **Player-made links between facts** (spec 5.5) are not built yet; free notes are. The auto-detected contradictions are shown under "Things that don't add up".

@@ -113,6 +113,32 @@ function locName(c, id) { const L = ((c.world || {}).locations || {})[id]; retur
 function personName(c, id) { const s = (c.suspects || []).find(x => x.id === id); return s ? s.name : id; }
 function slotText(slots) { const a = arr(slots); return a.length > 1 ? `from ${a[0]} to ${a[a.length - 1]}` : `at ${a[0]}`; }
 
+function clock(sl) { const [h, m] = String(sl).split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; }
+function span(slots) { const a = arr(slots); return a.length > 1 ? `from ${clock(a[0])} to ${clock(a[a.length - 1])}` : `at ${clock(a[0])}`; }
+const TRAIT = {
+  sex: v => (v === 'f' ? 'is a woman' : 'is a man'),
+  feet: v => `has ${v} feet`,
+  shoes: v => ({ sandals: 'wears sandals', sports: 'wears sports shoes', chappals: 'wears chappals', boots: 'wears boots' }[v] || `wears ${v}`),
+  clothes: v => `wears a ${v}`,
+  strap: v => `carries a ${v} strap`,
+  age: v => `is ${v}`
+};
+function attrText(attrs) { const p = Object.entries(attrs || {}).map(([k, v]) => (TRAIT[k] ? TRAIT[k](v) : `${k}: ${v}`)); return p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0] || ''; }
+function itemName(c, id) { const it = (((c.world || {}).items) || {})[id]; return (it && it.name) || id; }
+function factText(c, f) {
+  const who = personName(c, f.p), at = locName(c, f.loc);
+  if (f.kind === 'at') return `${who} was at ${at} ${span(f.slots)}.`;
+  if (f.kind === 'away') return `${who} was not at ${at} ${span(f.slots)}.`;
+  if (f.kind === 'owns') return `The ${itemName(c, f.item)} belongs to ${who}.`;
+  if (f.kind === 'item') return `The ${itemName(c, f.item)} was found in ${at}${f.crime ? ', tied to the theft' : ''}.`;
+  if (f.kind === 'desc') return `${f.crime ? 'The thief' : 'Someone in ' + at} ${attrText(f.attrs)}.`;
+  return '';
+}
+function whyText(c, facts, x, p) {
+  const f = facts.find(g => g.id === x.facts[0]) || {};
+  return x.why === 'alibi' ? `proven to be at ${locName(c, f.loc)} during the theft` : `does not fit: the thief ${attrText(f.attrs)}`;
+}
+
 function verdict(c, facts, accused) {
   const ev = evaluate(c, facts), me = ev.people[accused], name = personName(c, accused);
   if (!me) return { kind: 'wrong', reason: 'That person is not a suspect.', possible: ev.possible };
@@ -242,6 +268,6 @@ function validate(c) {
   return { ok: !errors.length, errors, warnings, info };
 }
 
-const E = { SAVE_VERSION, patchCase, migrateSave, evidence, reachable, factsOf, traitsOf, descFits, evaluate, verdict, minimalProof, validate, personName, locName, slotText };
+const E = { SAVE_VERSION, patchCase, migrateSave, evidence, reachable, factsOf, traitsOf, descFits, evaluate, verdict, minimalProof, validate, personName, locName, slotText, clock, span, attrText, itemName, factText, whyText };
 if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.SOCEngine = E;
 })(typeof self !== 'undefined' ? self : this);

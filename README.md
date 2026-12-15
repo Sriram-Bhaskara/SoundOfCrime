@@ -146,14 +146,21 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Where | Keys | What happens |
 |---|---|---|
 | Room | <kbd>←</kbd> <kbd>→</kbd> | Turn toward a sound. The focused sound gets louder and its name is read out |
-| Room | <kbd>Enter</kbd> | Examine it. Clues fly into your notebook |
-| Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Hint · Accuse |
+| Room | <kbd>Enter</kbd> | Walk up to it. Clues are hidden around it: move <kbd>←</kbd> <kbd>→</kbd>, follow the chime, and press <kbd>Enter</kbd> to search |
+| Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>B</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Case board · Hint · Accuse |
+| Case board | <kbd>1</kbd>–<kbd>4</kbd> | People (who is ruled out, who lied), Facts, Timeline, Notes. Read aloud as a list |
 | Interrogation | hold <kbd>Space</kbd> | Ask any question out loud (Whisper on OpenVINO) |
 | Interrogation | type, or <kbd>1</kbd>–<kbd>8</kbd> | Type a question, or pick a listed one |
 | Interrogation | <kbd>E</kbd> then a number | Show a clue to the suspect |
 | Case Files | <kbd>1</kbd>–<kbd>3</kbd>, <kbd>Enter</kbd> | Pick a case and open it |
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
+
+### 🧩 The case board and proof (The Peacock Necklace)
+
+Every clue and every answer adds facts to your **case board**: where people were, what the thief looks like, and whose things were found where. The board works out who is ruled out and why, flags alibis that the facts break, and shows a **timeline** of where each person was, with the gaps. It is a list that the narrator reads aloud, with a table for sighted players.
+
+To accuse, you pick the suspect and then **all the evidence that proves it**: clues and statements. The case holds up only if your evidence rules out everyone else *and* ties the thief to the theft. If it doesn't, Ajji tells you what is missing, and you carry on.
 
 ### 🔁 Replay
 
