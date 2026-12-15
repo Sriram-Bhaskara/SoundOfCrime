@@ -150,7 +150,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Room | <kbd>←</kbd> <kbd>→</kbd> | Turn toward a sound. The focused sound gets louder and its name is read out |
 | Room | <kbd>Enter</kbd> | Walk up to it. Clues are hidden around it: move <kbd>←</kbd> <kbd>→</kbd>, follow the chime, and press <kbd>Enter</kbd> to search |
 | Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>B</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Case board · Hint · Accuse |
-| Walking (default) | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, click, <kbd>Enter</kbd> | Walk around each room in first person. Click an object (or its label) to walk to it and examine it, or walk up to it and press Enter. The narrator names what you are next to |
+| Walking (default) | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, click, <kbd>Enter</kbd> | Walk around each room in first person. Click an object (or its label) to walk to it and examine it, or walk up to it and press Enter. The narrator names what you are next to. While walking, <kbd>T</kbd> opens Suspects and <kbd>X</kbd> opens Accuse, because S and A walk |
 | Guided mode | <kbd>G</kbd> | For screen readers: the arrow keys jump between the sounds in the room and Enter steps up to one. <kbd>G</kbd> again to walk |
 | Case board | <kbd>1</kbd>–<kbd>4</kbd> | People (who is ruled out, who lied), Facts, Timeline, Notes. Read aloud as a list |
 | Interrogation | hold <kbd>Space</kbd> | Ask any question out loud (Whisper on OpenVINO) |

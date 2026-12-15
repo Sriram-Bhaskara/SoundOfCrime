@@ -478,6 +478,9 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
 #webNote p { margin: 0 0 12px; }
 #webNote a { color: #FDBA21; }
 body.walking .orb .tag { display: none; }
+.kw { display: none; }
+body.walking .kw { display: inline; }
+body.walking .kg { display: none; }
 #walkhelp { display: none; }
 body.walking #walkhelp { display: block; position: fixed; left: 50%; top: 272px; transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 999px; background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 15px; pointer-events: none; white-space: nowrap; }
 #walkpad { display: none; }
@@ -651,13 +654,13 @@ body.walking input, body.walking textarea { -webkit-user-select: text; user-sele
     <div class="spacer"></div>
     <div class="actions">
       <button class="btn" data-act="map"><svg class="i"><use href="#i-map"/></svg>Rooms <span class="kbd">M</span></button>
-      <button class="btn" data-act="suspects"><svg class="i"><use href="#i-users"/></svg>Suspects <span class="kbd">S</span></button>
+      <button class="btn" data-act="suspects"><svg class="i"><use href="#i-users"/></svg>Suspects <span class="kbd"><span class="kg">S</span><span class="kw">T</span></span></button>
       <button class="btn" data-act="notebook"><svg class="i"><use href="#i-book"/></svg>Notebook <span class="kbd">N</span></button>
       <button class="btn hidden" data-act="board" id="btnBoard"><svg class="i"><use href="#i-search"/></svg>Case board <span class="kbd">B</span></button>
       <div id="walkpad" aria-hidden="true"><button type="button" tabindex="-1" data-k="ArrowLeft">◀</button><button type="button" tabindex="-1" data-k="w">▲</button><button type="button" tabindex="-1" data-k="s">▼</button><button type="button" tabindex="-1" data-k="ArrowRight">▶</button><button type="button" tabindex="-1" data-k="enter" class="go">Examine</button></div>
       <div id="walkhelp" aria-hidden="true">W A S D walk · drag to look · click an object to examine it · G guided mode</div>
       <button class="btn" data-act="hint"><svg class="i"><use href="#i-bulb"/></svg>Hint <span class="kbd">H</span></button>
-      <button class="btn primary" data-act="accuse"><svg class="i"><use href="#i-gavel"/></svg>Accuse <span class="kbd">A</span></button>
+      <button class="btn primary" data-act="accuse"><svg class="i"><use href="#i-gavel"/></svg>Accuse <span class="kbd"><span class="kg">A</span><span class="kw">X</span></span></button>
     </div>
   </div>
   <div class="stage" id="stage">
@@ -741,8 +744,8 @@ body.walking input, body.walking textarea { -webkit-user-select: text; user-sele
 <div id="toast" role="status"></div>
 <div class="sr" id="live" aria-live="assertive"></div>
 
-<script src="matcher.js?v=20261215y"></script>
-<script src="engine.js?v=20261215y"></script>
+<script src="matcher.js?v=20261215z"></script>
+<script src="engine.js?v=20261215z"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1564,9 +1567,9 @@ function objectiveSteps() {
   const caught = (CASE.solution.caught || []).some(f => S.save.flags.includes(f));
   return [
     { t: 'Find clues by listening', c: `${found}/${tot}`, ok: found >= tot, how: walkOn() ? 'Walk with W A S D or the arrow keys and drag to look. Click an object, or walk up to it and press Enter, to examine it. Then move ← → around it and follow the chime to find the hidden clue.' : 'Use ← → (or click) to pick a sound and press Enter to walk up to it. Then move ← → around it and follow the chime to find the hidden clue. Amber rings have not been checked yet.' },
-    { t: 'Question every suspect', c: `${talked}/${CASE.suspects.length}`, ok: talked >= CASE.suspects.length, how: WEB ? 'Press S and pick a suspect. Type any question, or tap a numbered one.' : 'Press S, pick a suspect, then hold Space and ask out loud. You can also tap a numbered question.' },
+    { t: 'Question every suspect', c: `${talked}/${CASE.suspects.length}`, ok: talked >= CASE.suspects.length, how: (walkOn() ? 'Press T' : 'Press S') + (WEB ? ' and pick a suspect. Type any question, or tap a numbered one.' : ', pick a suspect, then hold Space and ask out loud. You can also tap a numbered question.') },
     { t: 'Catch a lie with evidence', c: caught ? '✓' : '', ok: caught, how: 'While questioning, press E and show a clue that breaks their story.' },
-    { t: 'Name the thief with proof', c: '', ok: false, how: CASE.world ? 'Press A. Pick the suspect, then the evidence that proves it. Press B to check your case board first.' : 'Press A. Pick the suspect, then the two clues that prove it.' }
+    { t: 'Name the thief with proof', c: '', ok: false, how: (walkOn() ? 'Press X. ' : 'Press A. ') + (CASE.world ? 'Pick the suspect, then the evidence that proves it. Press B to check your case board first.' : 'Pick the suspect, then the two clues that prove it.') }
   ];
 }
 function updateObjective() {
@@ -1585,7 +1588,7 @@ const COACH = [
   { ico: 'i-foot', t: 'Walk around the room', p: 'You are standing in the room. Walk with W A S D or the arrow keys and drag the mouse to look around. Every object makes a sound from its real direction, so wear headphones. Click an object to walk to it and examine it, or walk up to it and press Enter.', k: '<span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> walk <span class="kbd">Click</span> examine' },
   { ico: 'i-search', t: 'Search for hidden clues', p: 'Clues are hidden around each object: move left and right, and follow the chime. It gets louder and closer as you near the clue. Press Enter to search a place. Rings on the floor show progress: amber means not checked, grey means checked, green means you found a clue.', k: '<span class="kbd">←</span><span class="kbd">→</span> move around <span class="kbd">Enter</span> search <span class="kbd">Esc</span> step back' },
   { ico: 'i-ear', t: 'Prefer guided mode?', p: 'Using a screen reader, or prefer not to steer? Press G any time. In guided mode the arrow keys jump between the sounds in the room, the narrator reads each one, and Enter steps up to it. Press G again to walk freely.', k: '<span class="kbd">G</span> guided mode' },
-  { ico: 'i-mic', t: 'Question, then accuse', p: 'Talk to suspects with your own voice. Show them evidence to catch a lie. When you are sure, accuse the thief with evidence as proof. The goal box on the left always shows your next step.', k: '<span class="kbd">S</span> suspects <span class="kbd">E</span> evidence <span class="kbd">B</span> case board <span class="kbd">A</span> accuse <span class="kbd">H</span> hint' }
+  { ico: 'i-mic', t: 'Question, then accuse', p: 'Talk to suspects with your own voice. Show them evidence to catch a lie. When you are sure, accuse the thief with evidence as proof. The goal box on the left always shows your next step.', k: '<span class="kbd"><span class="kg">S</span><span class="kw">T</span></span> suspects <span class="kbd">E</span> evidence <span class="kbd">B</span> case board <span class="kbd"><span class="kg">A</span><span class="kw">X</span></span> accuse <span class="kbd">H</span> hint' }
 ];
 let coachI = 0;
 function openCoach() { coachI = 0; renderCoach(); openOverlay('coach'); setTimeout(() => $('#coachNext').focus(), 60); }
@@ -2006,7 +2009,7 @@ window.addEventListener('keydown', e => {
     if (k === 'Enter' || k === ' ') { e.preventDefault(); return searchNook(); }
     if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); endSearch(); return say('narrator', 'You step back.', { noCaption: true }); }
     if (k === 'r' || k === 'R') return say('narrator', `${nooksFor(CASE_ROOM().spots[SR.i])[SR.n]}. ${chimeWords()}`);
-    if ('mMsSnNhHaAbB'.includes(k)) endSearch();
+    if ('mMsSnNhHaAbBtTxX'.includes(k)) endSearch();
   }
   if (walkOn() && S.ctx !== 'game') SCENE3D.walkStop();
   if (S.ctx === 'game') {
@@ -2019,11 +2022,11 @@ window.addEventListener('keydown', e => {
     else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (!e.target.closest || !e.target.closest('.btn')) examine(); }
     else if (k === 'r' || k === 'R') enterRoom(S.room, 'repeat');
     else if (k === 'm' || k === 'M') openMap();
-    else if (k === 's' || k === 'S') openSuspects();
+    else if (k === 's' || k === 'S' || k === 't' || k === 'T') openSuspects();
     else if (k === 'n' || k === 'N') openNotebook('clues');
     else if (k === 'b' || k === 'B') openBoard();
     else if (k === 'h' || k === 'H') hint();
-    else if (k === 'a' || k === 'A') openAccuse();
+    else if (k === 'a' || k === 'A' || k === 'x' || k === 'X') openAccuse();
     return;
   }
   if (S.ctx === 'board' && boardKey(e)) return;
@@ -2161,8 +2164,8 @@ $('#btnBegin').onclick = async () => {
   if (!(await SERVER)) enterWebDemo();
 })();
 </script>
-<script src="board.js?v=20261215y"></script>
+<script src="board.js?v=20261215z"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
-<script type="module" src="scene3d.js?v=20261215y"></script>
+<script type="module" src="scene3d.js?v=20261215z"></script>
 </body>
 </html>
