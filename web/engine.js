@@ -119,7 +119,7 @@ function span(slots) { const a = arr(slots); return a.length > 1 ? `from ${clock
 const TRAIT = {
   sex: v => (v === 'f' ? 'is a woman' : 'is a man'),
   feet: v => `has ${v} feet`,
-  shoes: v => ({ sandals: 'wears sandals', sports: 'wears sports shoes', chappals: 'wears chappals', boots: 'wears boots' }[v] || `wears ${v}`),
+  shoes: v => ({ sandals: 'wears sandals', barefoot: 'goes barefoot', leather: 'wears leather shoes', sports: 'wears sports shoes', chappals: 'wears chappals', boots: 'wears boots' }[v] || `wears ${v}`),
   clothes: v => `wears a ${v}`,
   strap: v => `carries a ${v} strap`,
   age: v => `is ${v}`

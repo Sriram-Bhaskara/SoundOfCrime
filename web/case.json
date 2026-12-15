@@ -85,17 +85,26 @@
   "C1": {
    "name": "Maroon silk thread",
    "room": "music",
-   "text": "A thread of maroon silk is caught on the window latch. Someone climbed through here wearing silk."
+   "text": "A thread of maroon silk is caught on the window latch. Someone climbed through here wearing silk.",
+   "reveals": [
+    "silkLatch"
+   ]
   },
   "C2": {
    "name": "Wet footprints",
    "room": "music",
-   "text": "Wet, muddy shoe prints go from the window to the empty veena stand and back. Big prints, a man's shoes."
+   "text": "Wet, muddy shoe prints go from the window to the empty veena stand and back. Big prints, a man's shoes.",
+   "reveals": [
+    "bigShoes"
+   ]
   },
   "C3": {
    "name": "Wedding video",
    "room": "courtyard",
-   "text": "The videographer's camera shows Pandit Raghavan singing on stage, without a break, from nine until quarter to eleven."
+   "text": "The videographer's camera shows Pandit Raghavan singing on stage, without a break, from nine until quarter to eleven.",
+   "reveals": [
+    "videoRaghavan"
+   ]
   },
   "C4": {
    "name": "Cancelled fireworks",
@@ -110,17 +119,27 @@
   "C6": {
    "name": "Buzzing phone",
    "room": "garden",
-   "text": "A phone buzzing in the flower bed. A message from Kumar Finance: Last warning. Bring the instrument tonight. The lock screen shows a red motorbike."
+   "text": "A phone buzzing in the flower bed. A message from Kumar Finance: Last warning. Bring the instrument tonight. The lock screen shows a red motorbike.",
+   "reveals": [
+    "phoneFound"
+   ]
   },
   "C7": {
    "name": "Sandalwood blanket",
    "room": "garden",
-   "text": "Vikram's car boot is open. Inside, a wet blanket smells strongly of sandalwood oil, the oil Ajji polishes the veena with."
+   "text": "Vikram's car boot is open. Inside, a wet blanket smells strongly of sandalwood oil, the oil Ajji polishes the veena with.",
+   "reveals": [
+    "blanketFound",
+    "blanketVikram"
+   ]
   },
   "C8": {
    "name": "Garden trail",
    "room": "garden",
-   "text": "Muddy footprints lead from the music room window, through the rain, straight to the garage."
+   "text": "Muddy footprints lead from the music room window, through the rain, straight to the garage.",
+   "reveals": [
+    "bigTrail"
+   ]
   }
  },
  "rooms": [
@@ -335,7 +354,10 @@
       "who did you see"
      ],
      "a": "From the stage I can see the corridor. At about twenty past ten, Lakshmi hurried past with a big cloth bundle. Odd, at a wedding.",
-     "sets": "heardBundle"
+     "sets": "heardBundle",
+     "reveals": [
+      "lakshmiNotKitchen"
+     ]
     },
     {
      "id": "fireworks",
@@ -346,8 +368,11 @@
       "when were the fireworks",
       "tell me about the fireworks"
      ],
-     "a": "Fireworks? There were none. At ten o'clock the man on the microphone said the rain had cancelled them.",
-     "sets": "noFireworks"
+     "a": "Fireworks? There were none. At ten o'clock the man on the microphone said the rain had cancelled them. And the terrace was dark and empty by quarter past ten. I can see it from the stage.",
+     "sets": "noFireworks",
+     "reveals": [
+      "vikramNotTerrace"
+     ]
     },
     {
      "id": "vikram",
@@ -379,7 +404,12 @@
     "C1": "Maroon silk? Detective, I only ever wear white cotton.",
     "C2": "Big shoes, muddy shoes. I have not stepped out of the courtyard all night.",
     "C4": "Yes, the fireworks were cancelled at ten. I told you.",
-    "C6": "A red motorbike? Vikram rides a red motorbike. Everyone knows that."
+    "C6": {
+     "a": "A red motorbike? Vikram rides a red motorbike. Everyone knows that.",
+     "reveals": [
+      "phoneVikram"
+     ]
+    }
    },
    "presentDefault": "I do not know anything about that, detective.",
    "personal": {
@@ -544,7 +574,10 @@
       "did you lose your phone",
       "what bike do you ride"
      ],
-     "a": "My phone? I must have left it somewhere. Why do you care? And yes, I ride a red motorbike. So?"
+     "a": "My phone? I must have left it somewhere. Why do you care? And yes, I ride a red motorbike. So?",
+     "reveals": [
+      "phoneVikram"
+     ]
     },
     {
      "id": "raghavan",
@@ -567,7 +600,10 @@
     "C1": "Lots of people wear maroon silk. Half this wedding is wearing silk.",
     "C6": {
      "a": "That's my phone! Give it back. Those messages are private. Kumar is just... a friend.",
-     "sets": "phoneIsVikram"
+     "sets": "phoneIsVikram",
+     "reveals": [
+      "phoneVikram"
+     ]
     },
     "C7": "Someone else must have put that blanket in my car. Anyone can open a boot.",
     "C8": "Everyone walks in the garden. So what?",
@@ -700,7 +736,10 @@
         "lakshmiConfessed"
        ],
        "a": "When I went to the gate, I saw a tall man in the rain near the music room window. He carried something long, wrapped in a blanket, and went toward the garage. He wore a shiny kurta. Silk, I think.",
-       "sets": "witness"
+       "sets": "witness",
+       "reveals": [
+        "lakshmiSawSilk"
+       ]
       }
      ]
     },
@@ -755,7 +794,10 @@
    "present": {
     "C5": {
      "a": "You found my note. Yes, the laddoos were for the staff children. I went out through the back door at twenty past ten. I am sorry.",
-     "sets": "lakshmiConfessed"
+     "sets": "lakshmiConfessed",
+     "reveals": [
+      "lakshmiOut"
+     ]
     },
     "C1": "Maroon silk? Detective, my saree is green cotton.",
     "C7": "Sandalwood! That is the veena's oil. Nothing else in this house smells like that.",
@@ -1325,5 +1367,290 @@
    "Ask Vikram where he was at ten o'clock."
   ]
  ],
- "finalHint": "You have enough evidence. Who lied about where they were? Make your accusation with two clues that point at them."
+ "finalHint": "You have enough evidence. Who lied about where they were? Make your accusation with two clues that point at them.",
+ "world": {
+  "slots": [
+   "21:45",
+   "22:00",
+   "22:15",
+   "22:30"
+  ],
+  "crime": {
+   "loc": "music",
+   "slots": [
+    "22:15"
+   ]
+  },
+  "locations": {
+   "music": {
+    "name": "the music room",
+    "room": "music"
+   },
+   "courtyard": {
+    "name": "the courtyard stage",
+    "room": "courtyard"
+   },
+   "terrace": {
+    "name": "the terrace",
+    "room": null
+   },
+   "kitchen": {
+    "name": "the kitchen",
+    "room": "kitchen"
+   },
+   "garden": {
+    "name": "the garden",
+    "room": "garden"
+   },
+   "garage": {
+    "name": "the garage",
+    "room": "garden"
+   },
+   "gate": {
+    "name": "the back gate",
+    "room": null
+   }
+  },
+  "adjacent": [
+   [
+    "music",
+    "courtyard"
+   ],
+   [
+    "music",
+    "garden"
+   ],
+   [
+    "courtyard",
+    "kitchen"
+   ],
+   [
+    "courtyard",
+    "terrace"
+   ],
+   [
+    "courtyard",
+    "gate"
+   ],
+   [
+    "kitchen",
+    "garden"
+   ],
+   [
+    "garden",
+    "garage"
+   ],
+   [
+    "garden",
+    "gate"
+   ]
+  ],
+  "visible": [],
+  "traits": {
+   "vikram": {
+    "sex": "m",
+    "feet": "big",
+    "shoes": "leather",
+    "clothes": "maroon silk kurta"
+   },
+   "raghavan": {
+    "sex": "m",
+    "shoes": "sandals",
+    "clothes": "white cotton kurta"
+   },
+   "lakshmi": {
+    "sex": "f",
+    "feet": "small",
+    "shoes": "barefoot",
+    "clothes": "green saree"
+   }
+  },
+  "items": {
+   "phone": {
+    "owner": "vikram",
+    "crime": true,
+    "name": "buzzing phone"
+   },
+   "blanket": {
+    "owner": "vikram",
+    "crime": true,
+    "name": "sandalwood blanket"
+   }
+  },
+  "truth": {
+   "vikram": {
+    "21:45": "terrace",
+    "22:00": "terrace",
+    "22:15": [
+     "courtyard",
+     "music",
+     "garden",
+     "garage"
+    ],
+    "22:30": [
+     "garage",
+     "garden",
+     "gate",
+     "courtyard"
+    ]
+   },
+   "raghavan": {
+    "21:45": "courtyard",
+    "22:00": "courtyard",
+    "22:15": "courtyard",
+    "22:30": "courtyard"
+   },
+   "lakshmi": {
+    "21:45": "kitchen",
+    "22:00": "kitchen",
+    "22:15": [
+     "garden",
+     "gate"
+    ],
+    "22:30": [
+     "gate",
+     "garden",
+     "kitchen"
+    ]
+   }
+  },
+  "claims": {
+   "vikram": {
+    "loc": "terrace",
+    "slots": [
+     "21:45",
+     "22:00",
+     "22:15",
+     "22:30"
+    ]
+   },
+   "raghavan": {
+    "loc": "courtyard",
+    "slots": [
+     "21:45",
+     "22:00",
+     "22:15",
+     "22:30"
+    ]
+   },
+   "lakshmi": {
+    "loc": "kitchen",
+    "slots": [
+     "21:45",
+     "22:00",
+     "22:15",
+     "22:30"
+    ]
+   }
+  },
+  "facts": {
+   "silkLatch": {
+    "kind": "desc",
+    "attrs": {
+     "clothes": "maroon silk kurta"
+    },
+    "loc": "music",
+    "slots": [
+     "22:15"
+    ],
+    "crime": true
+   },
+   "bigShoes": {
+    "kind": "desc",
+    "attrs": {
+     "sex": "m",
+     "feet": "big",
+     "shoes": "leather"
+    },
+    "loc": "music",
+    "slots": [
+     "22:15"
+    ],
+    "crime": true
+   },
+   "bigTrail": {
+    "kind": "desc",
+    "attrs": {
+     "feet": "big"
+    },
+    "loc": "garden",
+    "slots": [
+     "22:15"
+    ],
+    "crime": true
+   },
+   "videoRaghavan": {
+    "kind": "at",
+    "p": "raghavan",
+    "loc": "courtyard",
+    "slots": [
+     "21:45",
+     "22:00",
+     "22:15",
+     "22:30"
+    ]
+   },
+   "phoneFound": {
+    "kind": "item",
+    "item": "phone",
+    "loc": "garden",
+    "crime": true
+   },
+   "phoneVikram": {
+    "kind": "owns",
+    "p": "vikram",
+    "item": "phone"
+   },
+   "blanketFound": {
+    "kind": "item",
+    "item": "blanket",
+    "loc": "garage",
+    "crime": true
+   },
+   "blanketVikram": {
+    "kind": "owns",
+    "p": "vikram",
+    "item": "blanket"
+   },
+   "vikramNotTerrace": {
+    "kind": "away",
+    "p": "vikram",
+    "loc": "terrace",
+    "slots": [
+     "22:15"
+    ],
+    "by": "raghavan"
+   },
+   "lakshmiNotKitchen": {
+    "kind": "away",
+    "p": "lakshmi",
+    "loc": "kitchen",
+    "slots": [
+     "22:15"
+    ],
+    "by": "raghavan"
+   },
+   "lakshmiOut": {
+    "kind": "at",
+    "p": "lakshmi",
+    "loc": "garden",
+    "slots": [
+     "22:15"
+    ]
+   },
+   "lakshmiSawSilk": {
+    "kind": "desc",
+    "attrs": {
+     "sex": "m",
+     "clothes": "maroon silk kurta"
+    },
+    "loc": "music",
+    "slots": [
+     "22:15"
+    ],
+    "crime": true,
+    "by": "lakshmi"
+   }
+  }
+ }
 }

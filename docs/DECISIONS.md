@@ -32,3 +32,12 @@ Choices made during the investigation upgrade, so they can be reviewed later.
 - **Matcher test set grew** with 7 wordings for Savitri, so the held-out total is now 118, with 40 off-topic checks. Her "Who was it?" question was renamed "Did you see their face?" because "who was it" reduces to the same words as the small-talk "who are you".
 - **Time-aware questions** (spec 5.4) are not built: every suspect's "where were you" answer already covers the whole theft window, and Savitri answers "what time was that". A free time parser is left for later.
 - **Records** (spec 5.3) are not a separate kind yet: the fireworks photos and the lost phone already work as records through the same clue and fact system.
+
+## The Missing Veena on the world model
+
+- **Story clock.** Four slots, 9:45 PM to 10:30 PM. The theft happens at the music room at 10:15 PM, just after the rain starts. The terrace and the back gate are places on the clock but not rooms you can walk into.
+- **No new characters.** The other two people in the house already act as witnesses: Pandit Raghavan can see the terrace and the kitchen corridor from the stage, and Lakshmi sees the thief near the music room window from the garden once she has admitted where she went.
+- **Small text changes only.** Raghavan's fireworks answer in the base case now ends with "the terrace was dark and empty by quarter past ten", so Vikram's terrace alibi can be broken by testimony as well as by the cancelled fireworks. In the Raghavan version he is not on the stage, so that sentence and its fact are removed.
+- **A suspect's own alibi is never proof.** An early draft let Vikram's "I was at the card table" clear him in the Lakshmi version. It was removed; he is cleared there by the bare footprints instead. An admission against a suspect's own interest (Lakshmi saying she went out, Vikram saying he was on the phone on the terrace) still counts.
+- **New shoe words** in the engine: "goes barefoot" and "wears leather shoes".
+- Each version of the case has three ways to prove it. The Dasara Sword is still on the older rules.
