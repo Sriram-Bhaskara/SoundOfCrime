@@ -487,6 +487,8 @@ body.walking #walkpad { display: flex; position: fixed; right: 24px; bottom: 124
 #walkpad button:active { background: rgba(249, 115, 22, 0.55); }
 @media (max-width: 760px) { body.walking #walkhelp, body.walking #objective { display: none; } body.walking #walkpad { right: 50%; transform: translateX(50%); bottom: 150px; } }
 body.walking #stage, body.walking #world { touch-action: none; }
+body.walking { -webkit-user-select: none; user-select: none; }
+body.walking input, body.walking textarea { -webkit-user-select: text; user-select: text; }
 </style>
 </head>
 <body>
@@ -739,8 +741,8 @@ body.walking #stage, body.walking #world { touch-action: none; }
 <div id="toast" role="status"></div>
 <div class="sr" id="live" aria-live="assertive"></div>
 
-<script src="matcher.js?v=20261215x"></script>
-<script src="engine.js?v=20261215x"></script>
+<script src="matcher.js?v=20261215y"></script>
+<script src="engine.js?v=20261215y"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1935,8 +1937,7 @@ window.onWalkNear = i => {
 window.onWalkPick = i => {
   if (!walkOn() || S.ctx !== 'game' || SR.on) return;
   const r = CASE_ROOM(); if (!r.spots[i]) return;
-  if (WALKNEAR === i) { S.focus = i; return examine(); }
-  say('narrator', `Walking to the ${r.spots[i].name.toLowerCase()}.`, { noCaption: true });
+  if (WALKNEAR !== i) say('narrator', `Walking to the ${r.spots[i].name.toLowerCase()}.`, { noCaption: true });
   SCENE3D.walkTo(i);
 };
 window.onWalkArrive = i => {
@@ -2160,8 +2161,8 @@ $('#btnBegin').onclick = async () => {
   if (!(await SERVER)) enterWebDemo();
 })();
 </script>
-<script src="board.js?v=20261215x"></script>
+<script src="board.js?v=20261215y"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
-<script type="module" src="scene3d.js?v=20261215x"></script>
+<script type="module" src="scene3d.js?v=20261215y"></script>
 </body>
 </html>

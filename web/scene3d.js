@@ -828,7 +828,8 @@ if (renderer) {
     let dx = walk.x - px, dz = walk.z - pz; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d;
     const b = BOUNDS[cur.id] || [4, -4, 2.1];
     const tx = Math.max(-b[0], Math.min(b[0], px + dx * 1.5)), tz = Math.max(b[1], Math.min(b[2], pz + dz * 1.5));
-    walk.auto = { i, x: tx, z: tz, yaw: Math.atan2(px - tx, -(pz - tz)) };
+    const cy = (p.center ? p.center.y : 0.8) + 0.15, dd = Math.hypot(px - tx, pz - tz) || 1.5;
+    walk.auto = { i, x: tx, z: tz, yaw: Math.atan2(px - tx, -(pz - tz)), pitch: Math.max(-0.5, Math.min(0.1, Math.atan2(cy - 1.6, dd))) };
   }
   function pickAt(cx, cy) {
     if (!cur) return -1;
@@ -845,15 +846,16 @@ if (renderer) {
       const A = walk.auto, dx = A.x - walk.x, dz = A.z - walk.z, d = Math.hypot(dx, dz);
       let dy = A.yaw - walk.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
       walk.yaw += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6);
-      walk.pitch += (0 - walk.pitch) * Math.min(1, dt * 3);
+      walk.pitch += (A.pitch - walk.pitch) * Math.min(1, dt * 3);
       const st = Math.min(d, dt * 2.4);
       if (d > 0.02) { walk.x += dx / d * st; walk.z += dz / d * st; walk.moving = true; walk.dist += st; if (walk.dist > 0.65) { walk.dist = 0; if (window.onWalkStep) window.onWalkStep(); } }
-      if (d <= 0.02 && Math.abs(dy) < 0.03) { walk.auto = null; walk.moving = false; walk.near = A.i; focusI = A.i; if (window.onWalkArrive) window.onWalkArrive(A.i); }
+      if (d <= 0.02 && Math.abs(dy) < 0.03 && Math.abs(A.pitch - walk.pitch) < 0.03) { walk.auto = null; walk.moving = false; walk.near = A.i; focusI = A.i; if (window.onWalkArrive) window.onWalkArrive(A.i); }
       return;
     }
     walk.yaw += ((has('ArrowRight', 'e') ? 1 : 0) - (has('ArrowLeft', 'q') ? 1 : 0)) * dt * 1.7;
     const f = (has('ArrowUp', 'w') ? 1 : 0) - (has('ArrowDown', 's') ? 1 : 0), st = (has('d') ? 1 : 0) - (has('a') ? 1 : 0);
     walk.moving = !!(f || st);
+    if (walk.moving && !walk.drag) walk.pitch += (0 - walk.pitch) * Math.min(1, dt * 2);
     if (walk.moving) {
       const sp = 2.1 * dt / Math.hypot(f, st), sn = Math.sin(walk.yaw), cs = Math.cos(walk.yaw);
       let nx = walk.x + (sn * f + cs * st) * sp, nz = walk.z + (-cs * f + sn * st) * sp;
