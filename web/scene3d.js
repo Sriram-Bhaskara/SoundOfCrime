@@ -810,18 +810,47 @@ if (renderer) {
   function pulse(i) { const p = cur && cur.props[i]; if (p && p.pulse) p.pulse(); if (p) p.glow = 1; }
 
   const BOUNDS = { music: [4.4, -4.9, 2.1], courtyard: [8.3, -10.8, 2.1], kitchen: [3.9, -3.9, 2.1], garden: [9, -11.4, 3] };
-  const walk = { on: false, x: 0, z: 1.5, yaw: 0, pitch: 0, keys: new Set(), near: -1, dist: 0, moving: false, drag: null };
+  const walk = { on: false, x: 0, z: 1.5, yaw: 0, pitch: 0, keys: new Set(), near: -1, dist: 0, moving: false, drag: null, auto: null };
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function walkHome() { walk.x = CAM_HOME.x; walk.z = CAM_HOME.z; walk.yaw = 0; walk.pitch = 0; walk.near = -1; walk.keys.clear(); }
   function setWalk(on) {
-    walk.on = !!on; walk.keys.clear(); walk.near = -1;
+    if (!!on === walk.on) return walk.on;
+    walk.on = !!on; walk.keys.clear(); walk.near = -1; walk.auto = null;
     if (walk.on) { walk.x = camera.position.x; walk.z = camera.position.z; walk.yaw = yaw.cur; walk.pitch = 0; push.on = false; push.hold = false; }
     else { yaw.cur = walk.yaw; setFocus(focusI); }
     return walk.on;
   }
   function walkKey(k, down) { if (down) walk.keys.add(k); else walk.keys.delete(k); }
   function walkStop() { walk.keys.clear(); walk.drag = null; }
+  function walkTo(i) {
+    const p = cur && cur.props[i]; if (!p || !walk.on) return;
+    const px = p.g.position.x, pz = p.g.position.z;
+    let dx = walk.x - px, dz = walk.z - pz; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d;
+    const b = BOUNDS[cur.id] || [4, -4, 2.1];
+    const tx = Math.max(-b[0], Math.min(b[0], px + dx * 1.5)), tz = Math.max(b[1], Math.min(b[2], pz + dz * 1.5));
+    walk.auto = { i, x: tx, z: tz, yaw: Math.atan2(px - tx, -(pz - tz)) };
+  }
+  function pickAt(cx, cy) {
+    if (!cur) return -1;
+    ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    let best = -1, bd = Infinity;
+    cur.props.forEach((p, i) => { const h = ray.intersectObject(p.g, true)[0]; if (h && h.distance < bd) { bd = h.distance; best = i; } });
+    return best;
+  }
   function walkStep(dt) {
     const K = walk.keys, has = (...a) => a.some(k => K.has(k));
+    if (K.size) walk.auto = null;
+    if (walk.auto) {
+      const A = walk.auto, dx = A.x - walk.x, dz = A.z - walk.z, d = Math.hypot(dx, dz);
+      let dy = A.yaw - walk.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
+      walk.yaw += Math.sign(dy) * Math.min(Math.abs(dy), dt * 2.6);
+      walk.pitch += (0 - walk.pitch) * Math.min(1, dt * 3);
+      const st = Math.min(d, dt * 2.4);
+      if (d > 0.02) { walk.x += dx / d * st; walk.z += dz / d * st; walk.moving = true; walk.dist += st; if (walk.dist > 0.65) { walk.dist = 0; if (window.onWalkStep) window.onWalkStep(); } }
+      if (d <= 0.02 && Math.abs(dy) < 0.03) { walk.auto = null; walk.moving = false; walk.near = A.i; focusI = A.i; if (window.onWalkArrive) window.onWalkArrive(A.i); }
+      return;
+    }
     walk.yaw += ((has('ArrowRight', 'e') ? 1 : 0) - (has('ArrowLeft', 'q') ? 1 : 0)) * dt * 1.7;
     const f = (has('ArrowUp', 'w') ? 1 : 0) - (has('ArrowDown', 's') ? 1 : 0), st = (has('d') ? 1 : 0) - (has('a') ? 1 : 0);
     walk.moving = !!(f || st);
@@ -839,9 +868,14 @@ if (renderer) {
     cur.props.forEach((p, i) => { const dx = p.g.position.x - walk.x, dz = p.g.position.z - walk.z, d = Math.hypot(dx, dz); if (d < bd && (dx * fx + dz * fz) / (d || 1) > 0.45) { bd = d; best = i; } });
     if (best !== walk.near) { walk.near = best; if (best >= 0) focusI = best; if (window.onWalkNear) window.onWalkNear(best); }
   }
-  window.addEventListener('pointerdown', e => { if (!walk.on || e.button !== 0 || (e.target.closest && e.target.closest('button, input, textarea, a, select, .overlay, [role="dialog"]'))) return; walk.drag = { x: e.clientX, y: e.clientY }; });
-  window.addEventListener('pointermove', e => { if (!walk.on || !walk.drag) return; walk.yaw += (e.clientX - walk.drag.x) * 0.0045; walk.pitch = Math.max(-0.6, Math.min(0.5, walk.pitch - (e.clientY - walk.drag.y) * 0.0035)); walk.drag.x = e.clientX; walk.drag.y = e.clientY; });
-  window.addEventListener('pointerup', () => { walk.drag = null; });
+  window.addEventListener('pointerdown', e => { if (!walk.on || e.button !== 0 || (e.target.closest && e.target.closest('button, input, textarea, a, select, .overlay, [role="dialog"], aside, #dialogue, .dlg'))) return; walk.drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }; });
+  window.addEventListener('pointermove', e => { if (!walk.on || !walk.drag) return; walk.auto = null; walk.yaw += (e.clientX - walk.drag.x) * 0.0045; walk.pitch = Math.max(-0.6, Math.min(0.5, walk.pitch - (e.clientY - walk.drag.y) * 0.0035)); walk.drag.x = e.clientX; walk.drag.y = e.clientY; });
+  window.addEventListener('pointerup', e => {
+    const D = walk.drag; walk.drag = null;
+    if (!walk.on || !D || Math.hypot(e.clientX - D.sx, e.clientY - D.sy) > 6) return;
+    const i = pickAt(e.clientX, e.clientY);
+    if (i >= 0 && window.onWalkPick) window.onWalkPick(i);
+  });
   window.addEventListener('blur', walkStop);
 
   const tmp = new V(), tmp2 = new V();
@@ -911,7 +945,7 @@ if (renderer) {
 
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 
-  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, setWalk, walkKey, walkStop, ready: true };
+  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, setWalk, walkKey, walkStop, walkTo, isWalking: () => walk.on, nearIndex: () => walk.near, ready: true };
   Object.assign(window, { renderer, scene });
   if (window.sync3D) window.sync3D();
 }

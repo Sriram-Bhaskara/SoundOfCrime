@@ -47,3 +47,7 @@ Choices made during the investigation upgrade, so they can be reviewed later.
 - **Optional, not the default.** Guided mode (pick a place with the arrows, Enter to step up to it) stays the default because it works with a screen reader and needs no aiming. Free walking is a toggle (F or the "Walk freely" button) for players who want to roam.
 - **No new barriers in walking mode.** Movement is keyboard-first (W A S D or arrows; arrows turn), mouse drag only adds looking up and down, there is no speed or timer, and walls and props stop you. Whatever you are next to is named aloud, and Enter examines it, so the clue search works the same way. Soft footsteps play as you move; calm mode turns off head bob.
 - In walking mode W A S D move you, so Suspects and Accuse are reached through their buttons (Tab) instead of S and A.
+
+## Walking by default
+
+- Free walking is now the default and the button is gone. Click an object or its label and the detective walks to it and examines it. G switches to guided mode (arrow keys jump between sounds, made for screen readers) and back; the tour explains both. Without WebGL the game stays in guided mode.
