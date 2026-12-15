@@ -479,7 +479,14 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
 #webNote a { color: #FDBA21; }
 body.walking .orb .tag { display: none; }
 #walkhelp { display: none; }
-body.walking #walkhelp { display: block; position: fixed; left: 50%; bottom: 128px; transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 999px; background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 15px; pointer-events: none; white-space: nowrap; }
+body.walking #walkhelp { display: block; position: fixed; left: 50%; top: 272px; transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 999px; background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 15px; pointer-events: none; white-space: nowrap; }
+#walkpad { display: none; }
+body.walking #walkpad { display: flex; position: fixed; right: 24px; bottom: 124px; z-index: 6; gap: 6px; }
+#walkpad button { width: 50px; height: 50px; opacity: 0.85; border-radius: 14px; border: 1px solid rgba(245, 230, 200, 0.35); background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+#walkpad button.go { width: auto; padding: 0 16px; font-size: 16px; font-weight: 600; }
+#walkpad button:active { background: rgba(249, 115, 22, 0.55); }
+@media (max-width: 760px) { body.walking #walkhelp, body.walking #objective { display: none; } body.walking #walkpad { right: 50%; transform: translateX(50%); bottom: 150px; } }
+body.walking #stage, body.walking #world { touch-action: none; }
 </style>
 </head>
 <body>
@@ -645,6 +652,7 @@ body.walking #walkhelp { display: block; position: fixed; left: 50%; bottom: 128
       <button class="btn" data-act="suspects"><svg class="i"><use href="#i-users"/></svg>Suspects <span class="kbd">S</span></button>
       <button class="btn" data-act="notebook"><svg class="i"><use href="#i-book"/></svg>Notebook <span class="kbd">N</span></button>
       <button class="btn hidden" data-act="board" id="btnBoard"><svg class="i"><use href="#i-search"/></svg>Case board <span class="kbd">B</span></button>
+      <div id="walkpad" aria-hidden="true"><button type="button" tabindex="-1" data-k="ArrowLeft">◀</button><button type="button" tabindex="-1" data-k="w">▲</button><button type="button" tabindex="-1" data-k="s">▼</button><button type="button" tabindex="-1" data-k="ArrowRight">▶</button><button type="button" tabindex="-1" data-k="enter" class="go">Examine</button></div>
       <div id="walkhelp" aria-hidden="true">W A S D or ↑ ↓ walk · ← → turn · drag to look · Enter examine · F guided mode</div>
       <button class="btn" data-act="walk" id="btnWalk" aria-pressed="false"><svg class="i"><use href="#i-foot"/></svg>Walk freely <span class="kbd">F</span></button>
       <button class="btn" data-act="hint"><svg class="i"><use href="#i-bulb"/></svg>Hint <span class="kbd">H</span></button>
@@ -732,8 +740,8 @@ body.walking #walkhelp { display: block; position: fixed; left: 50%; bottom: 128
 <div id="toast" role="status"></div>
 <div class="sr" id="live" aria-live="assertive"></div>
 
-<script src="matcher.js"></script>
-<script src="engine.js"></script>
+<script src="matcher.js?v=20261215w"></script>
+<script src="engine.js?v=20261215w"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1574,6 +1582,7 @@ function updateObjective() {
 const COACH = [
   { ico: 'i-ear', t: 'Listen to the room', p: 'Every room has three sounds. Wear headphones: each sound comes from its real direction. Use the arrow keys, or click a label, to turn your torch towards a sound.', k: '<span class="kbd">←</span><span class="kbd">→</span> pick a sound' },
   { ico: 'i-search', t: 'Search for hidden clues', p: 'Press Enter on a sound to walk up to it. Clues are hidden around it: move left and right, and follow the chime. It gets louder and closer as you near the clue. Press Enter to search a place. Rings on the floor show progress: amber means not checked, grey means checked, green means you found a clue.', k: '<span class="kbd">Enter</span> walk up / search <span class="kbd">←</span><span class="kbd">→</span> move around <span class="kbd">Esc</span> step back' },
+  { ico: 'i-foot', t: 'Or walk around freely', p: 'Prefer to explore in first person? Press F, or the Walk freely button, any time. Walk with W A S D or the arrow keys and drag with the mouse to look around. When the narrator names something next to you, press Enter to examine it. Press F again to go back to guided mode.', k: '<span class="kbd">F</span> walk freely <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> walk <span class="kbd">Enter</span> examine' },
   { ico: 'i-mic', t: 'Question, then accuse', p: 'Talk to suspects with your own voice. Show them evidence to catch a lie. When you are sure, accuse the thief with two clues as proof. The goal box on the left always shows your next step.', k: '<span class="kbd">S</span> suspects <span class="kbd">E</span> evidence <span class="kbd">B</span> case board <span class="kbd">A</span> accuse <span class="kbd">H</span> hint' }
 ];
 let coachI = 0;
@@ -1925,6 +1934,13 @@ window.onWalkNear = i => {
 };
 window.onWalkStep = () => { if (WALK && S.ctx === 'game') SFX.step(); };
 window.addEventListener('keyup', e => { if (WALK && window.SCENE3D) SCENE3D.walkKey(walkNorm(e.key), false); });
+$$('#walkpad button').forEach(b => {
+  const k = b.dataset.k;
+  if (k === 'enter') { b.addEventListener('click', () => { if (!WALK || S.ctx !== 'game') return; if (WALKNEAR < 0) return say('narrator', 'Nothing close enough. Walk up to something first.', { noCaption: true }); examine(); }); return; }
+  const up = () => { if (window.SCENE3D) SCENE3D.walkKey(k, false); };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (WALK && window.SCENE3D) SCENE3D.walkKey(k, true); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, up));
+});
 
 const SETTINGS = [
   ['music', 'i-music', 'Suspense music', 'Background score with heartbeat'],
@@ -1968,7 +1984,7 @@ window.addEventListener('keydown', e => {
     else if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); showDetectives(); }
     return;
   }
-  if (S.ctx === 'coach') { if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); coachNext(); } else if (k === 'Escape') { e.preventDefault(); coachDone(); } return; }
+  if (S.ctx === 'coach') { if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); coachNext(); } else if (k === 'Escape') { e.preventDefault(); coachDone(); } else if (k === 'f' || k === 'F') { e.preventDefault(); coachDone(); if (!WALK) toggleWalk(); } return; }
   if (S.ctx === 'story') { if (k === ' ' || k === 'Enter') { e.preventDefault(); skipLine(); } else if (k === 'Escape') { S.storySkip = true; skipLine(); } return; }
   if (k === 'Escape' && $$('.overlay.open').length) { e.preventDefault(); if (S.ctx === 'talk' && $('#evtray').classList.contains('open')) return $('#evtray').classList.remove('open'); return closeOverlays(); }
   if (S.ctx === 'game' && SR.on) {
@@ -2132,8 +2148,8 @@ $('#btnBegin').onclick = async () => {
   if (!(await SERVER)) enterWebDemo();
 })();
 </script>
-<script src="board.js"></script>
+<script src="board.js?v=20261215w"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
-<script type="module" src="scene3d.js"></script>
+<script type="module" src="scene3d.js?v=20261215w"></script>
 </body>
 </html>
