@@ -48,17 +48,27 @@
   "C1": {
    "name": "Red polish on the latch",
    "room": "music",
-   "text": "Red fibres and a pink, waxy smear on the window latch. It looks like jeweller's rouge, the red polish used to shine gold."
+   "text": "Red fibres and a pink, waxy smear on the window latch. It looks like jeweller's rouge, the red polish used to shine gold.",
+   "reveals": [
+    "rougeLatch"
+   ]
   },
   "C2": {
    "name": "Empty velvet stand",
    "room": "music",
-   "text": "The velvet stand is empty. Small, wet sandal prints go from the window to the stand and back. Small feet."
+   "text": "The velvet stand is empty. Small, wet sandal prints go from the window to the stand and back. Small feet.",
+   "reveals": [
+    "smallPrints"
+   ]
   },
   "C3": {
    "name": "Fireworks photos",
    "room": "courtyard",
-   "text": "Joseph's camera on the stage took a photo every minute from half past nine to ten. Every guest is in them. Anita Desai is in none of them."
+   "text": "Joseph's camera on the stage took a photo every minute from half past nine to ten. Every guest is in them. Anita Desai is in none of them.",
+   "reveals": [
+    "photoJoseph",
+    "photoNoAnita"
+   ]
   },
   "C4": {
    "name": "Sparkler note",
@@ -68,22 +78,35 @@
   "C5": {
    "name": "Open polishing kit",
    "room": "kitchen",
-   "text": "Anita's jewellery polishing kit lies open beside a tray of Diwali sweets. Her red polishing cloth is missing."
+   "text": "Anita's jewellery polishing kit lies open beside a tray of Diwali sweets. Her red polishing cloth is missing.",
+   "reveals": [
+    "kitAnita"
+   ]
   },
   "C6": {
    "name": "Buzzing phone",
    "room": "garden",
-   "text": "A phone buzzing in the flower bed. A message from R. Gold, Bengaluru: Bring the peacock piece to the bus stand by eleven. Cash ready. The lock screen shows a shop sign: Desai Jewel Works."
+   "text": "A phone buzzing in the flower bed. A message from R. Gold, Bengaluru: Bring the peacock piece to the bus stand by eleven. Cash ready. The lock screen shows a shop sign: Desai Jewel Works.",
+   "reveals": [
+    "phoneFound",
+    "phoneAnita"
+   ]
   },
   "C7": {
    "name": "Bundle in the boot",
    "room": "garden",
-   "text": "The car boot is open. Under the spare tyre is a heavy bundle wrapped tight in a red polishing cloth. Beside it, two boxes of sparklers."
+   "text": "The car boot is open. Under the spare tyre is a heavy bundle wrapped tight in a red polishing cloth. Beside it, two boxes of sparklers.",
+   "reveals": [
+    "redBundle"
+   ]
   },
   "C8": {
    "name": "Sandal trail",
    "room": "garden",
-   "text": "Small sandal prints lead from the music room window, through the mud, straight to the garage."
+   "text": "Small sandal prints lead from the music room window, through the mud, straight to the garage.",
+   "reveals": [
+    "smallTrail"
+   ]
   }
  },
  "rooms": [
@@ -364,7 +387,10 @@
       "did you see anyone near the garage"
      ],
      "a": "At quarter to ten I saw Sundar, the driver, slip into the garage with a box under his arm. He looked guilty.",
-     "sets": "sawSundar"
+     "sets": "sawSundar",
+     "reveals": [
+      "josephSawSundar"
+     ]
     },
     {
      "id": "anita",
@@ -380,7 +406,10 @@
       "the jewellery lady"
      ],
      "a": "No! I wanted her in the family group photo at quarter to ten. I looked everywhere. She was not at the fireworks.",
-     "sets": "noAnita"
+     "sets": "noAnita",
+     "reveals": [
+      "josephNoAnita"
+     ]
     },
     {
      "id": "photos",
@@ -424,7 +453,12 @@
     "C4": "So that is what Sundar was hiding. Sparklers for his grandchildren. Poor man.",
     "C6": "Desai Jewel Works. That is Anita's shop. I photographed her shop sign this afternoon.",
     "C7": "A red cloth? Anita had a red cloth this afternoon, when she polished the necklace.",
-    "C1": "Jeweller's rouge? I have seen that on Anita's fingers. Pink and waxy.",
+    "C1": {
+     "a": "Jeweller's rouge? I have seen that on Anita's fingers. Pink and waxy.",
+     "reveals": [
+      "rougeAnita"
+     ]
+    },
     "C5": "Anita's kit. She polished the necklace in the kitchen, where the light is good."
    },
    "presentDefault": "Sorry, detective, I don't know anything about that.",
@@ -554,7 +588,10 @@
         "sundarConfessed"
        ],
        "a": "Yes. When I was in the garage, someone came in from the garden in the dark. A woman, small, in a yellow saree. She opened my car boot and pushed something inside. I hid behind the car. I was afraid she would see my sparklers.",
-       "sets": "witness"
+       "sets": "witness",
+       "reveals": [
+        "sundarSawWoman"
+       ]
       }
      ]
     },
@@ -611,10 +648,18 @@
    "present": {
     "C4": {
      "a": "You found my note. Yes. I took two boxes of sparklers for my grandchildren and hid them in the car boot. I will pay Ajji back. I am sorry.",
-     "sets": "sundarConfessed"
+     "sets": "sundarConfessed",
+     "reveals": [
+      "sundarInGarage"
+     ]
     },
     "C7": "That red bundle is not mine! I only put the sparklers in the boot. I never touched that cloth.",
-    "C6": "Desai Jewel Works? That is the jewellery lady's shop. Anita madam.",
+    "C6": {
+     "a": "Desai Jewel Works? That is the jewellery lady's shop. Anita madam.",
+     "reveals": [
+      "phoneAnita"
+     ]
+    },
     "C8": "Small prints. My feet are big, like boats. Look.",
     "C2": "Small feet. Not mine, detective.",
     "C3": "The camera boy's photos? I was at the gate, not in the courtyard."
@@ -803,11 +848,17 @@
    "present": {
     "C3": {
      "a": "Fine. I was not at the fireworks. I stepped away to call my mother. Alone. That is not a crime.",
-     "sets": "anitaLied"
+     "sets": "anitaLied",
+     "reveals": [
+      "anitaAdmits"
+     ]
     },
     "C6": {
      "a": "That is... my phone. R. Gold is a customer. A normal customer. Give it back, please.",
-     "sets": "phoneIsAnita"
+     "sets": "phoneIsAnita",
+     "reveals": [
+      "phoneAnita"
+     ]
     },
     "C5": "My kit. I must have left the cloth somewhere. Jewellers lose cloths all the time.",
     "C7": "A red cloth? Every jeweller has one. And that is the driver's car, not mine.",
@@ -913,5 +964,324 @@
    "sundar": "Sundar only took sparklers for his grandchildren, and he saw someone else open the boot. Look again at who lied about the fireworks."
   },
   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them."
+ },
+ "world": {
+  "slots": [
+   "21:15",
+   "21:30",
+   "21:45",
+   "22:00",
+   "22:15"
+  ],
+  "crime": {
+   "loc": "music",
+   "slots": [
+    "21:30",
+    "21:45",
+    "22:00"
+   ]
+  },
+  "locations": {
+   "music": {
+    "name": "the music room",
+    "room": "music"
+   },
+   "courtyard": {
+    "name": "the courtyard",
+    "room": "courtyard"
+   },
+   "gate": {
+    "name": "the front gate",
+    "room": null
+   },
+   "kitchen": {
+    "name": "the kitchen",
+    "room": "kitchen"
+   },
+   "garden": {
+    "name": "the garden",
+    "room": "garden"
+   },
+   "garage": {
+    "name": "the garage",
+    "room": "garden"
+   }
+  },
+  "adjacent": [
+   [
+    "music",
+    "courtyard"
+   ],
+   [
+    "music",
+    "garden"
+   ],
+   [
+    "courtyard",
+    "kitchen"
+   ],
+   [
+    "kitchen",
+    "garden"
+   ],
+   [
+    "garden",
+    "garage"
+   ],
+   [
+    "courtyard",
+    "gate"
+   ],
+   [
+    "gate",
+    "garage"
+   ]
+  ],
+  "visible": [
+   [
+    "courtyard",
+    "garage"
+   ]
+  ],
+  "traits": {
+   "anita": {
+    "feet": "small",
+    "shoes": "sandals",
+    "clothes": "yellow saree"
+   },
+   "sundar": {
+    "feet": "big",
+    "shoes": "chappals",
+    "clothes": "kurta"
+   },
+   "joseph": {
+    "feet": "medium",
+    "shoes": "sports",
+    "clothes": "jacket",
+    "strap": "camera"
+   }
+  },
+  "items": {
+   "rouge": {
+    "owner": "anita",
+    "crime": true
+   },
+   "redcloth": {
+    "owner": "anita",
+    "crime": true
+   },
+   "phone": {
+    "owner": "anita",
+    "crime": true
+   },
+   "sparklers": {
+    "owner": "sundar",
+    "crime": false
+   }
+  },
+  "truth": {
+   "anita": {
+    "21:15": "kitchen",
+    "21:30": "garden",
+    "21:45": [
+     "garden",
+     "music",
+     "garden"
+    ],
+    "22:00": [
+     "garden",
+     "garage"
+    ],
+    "22:15": [
+     "garden",
+     "kitchen",
+     "courtyard"
+    ]
+   },
+   "joseph": {
+    "21:15": "courtyard",
+    "21:30": "courtyard",
+    "21:45": "courtyard",
+    "22:00": "courtyard",
+    "22:15": "courtyard"
+   },
+   "sundar": {
+    "21:15": "gate",
+    "21:30": "gate",
+    "21:45": [
+     "gate",
+     "garage"
+    ],
+    "22:00": "garage",
+    "22:15": [
+     "garage",
+     "gate"
+    ]
+   },
+   "ajji": {
+    "21:15": "courtyard",
+    "21:30": "courtyard",
+    "21:45": "courtyard",
+    "22:00": "courtyard",
+    "22:15": [
+     "courtyard",
+     "music"
+    ]
+   }
+  },
+  "claims": {
+   "anita": {
+    "loc": "courtyard",
+    "slots": [
+     "21:30",
+     "21:45",
+     "22:00"
+    ]
+   },
+   "joseph": {
+    "loc": "courtyard",
+    "slots": [
+     "21:30",
+     "21:45",
+     "22:00"
+    ]
+   },
+   "sundar": {
+    "loc": "gate",
+    "slots": [
+     "21:30",
+     "21:45",
+     "22:00",
+     "22:15"
+    ]
+   }
+  },
+  "facts": {
+   "photoJoseph": {
+    "kind": "at",
+    "p": "joseph",
+    "loc": "courtyard",
+    "slots": [
+     "21:30",
+     "21:45",
+     "22:00"
+    ]
+   },
+   "photoNoAnita": {
+    "kind": "away",
+    "p": "anita",
+    "loc": "courtyard",
+    "slots": [
+     "21:30",
+     "21:45",
+     "22:00"
+    ]
+   },
+   "rougeLatch": {
+    "kind": "item",
+    "item": "rouge",
+    "loc": "music",
+    "crime": true
+   },
+   "smallPrints": {
+    "kind": "desc",
+    "attrs": {
+     "feet": "small",
+     "shoes": "sandals"
+    },
+    "loc": "music",
+    "slots": [
+     "21:45"
+    ],
+    "crime": true
+   },
+   "smallTrail": {
+    "kind": "desc",
+    "attrs": {
+     "feet": "small"
+    },
+    "loc": "garden",
+    "slots": [
+     "21:45"
+    ],
+    "crime": true
+   },
+   "kitAnita": {
+    "kind": "owns",
+    "p": "anita",
+    "item": "redcloth"
+   },
+   "rougeAnita": {
+    "kind": "owns",
+    "p": "anita",
+    "item": "rouge"
+   },
+   "redBundle": {
+    "kind": "item",
+    "item": "redcloth",
+    "loc": "garage",
+    "crime": true
+   },
+   "phoneFound": {
+    "kind": "item",
+    "item": "phone",
+    "loc": "garden",
+    "crime": true
+   },
+   "phoneAnita": {
+    "kind": "owns",
+    "p": "anita",
+    "item": "phone"
+   },
+   "josephSawSundar": {
+    "kind": "at",
+    "p": "sundar",
+    "loc": "garage",
+    "slots": [
+     "21:45"
+    ],
+    "by": "joseph"
+   },
+   "josephNoAnita": {
+    "kind": "away",
+    "p": "anita",
+    "loc": "courtyard",
+    "slots": [
+     "21:45"
+    ],
+    "by": "joseph"
+   },
+   "sundarInGarage": {
+    "kind": "at",
+    "p": "sundar",
+    "loc": "garage",
+    "slots": [
+     "21:45"
+    ]
+   },
+   "sundarSawWoman": {
+    "kind": "desc",
+    "attrs": {
+     "sex": "f",
+     "clothes": "yellow saree"
+    },
+    "loc": "garage",
+    "slots": [
+     "22:00"
+    ],
+    "crime": true,
+    "by": "sundar"
+   },
+   "anitaAdmits": {
+    "kind": "away",
+    "p": "anita",
+    "loc": "courtyard",
+    "slots": [
+     "21:30",
+     "21:45",
+     "22:00"
+    ]
+   }
+  }
  }
 }

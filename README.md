@@ -248,21 +248,38 @@ SoundOfCrime/
 ├── docs/                  README banner and screenshots
 └── web/
     ├── index.html         The whole game: UI, procedural 3D audio, narration, portraits
+    ├── engine.js          Evidence engine: facts, alibis, descriptions, caught lies, proof verdicts
+    ├── matcher.js         Built-in question matcher (used when the AI is not loaded)
     ├── scene3d.js         Real-time 3D haveli rooms with per-case festival dressing
     ├── cases.json         The list of case files, in order
     ├── case.json          Case 1: rooms, sounds, clues, suspects, answers, 37 small-talk topics, solution
     ├── case_necklace.json Case 2 (same format; reuses case 1's detectives and small talk)
     ├── case_sword.json    Case 3
     └── vendor/three/      three.js r187 (MIT licence), so the game runs fully offline
+tools/
+├── validate_cases.mjs     Proves every case and every possible thief can be solved
+└── test_matcher.mjs       Question-matcher test: held-out wordings, off-topic and built-in phrasings
 ```
 
 Every sound is generated live with the Web Audio API, and every prop and character is drawn in code, so the game has **no downloaded art or audio files**. Narration uses the voices built into Windows, through the browser.
+
+### The evidence engine
+
+A case can describe its evening as a small world: a 15-minute story clock, the places in the haveli, where every person really was, and where each suspect *says* they were. Every clue, answer and reaction to evidence reveals facts about that world (Joseph's photos place him on the stage; small sandal prints rule out a man with big feet). The engine in `web/engine.js` works out from those facts who is ruled out, who is tied to the theft, and whose alibi is a lie. The Peacock Necklace is the first case built this way, for all three possible thieves.
+
+Check every case with Node (no install needed):
+
+```bash
+node tools/validate_cases.mjs   # every case and every possible thief is solvable, with exactly one answer
+node tools/test_matcher.mjs     # 106/106 held-out wordings, 36/36 off-topic, 428/428 built-in phrasings
+```
 
 ### Adding a new case
 
 1. Copy `web/case_necklace.json` and edit the story, clues, suspects and solution.
 2. Add the file name to `web/cases.json`.
 3. Keep suspect ids unique across all cases.
+4. Run `node tools/validate_cases.mjs`.
 
 The game, the hint system and the AI question bank pick the new case up automatically.
 
