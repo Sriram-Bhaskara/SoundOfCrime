@@ -392,7 +392,32 @@
      "by": "babu"
     }
    }
-  }
+  },
+  "overheard": [
+   {
+    "id": "O1",
+    "room": "courtyard",
+    "after": 3,
+    "where": "behind the stage curtain",
+    "label": "Whispers behind the curtain",
+    "lines": [
+     [
+      "babu",
+      "Sir, please don't tell anyone. At quarter past ten I was back in the garden, covering the roses from the rain. I said I was in the kitchen."
+     ],
+     [
+      "prakash",
+      "Hush. Say nothing, and nobody will ask."
+     ]
+    ],
+    "reveals": [
+     "babuInGarden"
+    ],
+    "sets": [
+     "heardBabu"
+    ]
+   }
+  ]
  },
  "babu": {
   "clues": {
@@ -738,6 +763,31 @@
      "item": "bundle"
     }
    }
-  }
+  },
+  "overheard": [
+   {
+    "id": "O1",
+    "room": "courtyard",
+    "after": 3,
+    "where": "behind the stage curtain",
+    "label": "Whispers behind the curtain",
+    "lines": [
+     [
+      "manoj",
+      "Sir, I never left the sound desk between ten and quarter past. The mixer log shows every fade I made."
+     ],
+     [
+      "prakash",
+      "Then you have nothing to fear. Show the detective that log."
+     ]
+    ],
+    "reveals": [
+     "crewAtPosts"
+    ],
+    "sets": [
+     "heardManoj"
+    ]
+   }
+  ]
  }
 }

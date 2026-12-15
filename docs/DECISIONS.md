@@ -59,6 +59,13 @@ Choices made during the investigation upgrade, so they can be reviewed later.
 - All three cases and all nine culprit versions now use the evidence engine, the case board and the proof-chain accusation.
 - Case files are fetched with `cache: 'no-cache'` and the scripts carry a version, so a browser never mixes an old case file with new code.
 
+## Replay: casebook, badges, hard mode, overheard scenes
+One case took about five minutes, and the only thing that changed on replay was the thief. Three additions give reasons to come back without adding timers or a way to lose:
+- **Casebook and badges.** The game remembers which of the 9 thieves (3 per case) you have caught and awards 11 badges for how you played. A replay now prefers a thief you have not caught yet. Older saves fill the casebook from the thief of each case already solved.
+- **Hard mode.** It opens after the first solved case. The search chime drops its left and right cue, each hint costs a star, and an accusation needs a tight proof: no more than two pieces beyond the smallest set that proves it. A padded accusation is turned down but does not count as a wrong guess.
+- **Overheard scenes.** Each of the 9 case versions has one whispered conversation. It plays in one room once three clues are found, and it is spoken and captioned like every other line. It becomes evidence (`o:` keys in the engine) and reveals one fact that is already true in that version's world, so the validator checks it like any clue. A scene counts only after it has been heard to the end. If a menu interrupts it, it plays again later.
+- Start now waits for the case files to load. Before this, a returning player who pressed Start very quickly could hit an error.
+
 ## Faces and expressions
 
 - **Moods are drawn in the portrait, not as new pictures.** Each portrait has eyebrows, eyelids, irises, a head group and a set of mouth lines and small extras (sweat drop, furrowed brow, worry lines, tight jaw, flush, a glint). A `data-mood` attribute on the wrapper sets a few CSS variables and shows the matching mouth, so switching costs nothing and transitions are 0.18 to 0.22 seconds. Calm motion and "reduce motion" remove every transition and idle movement, but the faces still change.

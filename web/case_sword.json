@@ -1227,5 +1227,30 @@
     ]
    }
   }
- }
+ },
+ "overheard": [
+  {
+   "id": "O1",
+   "room": "courtyard",
+   "after": 3,
+   "where": "behind the stage curtain",
+   "label": "Whispers behind the curtain",
+   "lines": [
+    [
+     "babu",
+     "Sir, please don't tell anyone. At quarter past ten I was back in the garden, covering the roses from the rain. I said I was in the kitchen."
+    ],
+    [
+     "prakash",
+     "Covering roses is no crime, boy. Lying to a detective is."
+    ]
+   ],
+   "reveals": [
+    "babuInGarden"
+   ],
+   "sets": [
+    "heardBabu"
+   ]
+  }
+ ]
 }

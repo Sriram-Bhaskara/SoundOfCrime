@@ -22,7 +22,7 @@ function patchCase(c, v) {
       else c.world[k] = val;
     });
   }
-  ['solution', 'hints', 'askFirst', 'toasts', 'finalHint'].forEach(k => { if (k in v) c[k] = v[k]; });
+  ['solution', 'hints', 'askFirst', 'toasts', 'finalHint', 'overheard'].forEach(k => { if (k in v) c[k] = v[k]; });
   return c;
 }
 
@@ -53,6 +53,7 @@ function evidence(c) {
       out['p:' + s.id + ':' + cid] = { kind: 'reply', who: s.id, clue: cid, reveals: arr(o.reveals), sets: arr(o.sets), needs: [cid], text: o.a, label: (c.clues[cid] || {}).name };
     });
   });
+  arr(c.overheard).forEach(o => { out['o:' + o.id] = { kind: 'overheard', id: o.id, who: arr(o.lines).map(l => l[0]), reveals: arr(o.reveals), sets: arr(o.sets), needs: [], text: arr(o.lines).map(l => l[1]).join(' '), label: o.label }; });
   return out;
 }
 
@@ -201,6 +202,12 @@ function validate(c) {
   arr(sol.proof).forEach(id => { if (!(c.clues || {})[id]) err(`Proof clue ${id} does not exist`); });
   if (arr(sol.proof).length < 2) err('Fewer than two proof clues');
   arr(c.hints).forEach((h, i) => nonEmpty(h.text, `hint ${i + 1}`));
+  arr(c.overheard).forEach(o => {
+    if (!(c.rooms || []).some(r => r.id === o.room)) err(`Overheard ${o.id}: unknown room ${o.room}`);
+    nonEmpty(o.label, `overheard ${o.id} label`); nonEmpty(o.where, `overheard ${o.id} where`);
+    if (!arr(o.lines).length) err(`Overheard ${o.id} has no lines`);
+    arr(o.lines).forEach(([who, t], i) => { if (!everyone(c).some(x => x.id === who)) err(`Overheard ${o.id} line ${i + 1}: unknown speaker ${who}`); nonEmpty(t, `overheard ${o.id} line ${i + 1}`); });
+  });
   arr(c.askFirst).forEach(([sid, iid, t]) => { const s = S.find(x => x.id === sid); if (!s || !s.intents.some(x => x.id === iid)) err(`askFirst points at unknown ${sid}.${iid}`); nonEmpty(t, `askFirst ${sid}.${iid}`); });
 
   const R = reachable(c);

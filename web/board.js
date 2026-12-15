@@ -9,6 +9,7 @@ function evMap() {
 function evLabel(key) {
   const e = evMap()[key]; if (!e) return key;
   if (e.kind === 'clue') return 'Clue: ' + e.label;
+  if (e.kind === 'overheard') return 'Overheard: ' + e.label;
   const who = SOCEngine.personName(CASE, e.who);
   return e.kind === 'answer' ? `${who}: ${e.label}` : `${who}, shown the ${e.label}`;
 }
@@ -105,7 +106,7 @@ function chainItems() {
 }
 function renderChain() {
   const items = ACC.items = chainItems(), ev = evMap(), sel = ACC.ev || (ACC.ev = []);
-  $('#accBody').innerHTML = items.length ? `<p class="muted" style="margin:0">Pick every piece of evidence that proves it: what rules the others out, and what ties this person to the theft.</p><div class="board chain">${items.map((k, i) => { const e = ev[k]; return `<div class="clue pick ${e.kind === 'clue' ? '' : 'stmt'} ${sel.includes(k) ? 'sel' : ''}" style="--i:${i}" data-k="${k}" tabindex="0" role="checkbox" aria-checked="${sel.includes(k)}"><div class="cid">${i < 9 ? i + 1 + ' · ' : ''}${e.kind === 'clue' ? 'CLUE ' + e.id.slice(1) : 'STATEMENT'}</div><h4>${esc(e.kind === 'clue' ? e.label : evLabel(k))}</h4><p>${esc(e.text)}</p></div>`; }).join('')}</div>` : '<p class="lead">You need evidence before you can accuse anyone.</p>';
+  $('#accBody').innerHTML = items.length ? `<p class="muted" style="margin:0">Pick every piece of evidence that proves it: what rules the others out, and what ties this person to the theft.</p><div class="board chain">${items.map((k, i) => { const e = ev[k]; return `<div class="clue pick ${e.kind === 'clue' ? '' : e.kind === 'overheard' ? 'stmt heard' : 'stmt'} ${sel.includes(k) ? 'sel' : ''}" style="--i:${i}" data-k="${k}" tabindex="0" role="checkbox" aria-checked="${sel.includes(k)}"><div class="cid">${i < 9 ? i + 1 + ' · ' : ''}${e.kind === 'clue' ? 'CLUE ' + e.id.slice(1) : e.kind === 'overheard' ? 'OVERHEARD' : 'STATEMENT'}</div><h4>${esc(e.kind === 'clue' ? e.label : evLabel(k))}</h4><p>${esc(e.text)}</p></div>`; }).join('')}</div>` : '<p class="lead">You need evidence before you can accuse anyone.</p>';
   $$('#accBody .clue').forEach(c => c.onclick = () => toggleChain(c.dataset.k));
   $('#accGo').disabled = !sel.length;
   $('#accGo').innerHTML = icon('i-gavel') + 'Accuse ' + esc(CASE.suspects.find(s => s.id === ACC.suspect).name) + (sel.length ? ` with ${sel.length} piece${sel.length > 1 ? 's' : ''} of evidence` : '');
@@ -136,6 +137,10 @@ function chainKey(e) {
 }
 async function judgeChain() {
   const sol = CASE.solution, s = CASE.suspects.find(x => x.id === ACC.suspect);
+  if (S.save.hard && ACC.suspect === sol.culprit) {
+    const m = SOCEngine.minimalProof(CASE, ACC.ev, ACC.suspect);
+    if (m && ACC.ev.length > m.length + 2) { closeOverlays(); SFX.bad(); banner('Too much noise', 'Pick only the evidence that proves it.'); return say('ajji', `Detective, you have shown me ${ACC.ev.length} things, but only ${m.length} of them prove anything. On a hard case, the proof must be tight. Choose again.`); }
+  }
   const v = SOCEngine.verdict(CASE, SOCEngine.factsOf(CASE, ACC.ev), ACC.suspect);
   S.save.stats.chain = (S.save.stats.chain || 0) + 1;
   closeOverlays(); setTension(2); setTimeout(() => setTension(0), 4000);
