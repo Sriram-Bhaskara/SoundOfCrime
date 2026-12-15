@@ -51,3 +51,10 @@ Choices made during the investigation upgrade, so they can be reviewed later.
 ## Walking by default
 
 - Free walking is now the default and the button is gone. Click an object or its label and the detective walks to it and examines it. G switches to guided mode (arrow keys jump between sounds, made for screen readers) and back; the tour explains both. Without WebGL the game stays in guided mode.
+
+## The Dasara Sword on the world model
+
+- Same clock as Veena (9:45 PM to 10:30 PM, theft at 10:15 PM in the music room). The sound desk is its own place on the clock, inside the courtyard, so Manoj's "I never left the desk" can be broken by the event manager's note and by Prakash's dead microphone.
+- Prakash (from the stage) and Babu (from the garden, once he admits the sugarcane) are the witnesses; no new characters or dialogue were added.
+- All three cases and all nine culprit versions now use the evidence engine, the case board and the proof-chain accusation.
+- Case files are fetched with `cache: 'no-cache'` and the scripts carry a version, so a browser never mixes an old case file with new code.

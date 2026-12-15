@@ -158,7 +158,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
 
-### 🧩 The case board and proof (The Missing Veena and The Peacock Necklace)
+### 🧩 The case board and proof (all three cases)
 
 Every clue and every answer adds facts to your **case board**: where people were, what the thief looks like, and whose things were found where. The board works out who is ruled out and why, flags alibis that the facts break, and shows a **timeline** of where each person was, with the gaps. It is a list that the narrator reads aloud, with a table for sighted players.
 
@@ -276,7 +276,7 @@ Every sound is generated live with the Web Audio API, and every prop and charact
 
 ### The evidence engine
 
-A case can describe its evening as a small world: a 15-minute story clock, the places in the haveli, where every person really was, and where each suspect *says* they were. Every clue, answer and reaction to evidence reveals facts about that world (Joseph's photos place him on the stage; small sandal prints rule out a man with big feet). The engine in `web/engine.js` works out from those facts who is ruled out, who is tied to the theft, and whose alibi is a lie. The Peacock Necklace and The Missing Veena are built this way, for all three possible thieves in each. The Dasara Sword still uses the older two-clue accusation.
+A case can describe its evening as a small world: a 15-minute story clock, the places in the haveli, where every person really was, and where each suspect *says* they were. Every clue, answer and reaction to evidence reveals facts about that world (Joseph's photos place him on the stage; small sandal prints rule out a man with big feet). The engine in `web/engine.js` works out from those facts who is ruled out, who is tied to the theft, and whose alibi is a lie. All three cases are built this way, for all three possible thieves in each: nine versions, each with at least three different ways to prove it.
 
 Check every case with Node (no install needed):
 

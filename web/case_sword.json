@@ -53,17 +53,26 @@
   "C2": {
    "name": "Boot prints",
    "room": "music",
-   "text": "The sword's cradle is empty. Big, muddy rubber-boot prints go from the window to the cradle and back."
+   "text": "The sword's cradle is empty. Big, muddy rubber-boot prints go from the window to the cradle and back.",
+   "reveals": [
+    "bootPrints"
+   ]
   },
   "C3": {
    "name": "Stage recording",
    "room": "courtyard",
-   "text": "The speakers record everything. At ten o'clock, in the middle of his chief guest speech, Prakash Hegde's microphone goes dead. He shouts: Sound man! Manoj! Twice. Nobody answers. He keeps talking, without a mic, until quarter past ten."
+   "text": "The speakers record everything. At ten o'clock, in the middle of his chief guest speech, Prakash Hegde's microphone goes dead. He shouts: Sound man! Manoj! Twice. Nobody answers. He keeps talking, without a mic, until quarter past ten.",
+   "reveals": [
+    "prakashStage"
+   ]
   },
   "C4": {
    "name": "Fireworks delay note",
    "room": "courtyard",
-   "text": "A box of unlit Dasara fireworks. A note from the event manager: Fireworks delayed. Sound man not at his desk from 9:55 to 10:20. Nobody could find Manoj."
+   "text": "A box of unlit Dasara fireworks. A note from the event manager: Fireworks delayed. Sound man not at his desk from 9:55 to 10:20. Nobody could find Manoj.",
+   "reveals": [
+    "manojNotDesk"
+   ]
   },
   "C5": {
    "name": "Sugarcane note",
@@ -73,17 +82,26 @@
   "C6": {
    "name": "Buzzing phone",
    "room": "garden",
-   "text": "A phone buzzing in the flower bed. A message from V. Antiques: Bring the sword to the highway dhaba by midnight. Fifteen lakh, cash. The lock screen shows a sound mixing desk."
+   "text": "A phone buzzing in the flower bed. A message from V. Antiques: Bring the sword to the highway dhaba by midnight. Fifteen lakh, cash. The lock screen shows a sound mixing desk.",
+   "reveals": [
+    "phoneFound"
+   ]
   },
   "C7": {
    "name": "Speaker-stand bag",
    "room": "garden",
-   "text": "The stage crew's car is in the garage, boot open. Under a blanket is a long black speaker-stand bag, zipped shut. It smells of jasmine and kumkum, like the puja flowers on the sword."
+   "text": "The stage crew's car is in the garage, boot open. Under a blanket is a long black speaker-stand bag, zipped shut. It smells of jasmine and kumkum, like the puja flowers on the sword.",
+   "reveals": [
+    "bagFound"
+   ]
   },
   "C8": {
    "name": "Boot trail",
    "room": "garden",
-   "text": "Big rubber-boot prints lead from the music room window, through the mud, straight to the garage."
+   "text": "Big rubber-boot prints lead from the music room window, through the mud, straight to the garage.",
+   "reveals": [
+    "bootTrail"
+   ]
   }
  },
  "rooms": [
@@ -377,7 +395,10 @@
       "who did you see"
      ],
      "a": "From the stage, at about ten, I saw Babu, the gardener boy, hurrying to the kitchen with something long wrapped in a cloth.",
-     "sets": "sawBabu"
+     "sets": "sawBabu",
+     "reveals": [
+      "babuToKitchen"
+     ]
     },
     {
      "id": "mic",
@@ -390,7 +411,10 @@
       "where was the sound man"
      ],
      "a": "My microphone died at ten, right in the middle of my speech. I shouted for the sound man, Manoj. He was not at his desk. I had to shout for fifteen minutes.",
-     "sets": "micDead"
+     "sets": "micDead",
+     "reveals": [
+      "micNoManoj"
+     ]
     },
     {
      "id": "manoj",
@@ -552,7 +576,11 @@
         "babuConfessed"
        ],
        "a": "When I came back through the garden, a man in rubber boots and a black crew T-shirt climbed out of the music room window. He carried a long black bag to the garage. I thought it was a speaker stand.",
-       "sets": "witness"
+       "sets": "witness",
+       "reveals": [
+        "babuSawBoots",
+        "babuInGarden"
+       ]
       }
      ]
     },
@@ -612,7 +640,12 @@
     },
     "C2": "Those boots are too big for me. I wear rubber slippers. Look.",
     "C8": "Big boots. Like the stage crew wear in the rain.",
-    "C7": "The crew car? The sound man parked it there at six.",
+    "C7": {
+     "a": "The crew car? The sound man parked it there at six.",
+     "reveals": [
+      "bagManoj"
+     ]
+    },
     "C6": "A sound desk picture. That must be the sound man's phone.",
     "C1": "Red tape. The crew had rolls of it on the stage."
    },
@@ -805,7 +838,10 @@
     },
     "C6": {
      "a": "Hey, that's my phone! V. Antiques is... a client. For old speakers. Antique speakers.",
-     "sets": "phoneIsManoj"
+     "sets": "phoneIsManoj",
+     "reveals": [
+      "phoneManoj"
+     ]
     },
     "C7": "It's a speaker-stand bag. Speaker stands go in it. What's strange about that?",
     "C1": "Red tape? Every electrician in Mysuru has red tape.",
@@ -910,5 +946,286 @@
    "babu": "Babu only took sugarcane for his sisters, and the boot prints belong to a big man in rubber boots. Look again at who left his post."
   },
   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them."
+ },
+ "world": {
+  "slots": [
+   "21:45",
+   "22:00",
+   "22:15",
+   "22:30"
+  ],
+  "crime": {
+   "loc": "music",
+   "slots": [
+    "22:15"
+   ]
+  },
+  "locations": {
+   "music": {
+    "name": "the music room",
+    "room": "music"
+   },
+   "courtyard": {
+    "name": "the courtyard stage",
+    "room": "courtyard"
+   },
+   "desk": {
+    "name": "the sound desk",
+    "room": "courtyard"
+   },
+   "kitchen": {
+    "name": "the kitchen",
+    "room": "kitchen"
+   },
+   "garden": {
+    "name": "the garden",
+    "room": "garden"
+   },
+   "garage": {
+    "name": "the garage",
+    "room": "garden"
+   },
+   "gate": {
+    "name": "the back gate",
+    "room": null
+   }
+  },
+  "adjacent": [
+   [
+    "music",
+    "courtyard"
+   ],
+   [
+    "music",
+    "garden"
+   ],
+   [
+    "courtyard",
+    "desk"
+   ],
+   [
+    "courtyard",
+    "kitchen"
+   ],
+   [
+    "kitchen",
+    "garden"
+   ],
+   [
+    "garden",
+    "garage"
+   ],
+   [
+    "garden",
+    "gate"
+   ]
+  ],
+  "visible": [],
+  "traits": {
+   "manoj": {
+    "sex": "m",
+    "feet": "big",
+    "shoes": "rubber boots",
+    "clothes": "black crew T-shirt"
+   },
+   "prakash": {
+    "sex": "m",
+    "shoes": "leather",
+    "clothes": "gold silk shawl"
+   },
+   "babu": {
+    "sex": "m",
+    "feet": "small",
+    "shoes": "rubber slippers",
+    "clothes": "gardening shirt"
+   }
+  },
+  "items": {
+   "phone": {
+    "owner": "manoj",
+    "crime": true,
+    "name": "buzzing phone"
+   },
+   "bag": {
+    "owner": "manoj",
+    "crime": true,
+    "name": "speaker-stand bag"
+   }
+  },
+  "truth": {
+   "manoj": {
+    "21:45": "desk",
+    "22:00": [
+     "courtyard",
+     "music"
+    ],
+    "22:15": [
+     "music",
+     "garden",
+     "garage"
+    ],
+    "22:30": [
+     "garage",
+     "garden",
+     "music",
+     "courtyard",
+     "desk"
+    ]
+   },
+   "prakash": {
+    "21:45": "courtyard",
+    "22:00": "courtyard",
+    "22:15": "courtyard",
+    "22:30": "courtyard"
+   },
+   "babu": {
+    "21:45": "garden",
+    "22:00": [
+     "garden",
+     "kitchen",
+     "garden",
+     "gate"
+    ],
+    "22:15": [
+     "gate",
+     "garden"
+    ],
+    "22:30": "garden"
+   }
+  },
+  "claims": {
+   "manoj": {
+    "loc": "desk",
+    "slots": [
+     "21:45",
+     "22:00",
+     "22:15",
+     "22:30"
+    ]
+   },
+   "prakash": {
+    "loc": "courtyard",
+    "slots": [
+     "21:45",
+     "22:00",
+     "22:15",
+     "22:30"
+    ]
+   },
+   "babu": {
+    "loc": "garden",
+    "slots": [
+     "21:45",
+     "22:00",
+     "22:15",
+     "22:30"
+    ]
+   }
+  },
+  "facts": {
+   "bootPrints": {
+    "kind": "desc",
+    "attrs": {
+     "feet": "big",
+     "shoes": "rubber boots"
+    },
+    "loc": "music",
+    "slots": [
+     "22:15"
+    ],
+    "crime": true
+   },
+   "bootTrail": {
+    "kind": "desc",
+    "attrs": {
+     "shoes": "rubber boots"
+    },
+    "loc": "garden",
+    "slots": [
+     "22:15"
+    ],
+    "crime": true
+   },
+   "prakashStage": {
+    "kind": "at",
+    "p": "prakash",
+    "loc": "courtyard",
+    "slots": [
+     "22:00",
+     "22:15"
+    ]
+   },
+   "manojNotDesk": {
+    "kind": "away",
+    "p": "manoj",
+    "loc": "desk",
+    "slots": [
+     "22:00",
+     "22:15"
+    ]
+   },
+   "micNoManoj": {
+    "kind": "away",
+    "p": "manoj",
+    "loc": "desk",
+    "slots": [
+     "22:00"
+    ],
+    "by": "prakash"
+   },
+   "babuToKitchen": {
+    "kind": "at",
+    "p": "babu",
+    "loc": "kitchen",
+    "slots": [
+     "22:00"
+    ],
+    "by": "prakash"
+   },
+   "phoneFound": {
+    "kind": "item",
+    "item": "phone",
+    "loc": "garden",
+    "crime": true
+   },
+   "phoneManoj": {
+    "kind": "owns",
+    "p": "manoj",
+    "item": "phone"
+   },
+   "bagFound": {
+    "kind": "item",
+    "item": "bag",
+    "loc": "garage",
+    "crime": true
+   },
+   "bagManoj": {
+    "kind": "owns",
+    "p": "manoj",
+    "item": "bag"
+   },
+   "babuSawBoots": {
+    "kind": "desc",
+    "attrs": {
+     "sex": "m",
+     "shoes": "rubber boots",
+     "clothes": "black crew T-shirt"
+    },
+    "loc": "music",
+    "slots": [
+     "22:15"
+    ],
+    "crime": true,
+    "by": "babu"
+   },
+   "babuInGarden": {
+    "kind": "at",
+    "p": "babu",
+    "loc": "garden",
+    "slots": [
+     "22:15"
+    ]
+   }
+  }
  }
 }

@@ -2145,15 +2145,15 @@ $('#btnBegin').onclick = async () => {
 
 (async () => {
   $$('.stagger').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
-  const files = await (await fetch('cases.json')).json();
-  CASES = await Promise.all(files.map(async p => (await fetch(p)).json()));
+  const files = await (await fetch('cases.json', { cache: 'no-cache' })).json();
+  CASES = await Promise.all(files.map(async p => (await fetch(p, { cache: 'no-cache' })).json()));
   const base = CASES[0], talk = base.smalltalk || [];
   CASES.forEach(c => {
     c.ajji = c.ajji || base.ajji; c.detectives = c.detectives || base.detectives;
     c.smalltalk = talk.map(t => ({ id: t.id, q: t.q.concat((c.smalltalkExtra || {})[t.id] || []) }));
     c.suspects.concat(c.witnesses || []).forEach(p => { if (p.look) PEOPLE[p.id] = p.look; });
   });
-  await Promise.all(CASES.map(async c => { try { const r = await fetch('variants_' + c.id + '.json'); VARIANTS[c.id] = r.ok ? await r.json() : {}; } catch (e) { VARIANTS[c.id] = {}; } }));
+  await Promise.all(CASES.map(async c => { try { const r = await fetch('variants_' + c.id + '.json', { cache: 'no-cache' }); VARIANTS[c.id] = r.ok ? await r.json() : {}; } catch (e) { VARIANTS[c.id] = {}; } }));
   CASES = CASES.map(c => { const o = JSON.stringify(c); const n = JSON.parse(o); Object.defineProperty(n, '_orig', { value: o }); return n; });
   CASE = CASES[0];
   applySettings();
