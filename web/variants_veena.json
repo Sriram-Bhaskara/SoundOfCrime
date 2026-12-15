@@ -1,0 +1,174 @@
+{
+ "lakshmi": {
+  "clues": {
+   "C1": { "name": "Turmeric smudge", "text": "A yellow smear of turmeric on the window latch, the kind that stays on a cook's fingers all day." },
+   "C2": { "name": "Bare footprints", "text": "Wet, muddy prints go from the window to the empty veena stand and back. Small and bare: no shoes, no sandals." },
+   "C5": { "name": "Watchman's note", "text": "An empty sweet tray with a note from the gate watchman: Thank you, Lakshmi-amma, for the laddoos at eight o'clock. The children have all gone home." },
+   "C6": { "name": "Buzzing phone", "text": "A phone buzzing in the flower bed. A message from Sharma Antiques: Van at the back gate at eleven. Bring it wrapped, in the sack. The lock screen shows a young woman in a nurse's uniform." },
+   "C7": { "name": "Sandalwood rice sack", "text": "Behind the garage door, a rice sack from the kitchen store, tied with kitchen string. It smells strongly of sandalwood oil, the oil Ajji polishes the veena with." },
+   "C8": { "name": "Garden trail", "text": "Small, bare footprints lead from the kitchen back door to the music room window, then on through the rain to the garage." }
+  },
+  "suspects": {
+   "raghavan": {
+    "present": {
+     "C1": "Turmeric? That comes from the kitchen, surely. I have not been near a stove all night.",
+     "C2": "Bare feet? Detective, these old feet have not walked barefoot in the rain for thirty years.",
+     "C6": "A girl in a nurse's uniform? Lakshmi's daughter Divya is studying nursing. Lakshmi showed me her photo, so proud.",
+     "C7": "Sandalwood. That is the veena's oil. Find whose sack that is and you will find the veena."
+    }
+   },
+   "vikram": {
+    "intents": {
+     "where": { "a": "In the courtyard, at the card table in the corner with my cousins, from nine till eleven. I lost two thousand rupees. Don't tell Ajji.", "contradicts": null, "contraHint": null },
+     "saw": { "a": "From the card table? Only cards, and my money disappearing." },
+     "car": { "a": "In the garage, locked. Here, take the keys and look if you want." },
+     "phone": { "a": "My phone? Right here in my pocket. See? And yes, I ride a red motorbike. So?" }
+    },
+    "present": {
+     "C4": "No fireworks? Who cares. I was busy losing at cards.",
+     "C1": "Turmeric? I don't go near the kitchen except to eat.",
+     "C6": "Not my phone. Mine is right here. A nurse? No idea who that is.",
+     "C7": "A rice sack? Do I look like a man who carries rice sacks?",
+     "C2": "Bare feet? I am wearing Italian shoes, detective."
+    },
+    "personal": {
+     "guilty": "Me? Steal from my own grandmother? Come on. I was at the card table the whole time. Ask my cousins."
+    }
+   },
+   "lakshmi": {
+    "intents": {
+     "where": { "contradicts": ["heardBundle", "C5"], "contraHint": "She says she never left the kitchen, but Raghavan saw her with a bundle. Find out where she really went." },
+     "bundle": {
+      "alt": [
+       { "if": ["lakshmiLied"], "a": "Not laddoos. An empty rice sack. I... I cannot say more, detective." },
+       { "if": ["heardBundle"], "a": "Laddoos. Leftover laddoos for the staff children waiting at the gate. That is all, detective." }
+      ]
+     },
+     "saw": { "alt": null },
+     "vikram": { "a": "Vikram-babu came to my kitchen at nine o'clock asking me for a loan. At a wedding! If anyone took the veena, ask him." }
+    },
+    "present": {
+     "C5": { "a": "The watchman wrote that? ... Yes. The laddoos went out at eight. At twenty past ten I was carrying... rubbish. Only kitchen rubbish.", "sets": "lakshmiLied" },
+     "C6": { "a": "My phone! Give it here. That is my Divya on the screen. Sharma? He... he buys my pickles. That is all.", "sets": "phoneIsLakshmi" },
+     "C1": "Turmeric? Detective, every hand in my kitchen is yellow tonight.",
+     "C2": "Bare feet? Half the kitchen girls work barefoot. It means nothing.",
+     "C7": "A rice sack? The store room is never locked. Anyone could take one.",
+     "C8": "The back door is open all night. Two hundred guests, people go in and out."
+    }
+   }
+  },
+  "solution": {
+   "culprit": "lakshmi",
+   "proof": ["C1", "C2", "C5", "C6", "C7", "C8"],
+   "reveal": [
+    { "who": "narrator", "text": "Lakshmi's hands begin to shake. She sits down on the kitchen step." },
+    { "who": "lakshmi", "text": "Forgive me, Ajji. Divya's college fees are due on Monday. A man called Sharma offered two lakh rupees for the veena." },
+    { "who": "lakshmi", "text": "The laddoos went out at eight. At twenty past ten I took an empty rice sack, climbed in through the window, wrapped the veena and hid it behind the garage." },
+    { "who": "ajji", "text": "Lakshmi, you should have come to me. You know I would have paid those fees." },
+    { "who": "narrator", "text": "The veena is found in the rice sack, wrapped in a clean saree, without a scratch. That same night, Ajji pays Divya's fees." },
+    { "who": "narrator", "text": "Case closed. Saraswati's Voice sings again." }
+   ],
+   "wrong": {
+    "raghavan": "The wedding video shows Pandit Raghavan singing on stage the whole time. He could not have been in the music room.",
+    "vikram": "Vikram owes money, but his cousins saw him at the card table all night, and the prints by the stand are small and bare. Look again at who said she never left the kitchen."
+   },
+   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them.",
+   "caught": ["lakshmiLied", "phoneIsLakshmi"],
+   "gotcha": ["lakshmiLied", "phoneIsLakshmi"]
+  },
+  "toasts": {},
+  "hints": [
+   { "all": ["C5"], "not": ["lakshmiLied"], "text": "The watchman says the laddoos went out at eight. So what was Lakshmi carrying at twenty past ten? Show her the Watchman's note." },
+   { "any": ["heardBundle"], "not": ["lakshmiLied"], "text": "Raghavan saw Lakshmi with a big cloth bundle at twenty past ten. Ask Lakshmi what was in it." },
+   { "all": ["C6"], "not": ["phoneIsLakshmi"], "text": "Someone lost a phone in the garden. The lock screen shows a young nurse. Whose daughter studies nursing? Raghavan may know." }
+  ],
+  "askFirst": [
+   ["raghavan", "saw", "Ask Pandit Raghavan if he saw anything strange from the stage."],
+   ["lakshmi", "where", "Ask Lakshmi where she was at ten o'clock."]
+  ]
+ },
+ "raghavan": {
+  "clues": {
+   "C1": { "name": "White cotton thread", "text": "A thread of white cotton is caught on the window latch. Someone climbed through here wearing cotton." },
+   "C2": { "name": "Sandal prints", "text": "Wet, muddy prints go from the window to the empty veena stand and back. Flat, smooth soles, like old leather sandals." },
+   "C3": { "name": "Wedding video", "text": "The videographer's camera shows Pandit Raghavan singing from nine. But from five past ten to twenty-five past ten his place on the stage is empty, and a recorded song plays." },
+   "C6": { "name": "Buzzing phone", "text": "An old button phone buzzing in the flower bed. A message from Mohan: Appa, where are you? They are asking for you on the stage." },
+   "C7": { "name": "Gold-bordered shawl", "text": "In the garage, behind Vikram's car, a long bundle wrapped in a wet white shawl with a gold border. It smells strongly of sandalwood oil, the oil Ajji polishes the veena with." },
+   "C8": { "name": "Garden trail", "text": "Flat sandal prints lead from the music room window to the garage, then back toward the courtyard." }
+  },
+  "suspects": {
+   "raghavan": {
+    "intents": {
+     "where": { "a": "On the stage in the courtyard, singing with the musicians, from nine until quarter to eleven. I never left the stage, not for one song.", "contradicts": ["C3"], "contraHint": "Panditji says he never left the stage. Check the videographer's camera." },
+     "motive": { "a": "Yes. Kamala's husband promised it to me before he died. A promise is a promise, detective. But I am not a thief." }
+    },
+    "present": {
+     "C3": { "a": "Twenty minutes... My throat was tired. I rested behind the stage while the musicians played a recording. Is resting a crime?", "sets": "raghavanLied" },
+     "C6": { "a": "That is my phone. Mohan is my son. I... I must have dropped it when I went out for some air.", "sets": "phoneIsRaghavan" },
+     "C1": "White cotton? Half the old men at this wedding wear white cotton.",
+     "C2": "Flat sandals? Every man here took off his shoes for the puja.",
+     "C7": "A shawl. There are many shawls in this house, detective.",
+     "C8": "Sandal prints. Every guest left their shoes at the door tonight."
+    }
+   },
+   "vikram": {
+    "intents": {
+     "phone": { "a": "My phone? Right here. Kumar Finance keeps calling, that's all. And yes, I ride a red motorbike." }
+    },
+    "present": {
+     "C4": { "a": "Okay, okay. No fireworks. I was on the terrace on the phone, begging Kumar Finance for more time. Happy now? I never touched the veena.", "sets": "vikramLied" },
+     "C1": "White cotton? Do I look like I wear cotton?",
+     "C6": "A button phone? Not mine. Only the old teacher still uses one of those.",
+     "C7": "It's behind my car, not in it. And that's a shawl, not a blanket.",
+     "C2": "Old sandals? I am wearing Italian shoes, detective.",
+     "C3": "Twenty minutes with no old man on the stage? Interesting. Don't look at me."
+    }
+   },
+   "lakshmi": {
+    "intents": {
+     "saw": {
+      "alt": [
+       { "if": ["lakshmiConfessed"], "a": "When I went to the gate, I saw a man in white near the music room window, in the rain. He carried something long, wrapped in a shawl, toward the garage.", "sets": "witness" }
+      ]
+     },
+     "raghavan": { "a": "Panditji was singing all night. Well, the music never stopped. I could hear it from the kitchen." }
+    },
+    "present": {
+     "C1": "White cotton? My saree is green, detective.",
+     "C6": "That old phone? Panditji has one just like it.",
+     "C7": "A white shawl with a gold border. Panditji wore one like it tonight."
+    }
+   }
+  },
+  "solution": {
+   "culprit": "raghavan",
+   "proof": ["C1", "C2", "C3", "C6", "C7", "C8"],
+   "reveal": [
+    { "who": "narrator", "text": "Pandit Raghavan lowers his head. For a long time he says nothing." },
+    { "who": "raghavan", "text": "It was promised to me, Kamala. Your husband held my hands and promised. Forty years I waited." },
+    { "who": "raghavan", "text": "At five past ten I let the musicians play a recording. I climbed in through the window, wrapped the veena in my shawl and hid it in the garage. I was going to take it home after the wedding." },
+    { "who": "ajji", "text": "Old friend. You only had to ask, and I would have let you play it every day." },
+    { "who": "narrator", "text": "The veena is found in the garage, wrapped in his shawl. At the wedding, Ajji asks Panditji to play it for the bride, and he weeps as he plays." },
+    { "who": "narrator", "text": "Case closed. Saraswati's Voice sings again." }
+   ],
+   "wrong": {
+    "vikram": "Vikram lied about the fireworks, but only to hide a phone call to his moneylenders. The thread on the window is white cotton, not maroon silk. Look at who left the stage.",
+    "lakshmi": "Lakshmi only took laddoos for the children, and she saw a man in white at the window. Look at who left the stage."
+   },
+   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them.",
+   "caught": ["raghavanLied", "phoneIsRaghavan", "vikramLied", "lakshmiConfessed"],
+   "gotcha": ["raghavanLied", "phoneIsRaghavan"]
+  },
+  "toasts": { "witness": "New lead: Lakshmi saw a man in white carry something long to the garage." },
+  "hints": [
+   { "all": ["C3"], "asked": ["raghavan", "where"], "not": ["raghavanLied"], "text": "Panditji says he never left the stage. The video shows twenty minutes without him. Show him the Wedding video." },
+   { "any": ["heardBundle", "C5"], "not": ["lakshmiConfessed"], "text": "Raghavan saw Lakshmi with a bundle. Ask Lakshmi what was in it, or show her the Laddoo note." },
+   { "all": ["lakshmiConfessed"], "not": ["witness"], "text": "Lakshmi went outside at twenty past ten. Ask her if she saw anything." },
+   { "all": ["C6"], "not": ["phoneIsRaghavan"], "text": "An old button phone in the garden, with a message from someone called Mohan. Ask the suspects about their families." }
+  ],
+  "askFirst": [
+   ["raghavan", "where", "Ask Pandit Raghavan where he was at ten o'clock."],
+   ["raghavan", "saw", "Ask Pandit Raghavan if he saw anything strange."]
+  ]
+ }
+}

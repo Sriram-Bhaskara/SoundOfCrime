@@ -157,6 +157,7 @@ The narrator reads every room, menu and choice aloud with its number, so a blind
 
 ### 🔁 Replay
 
+- **A different thief every replay.** Each case has three complete mysteries, one for each suspect as the thief. The clues, the lies, the evidence reactions, the hints and the ending are all rewritten for each one. Your first playthrough uses the original thief. Every replay picks a different thief from your last game, so you can't solve it from memory. The variants live in `web/variants_<case>.json` as changes on top of each case file.
 - **The clues move.** Your first playthrough of a case uses the designed layout. Every replay of a solved case shuffles where each sound sits (left, straight ahead or right) in all four rooms. The 3D props, the 3D sound and the narration all follow the new layout, so you have to listen again instead of replaying from memory.
 - **Earn all three stars.** At the end you get a rank (Rookie, Sharp or Master Detective). The game tells you exactly what earns the next star: no wrong accusations, 3 hints or fewer, and at least 6 of 8 clues. There are no timers. Your best rank for each case is shown on the case list.
 

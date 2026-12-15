@@ -409,9 +409,12 @@ body.nocap #caption .ctext { visibility: hidden; }
 .toggle.on .sw { background: linear-gradient(110deg, #EA580C, #E11D48); }
 .toggle.on .sw::after { transform: translateX(22px); }
 
+#toast.corner { left: auto; right: 24px; top: auto; bottom: 24px; transform: none; max-width: min(380px, calc(100vw - 48px)); line-height: 1.45; }
 #toast { position: fixed; left: 50%; top: 78px; z-index: 95; transform: translateX(-50%); padding: 12px 22px; border-radius: 14px; background: rgba(20, 16, 44, 0.95); border: 1px solid var(--border-2); font-weight: 600; display: none; box-shadow: 0 20px 50px -20px #000; }
 #toast.show { display: block; animation: toastIn 0.5s var(--ease-spring); }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -16px) scale(0.9); } }
+#toast.corner.show { animation: toastCorner 0.5s var(--ease-spring); }
+@keyframes toastCorner { from { opacity: 0; transform: translateY(16px) scale(0.95); } }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -1056,7 +1059,7 @@ async function say(who, text, opts = {}) {
   MUS.duck = false; musicLevel();
 }
 function live(t) { const l = $('#live'); l.textContent = ''; setTimeout(() => (l.textContent = t), 30); }
-function toast(msg, ms = 2600) { const el = $('#toast'); el.textContent = msg; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), ms); }
+function toast(msg, ms = 2600, corner) { const el = $('#toast'); el.textContent = msg; el.classList.toggle('corner', !!corner); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), ms); }
 function banner(txt, sub, good) { const b = $('#banner'); $('#bannerTxt').textContent = txt; $('#bannerSub').textContent = sub || ''; b.classList.toggle('good', !!good); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); clearTimeout(banner.t); banner.t = setTimeout(() => b.classList.remove('show'), 1950); }
 
 let lastPt = { x: innerWidth / 2, y: innerHeight / 2 };
@@ -1205,10 +1208,40 @@ function chooseDetective() {
   const card = $$('.dcard')[detIdx]; card.animate([{ transform: card.style.transform }, { transform: 'translateZ(200px) scale(1.25)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' });
   setTimeout(showCases, 600);
 }
+const VARIANTS = {};
+function patchCase(c, v) {
+  const set = (obj, k, val) => { if (val === null) delete obj[k]; else obj[k] = val; };
+  Object.entries(v.clues || {}).forEach(([k, val]) => { c.clues[k] = { ...c.clues[k], ...val }; });
+  Object.entries(v.suspects || {}).forEach(([sid, sp]) => {
+    const s = c.suspects.find(x => x.id === sid); if (!s) return;
+    Object.entries(sp).forEach(([k, val]) => {
+      if (k === 'intents') Object.entries(val).forEach(([iid, iv]) => { const it = s.intents.find(x => x.id === iid); if (it) Object.entries(iv).forEach(([f, fv]) => set(it, f, fv)); });
+      else if (k === 'present' || k === 'personal') { s[k] = s[k] || {}; Object.entries(val).forEach(([f, fv]) => set(s[k], f, fv)); }
+      else set(s, k, val);
+    });
+  });
+  ['solution', 'hints', 'askFirst', 'toasts', 'finalHint'].forEach(k => { if (k in v) c[k] = v[k]; });
+}
+function baseCulprit(c) { return JSON.parse(c._orig).solution.culprit; }
+function prepareCase() {
+  const i = CASES.findIndex(c => c.id === CASE.id), orig = CASES[i]._orig;
+  const n = JSON.parse(orig); Object.defineProperty(n, '_orig', { value: orig });
+  const who = S.save && S.save.culprit, v = who && (VARIANTS[n.id] || {})[who];
+  if (v && who !== n.solution.culprit) patchCase(n, v);
+  CASES[i] = CASE = n;
+  Object.keys(BANKS).forEach(k => { if (k.startsWith(n.id + ':')) delete BANKS[k]; });
+  applyLayout();
+}
+function pickCulprit() {
+  const b = baseCulprit(CASE), pool = [b, ...Object.keys(VARIANTS[CASE.id] || {}).filter(id => CASE.suspects.some(s => s.id === id))];
+  if (!(S.stats.cases || {})[CASE.id] || pool.length < 2) return b;
+  const last = (S.stats.culprits || {})[CASE.id] || b, opts = pool.filter(id => id !== last);
+  return opts[Math.floor(Math.random() * opts.length)];
+}
 function useCase(id) {
   CASE = CASES.find(c => c.id === id) || CASES[0];
   S.save = S.saves[CASE.id] || null;
-  applyLayout();
+  prepareCase();
   document.title = 'Sound of the Crime — ' + CASE.title;
 }
 function shuffleLayout() {
@@ -1232,13 +1265,13 @@ function applyLayout() {
     r.spots = order;
   });
 }
-function newSave() { const replay = !!(S.stats.cases || {})[CASE.id]; return { case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, layout: replay ? shuffleLayout() : null, stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, start: Date.now() } }; }
+function newSave() { const replay = !!(S.stats.cases || {})[CASE.id]; return { case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, layout: replay ? shuffleLayout() : null, culprit: pickCulprit(), stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, start: Date.now() } }; }
 let caseIdx = 0;
 function caseState(c) { return S.saves[c.id] ? 'progress' : (S.stats.cases || {})[c.id] ? 'solved' : 'new'; }
 function caseTag(c) {
   const st = caseState(c);
   if (st === 'progress') return `In progress · ${S.saves[c.id].found.length} of ${Object.keys(c.clues).length} clues`;
-  if (st === 'solved') return 'Solved · ' + S.stats.cases[c.id] + ' of 3 stars · replay with clues moved';
+  if (st === 'solved') return 'Solved · ' + S.stats.cases[c.id] + ' of 3 stars · replay for a new thief';
   return 'New case';
 }
 function showCases() {
@@ -1264,8 +1297,8 @@ function pickCase(i, voice) {
 function startCase(fresh) {
   const c = CASES[caseIdx]; useCase(c.id); S.stats.last = c.id;
   if (S.save && !fresh) { S.save.det = S.det.id; persist(); say('detective', "Back on the case.", { noCaption: true }); enterGame(S.save.room || 'music', true); return; }
-  S.save = newSave(); applyLayout(); persist();
-  say('detective', S.save.layout ? "I'm on the case. Things have been moved since last time, so I'll listen again." : "I'm on the case.", { noCaption: true });
+  S.save = newSave(); prepareCase(); persist();
+  say('detective', S.save.layout ? "I'm on the case. Things have moved since last time, and the thief may not be who you remember." : "I'm on the case.", { noCaption: true });
   setTimeout(() => runStory('intro'), 500);
 }
 $('#caseGo').onclick = () => startCase(false);
@@ -1801,7 +1834,8 @@ function showEnd() {
   if (st.wrong > 0) tips.push('accuse only once, with no wrong guesses');
   if (st.hints > 3) tips.push('use 3 hints or fewer');
   if (found < tot - 2) tips.push(`find at least ${tot - 2} of the ${tot} clues`);
-  const goal = stars === 3 ? (prev === 3 ? 'Perfect again.' : 'Perfect case.') + ' Play again and the clues will be in new places.' : 'For more stars next time: ' + tips.join(', and ') + '. When you play again, the clues will be in new places.';
+  const goal = stars === 3 ? (prev === 3 ? 'Perfect again.' : 'Perfect case.') + ' Play again: the clues move, and the thief may be someone else.' : 'For more stars next time: ' + tips.join(', and ') + '. When you play again, the clues move, and the thief may be someone else.';
+  S.stats.culprits = { ...(S.stats.culprits || {}), [CASE.id]: CASE.solution.culprit };
   S.stats.solved = (S.stats.solved || 0) + 1; S.stats.best = Math.max(S.stats.best || 0, stars);
   S.stats.cases = { ...(S.stats.cases || {}), [CASE.id]: Math.max((S.stats.cases || {})[CASE.id] || 0, stars) };
   delete S.saves[CASE.id]; S.save = null; persist();
@@ -1816,7 +1850,7 @@ function showEnd() {
   SFX.win();
   say('narrator', `Case closed. Your rank: ${rank}. ${stars} out of 3 stars. ${$('#endGoal').textContent}`, { noCaption: true });
 }
-$('#endAgain').onclick = () => { S.save = newSave(); applyLayout(); persist(); runStory('intro'); };
+$('#endAgain').onclick = () => { S.save = newSave(); prepareCase(); persist(); runStory('intro'); };
 $('#endCases').onclick = () => showCases();
 $('#endDet').onclick = () => showDetectives();
 
@@ -1989,7 +2023,7 @@ $('#btnBegin').onclick = async () => {
   if (!(await SERVER)) {
     enterWebDemo();
     onLoggedIn({ name: 'Guest', username: 'guest', data: webLoad() }, true);
-    toast('Web demo: type or pick questions. Voice AI runs in the full Intel OpenVINO version.', 6000);
+    toast('Web demo: type or pick questions. Voice AI runs in the full Intel OpenVINO version.', 6000, true);
     return;
   }
   try { const j = await (await fetch('/api/me')).json(); if (j.user) return onLoggedIn(j.user, false); } catch (e) {}
@@ -2007,7 +2041,9 @@ $('#btnBegin').onclick = async () => {
     c.smalltalk = talk.map(t => ({ id: t.id, q: t.q.concat((c.smalltalkExtra || {})[t.id] || []) }));
     c.suspects.forEach(p => { if (p.look) PEOPLE[p.id] = p.look; });
   });
-  CASE = base;
+  await Promise.all(CASES.map(async c => { try { const r = await fetch('variants_' + c.id + '.json'); VARIANTS[c.id] = r.ok ? await r.json() : {}; } catch (e) { VARIANTS[c.id] = {}; } }));
+  CASES = CASES.map(c => { const o = JSON.stringify(c); const n = JSON.parse(o); Object.defineProperty(n, '_orig', { value: o }); return n; });
+  CASE = CASES[0];
   applySettings();
   if (!(await SERVER)) enterWebDemo();
 })();

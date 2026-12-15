@@ -1,0 +1,184 @@
+{
+ "sundar": {
+  "clues": {
+   "C1": { "name": "Grease on the latch", "text": "A black smear of engine grease on the window latch, and a fresh scratch where a key was used to force it." },
+   "C2": { "name": "Empty velvet stand", "text": "The velvet stand is empty. Big, wet, bare footprints go from the window to the stand and back. Very big feet." },
+   "C3": { "name": "Fireworks photos", "text": "Joseph's camera on the stage took a photo every minute from half past nine to ten. The front gate is in the corner of every photo. Sundar stands there until twenty to ten. Then the gate is empty until ten." },
+   "C4": { "name": "Sparkler box", "text": "A box of fireworks with a note from Ajji: Sparklers for the staff children, given out at nine. Count checked. Nothing missing." },
+   "C5": { "name": "Polishing kit", "text": "Anita's jewellery polishing kit, neatly closed beside a tray of Diwali sweets. Her red cloth is folded inside, still pink with polish." },
+   "C6": { "name": "Buzzing phone", "text": "An old phone with a cracked screen, buzzing in the flower bed. A message from Moti Pawn Shop: Bring the green piece tomorrow. The money for the doctor is ready. The lock screen shows seven smiling children." },
+   "C7": { "name": "Bundle in the boot", "text": "The car boot is open. Under the spare tyre is a heavy bundle wrapped in an old yellow duster, the kind used to polish the car." },
+   "C8": { "name": "Bare-foot trail", "text": "Big bare footprints lead from the music room window, through the mud, straight to the garage." }
+  },
+  "suspects": {
+   "joseph": {
+    "present": {
+     "C3": "Yes, those are mine. Look at the corner: the front gate. Sundar disappears at twenty to ten.",
+     "C4": "Given out at nine? I photographed the children with their sparklers. So what was in Sundar's box?",
+     "C6": "Seven children on the lock screen. Sundar showed me that photo this afternoon. His grandchildren.",
+     "C7": "A yellow duster. Sundar polishes the car with one just like it.",
+     "C1": "Engine grease on the latch? That is not from a jeweller.",
+     "C5": "Anita's kit, all closed and tidy. Her cloth is still in it."
+    }
+   },
+   "sundar": {
+    "intents": {
+     "where": { "contradicts": ["C3"], "contraHint": "Sundar says he never left the gate. Joseph's camera can see the gate. Check his photos." },
+     "garage": {
+      "alt": [
+       { "if": ["sundarLied"], "a": "Yes, I went to the garage. I... I cannot say any more, detective." },
+       { "if": ["sawSundar"], "a": "Alright, I will tell the truth. At quarter to ten I took two boxes of sparklers for my grandchildren and hid them in the car boot. Please don't tell Ajji." }
+      ]
+     },
+     "saw": { "alt": [ { "if": ["sawSundar"], "a": "I saw the jewellery lady walking away from the fireworks, talking on her phone. Ask her where she went." } ] },
+     "car": { "a": "Ajji's old car. I keep it shining with my yellow duster. Tonight at eleven, I must drive Anita madam to the bus stand." },
+     "anita": { "a": "Polite lady. But she left the fireworks early. Ask her where she went." }
+    },
+    "present": {
+     "C3": { "a": "Twenty minutes... my stomach, detective. Too many sweets. I went to the... the bathroom.", "sets": "sundarLied" },
+     "C4": { "a": "Nothing missing? ... I made a mistake. There were no sparklers.", "sets": "sundarLied" },
+     "C6": { "a": "My phone! Those are my grandchildren. Moti is... an old friend. Give it back, please.", "sets": "phoneIsSundar" },
+     "C7": "My duster? Anyone can take a duster from the garage.",
+     "C8": "Big feet? Many men have big feet, detective.",
+     "C2": "Bare feet? Everyone left their sandals at the door for the puja.",
+     "C1": "Grease? It is a garage, detective. Grease is everywhere.",
+     "C5": "The jewellery lady's kit? I know nothing about polish."
+    }
+   },
+   "anita": {
+    "intents": {
+     "phone": { "a": "Right here, in my handbag. See?" }
+    },
+    "present": {
+     "C3": { "a": "Fine. I was not at the fireworks. I was on the phone with my bank. My shop is in trouble, detective. But I did not touch the necklace.", "sets": "anitaLied" },
+     "C6": "That is not my phone. Mine is right here, in my handbag.",
+     "C5": "My kit. Closed and tidy, as I left it. You see?",
+     "C7": "A yellow duster? Not mine. My cloths are red.",
+     "C1": "Grease? Jewellers use polish, not engine grease.",
+     "C8": "Big bare feet? Look at mine, detective.",
+     "C4": "Nothing missing? Then why was the driver sneaking into the garage?",
+     "C2": "Very big bare feet? Look at mine, detective. Size five."
+    }
+   }
+  },
+  "solution": {
+   "culprit": "sundar",
+   "proof": ["C1", "C3", "C4", "C6", "C7", "C8"],
+   "reveal": [
+    { "who": "narrator", "text": "The ring of keys on Sundar's belt stops jingling. He sits down heavily on the garage step." },
+    { "who": "sundar", "text": "My grandson Ravi needs an operation. The hospital wants three lakh. Thirty years I have driven this family, and I had nothing to give him." },
+    { "who": "sundar", "text": "During the fireworks I left the gate, forced the window with my key, and took the necklace. I wrapped it in my duster and hid it under the spare tyre. Tomorrow I would take it to Moti's pawn shop." },
+    { "who": "ajji", "text": "Sundar, you have carried us to every wedding and every hospital for thirty years. Why did you not let us carry you, just once?" },
+    { "who": "narrator", "text": "The Peacock Necklace is found under the spare tyre, safe in the yellow duster. Ajji pays for Ravi's operation herself." },
+    { "who": "narrator", "text": "Case closed. The peacock shines again." }
+   ],
+   "wrong": {
+    "joseph": "Joseph took a photo from the stage every minute. He never left his camera.",
+    "anita": "Anita left the fireworks to call her bank, but her polishing cloth never left her kit, and those prints belong to a man with very big feet. Look again at who left the gate."
+   },
+   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them.",
+   "caught": ["sundarLied", "phoneIsSundar", "anitaLied"],
+   "gotcha": ["sundarLied", "phoneIsSundar"]
+  },
+  "toasts": {},
+  "hints": [
+   { "all": ["C3"], "asked": ["sundar", "where"], "not": ["sundarLied"], "text": "Sundar says he never left the gate. Joseph's photos show the gate empty for twenty minutes. Show him the Fireworks photos." },
+   { "any": ["sawSundar"], "not": ["sundarLied"], "text": "Joseph saw Sundar slip into the garage with a box. Ask Sundar about the garage." },
+   { "all": ["C4"], "not": ["sundarLied"], "text": "The sparklers were given out at nine and nothing is missing. If Sundar says he took sparklers, show him the Sparkler box." },
+   { "all": ["C6"], "not": ["phoneIsSundar"], "text": "Someone lost a phone with seven children on the lock screen. Who has seven grandchildren? Joseph will know." }
+  ],
+  "askFirst": [
+   ["joseph", "saw", "Ask Joseph if he saw anything strange from the stage."],
+   ["sundar", "where", "Ask Sundar where he was during the fireworks."],
+   ["sundar", "garage", "Ask Sundar if he went to the garage."]
+  ]
+ },
+ "joseph": {
+  "clues": {
+   "C1": { "name": "Lens cloth on the latch", "text": "A tiny blue microfibre cloth is caught on the window latch, the kind photographers use to clean their lenses." },
+   "C2": { "name": "Empty velvet stand", "text": "The velvet stand is empty. Wet prints go from the window to the stand and back: sports shoes with a zigzag sole." },
+   "C3": { "name": "Fireworks photos", "text": "Joseph's camera, on a tripod, took a photo every minute from half past nine to ten. Anita Desai is in none of them. And from twenty to ten until five to ten, nobody is standing behind the tripod." },
+   "C5": { "name": "Polishing kit", "text": "Anita's jewellery polishing kit lies neatly closed beside a tray of Diwali sweets. Her red cloth is folded inside." },
+   "C6": { "name": "Buzzing phone", "text": "A phone buzzing in the flower bed. A message from Bay Traders, Mangaluru: Bring the peacock tonight. The boat leaves at dawn. The lock screen shows a camera lens." },
+   "C7": { "name": "Camera bag", "text": "In the garage, a spare camera bag sits on the car bonnet. Inside the padded lens pocket is a heavy bundle wrapped in a blue lens cloth." },
+   "C8": { "name": "Zigzag trail", "text": "Zigzag sports-shoe prints lead from the music room window, through the mud, to the garage and back toward the stage." }
+  },
+  "suspects": {
+   "joseph": {
+    "intents": {
+     "where": { "a": "On the stage, right behind my camera, from half past nine to ten. I never left it for a second. I took a photo every single minute.", "contradicts": ["C3"], "contraHint": "Joseph says he never left his camera. Look closely at his photos." }
+    },
+    "present": {
+     "C3": { "a": "The timer... yes, the camera was on a timer. I went to fetch a lens from my bag. Five minutes. Maybe fifteen.", "sets": "josephLied" },
+     "C6": { "a": "That's my phone! Bay Traders buys old cameras from me. Old cameras. That's all.", "sets": "phoneIsJoseph" },
+     "C1": "Lens cloths? Every photographer in Karnataka carries them.",
+     "C7": "That's my spare bag. Someone else must have put that inside it.",
+     "C8": "Sports shoes? Half the young people here wear sports shoes.",
+     "C2": "Zigzag soles? Lots of shoes have zigzag soles.",
+     "C5": "Anita's kit. She polished the necklace in the kitchen, where the light is good."
+    }
+   },
+   "sundar": {
+    "intents": {
+     "saw": {
+      "alt": [
+       { "if": ["sundarConfessed"], "a": "Yes. When I was in the garage, someone came in from the garden in the dark. A young man in sports shoes, with a camera strap round his neck. He left a bag on the car bonnet and ran back. I hid behind the car. I was afraid he would see my sparklers.", "sets": "witness" }
+      ]
+     },
+     "joseph": { "a": "The camera boy. Running here and there. He even photographed my car. And the garage, twice." }
+    },
+    "present": {
+     "C6": "A camera on the lock screen? That is the camera boy's phone.",
+     "C7": "A camera bag on my car? The camera boy left it there.",
+     "C8": "Sports shoes. Not mine, detective. I wear chappals.",
+     "C1": "A blue cloth? I polish the car with a yellow one.",
+     "C2": "Sports shoes? Not mine, detective. I wear chappals."
+    }
+   },
+   "anita": {
+    "intents": {
+     "phone": { "a": "Right here, in my handbag. See?" }
+    },
+    "present": {
+     "C3": { "a": "Fine. I was not at the fireworks. I stepped away to call my bank. My shop is in trouble. But look closer, detective. Who else is missing from those photos?", "sets": "anitaLied" },
+     "C6": "That is not my phone. Mine is right here.",
+     "C5": "My kit, closed and tidy, as I left it.",
+     "C7": "A camera bag? I have nothing to do with cameras.",
+     "C1": "A lens cloth? I use red cloths, not blue.",
+     "C8": "Sports shoes? I am wearing sandals, detective.",
+     "C2": "Zigzag soles? I am wearing sandals, detective."
+    }
+   }
+  },
+  "solution": {
+   "culprit": "joseph",
+   "proof": ["C1", "C2", "C3", "C6", "C7", "C8"],
+   "reveal": [
+    { "who": "narrator", "text": "Joseph lowers his camera. For once, he has nothing to say." },
+    { "who": "joseph", "text": "I owe the bank for every lens I own. A trader in Mangaluru said one necklace would clear it all." },
+    { "who": "joseph", "text": "I set the camera on a timer, so the photos would be my alibi. I climbed in through the window, wrapped the necklace in a lens cloth and hid it in my spare camera bag in the garage." },
+    { "who": "ajji", "text": "You photographed it so beautifully, Joseph. It seems you could not stop looking at it." },
+    { "who": "narrator", "text": "The Peacock Necklace is found in the camera bag, safe in its blue cloth. Meera wears it the next morning, and a different photographer takes the pictures." },
+    { "who": "narrator", "text": "Case closed. The peacock shines again." }
+   ],
+   "wrong": {
+    "sundar": "Sundar only took sparklers for his grandchildren, and he saw a young man with a camera strap in the garage. Look again at who left his post.",
+    "anita": "Anita left the fireworks to call her bank, but her red cloth is still in her kit, and those zigzag prints are not a lady's sandals. Look at who was not behind his camera."
+   },
+   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them.",
+   "caught": ["josephLied", "phoneIsJoseph", "sundarConfessed", "anitaLied"],
+   "gotcha": ["josephLied", "phoneIsJoseph"]
+  },
+  "toasts": { "witness": "New lead: Sundar saw a young man with a camera strap leave a bag in the garage." },
+  "hints": [
+   { "all": ["C3"], "asked": ["joseph", "where"], "not": ["josephLied"], "text": "Joseph says he never left his camera. In his own photos, nobody stands behind the tripod for fifteen minutes. Show him the Fireworks photos." },
+   { "any": ["sawSundar", "C4"], "not": ["sundarConfessed"], "text": "Joseph saw Sundar slip into the garage. Ask Sundar about the garage, or show him the Sparkler note." },
+   { "all": ["sundarConfessed"], "not": ["witness"], "text": "Sundar was in the garage during the fireworks. Ask him if he saw anything." },
+   { "all": ["C6"], "not": ["phoneIsJoseph"], "text": "Someone lost a phone with a camera lens on the lock screen. Who works with cameras?" }
+  ],
+  "askFirst": [
+   ["joseph", "where", "Ask Joseph where he was during the fireworks."],
+   ["sundar", "garage", "Ask Sundar if he went to the garage."]
+  ]
+ }
+}

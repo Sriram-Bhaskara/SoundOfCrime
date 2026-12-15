@@ -1,0 +1,187 @@
+{
+ "prakash": {
+  "clues": {
+   "C1": { "name": "Gold thread on the latch", "text": "A gold thread from a silk shawl is caught on the window latch. Expensive silk, the kind a chief guest is given on stage." },
+   "C2": { "name": "Shoe prints", "text": "The sword's cradle is empty. Muddy prints go from the window to the cradle and back: polished leather shoes with a narrow heel." },
+   "C3": { "name": "Stage recording", "text": "The speakers record everything. At ten o'clock Prakash Hegde starts his chief guest speech. At five past ten he says: Let us enjoy the drama, I will be back. Then nothing from him until twenty-five past ten." },
+   "C4": { "name": "Fireworks delay note", "text": "A box of unlit Dasara fireworks. A note from the event manager: Fireworks delayed. Chief guest missing from the stage from 10:05 to 10:25. Nobody could find Mr Hegde." },
+   "C6": { "name": "Buzzing phone", "text": "A phone in a leather case buzzing in the flower bed. A message from a buyer in Dubai: Money sent. Bring the tiger sword to the airport hotel tomorrow. The lock screen shows the Hegde Antiques logo." },
+   "C7": { "name": "Velvet case", "text": "In the garage, a big car with a Hegde Antiques sticker. In the boot is a long velvet case. It smells of jasmine and kumkum, like the puja flowers on the sword." },
+   "C8": { "name": "Shoe trail", "text": "Leather-shoe prints lead from the music room window, through the mud, to the garage and back toward the stage." }
+  },
+  "suspects": {
+   "prakash": {
+    "intents": {
+     "where": { "a": "On the stage, as chief guest. I gave my speech from ten until quarter past, then I gave out the prizes. I never left the stage.", "contradicts": ["C3", "C4"], "contraHint": "Prakash says he never left the stage. Listen to the stage recording." },
+     "motive": { "a": "Yes. I offered Kamala twenty lakh. She said no. A no is a no... usually." },
+     "mic": { "a": "The microphone? It worked perfectly all night. Manoj is good at his job, I will say that.", "sets": null }
+    },
+    "present": {
+     "C3": { "a": "Twenty minutes... I stepped behind the stage to take a call from a client. Business does not stop for Dasara.", "sets": "prakashLied" },
+     "C4": { "a": "Missing? I was behind the stage, on the telephone. That is all.", "sets": "prakashLied" },
+     "C6": { "a": "That is my phone. A client in Dubai. A private matter, detective.", "sets": "phoneIsPrakash" },
+     "C1": "Gold thread? Every chief guest in Mysuru is given a silk shawl.",
+     "C2": "Leather shoes. Half the guests here wear leather shoes.",
+     "C7": "My car, yes. Anyone can open a boot in this rain.",
+     "C8": "Prints in the mud mean nothing, detective."
+    }
+   },
+   "manoj": {
+    "intents": {
+     "where": { "contradicts": null, "contraHint": null },
+     "phone": { "a": "Right here, in my pocket. I'm running the show from it." },
+     "car": { "a": "The crew car is in the garage. The antique man parked his big car right next to it." }
+    },
+    "present": {
+     "C3": "You hear that? My sound, perfect, all night. The chief guest just walked off.",
+     "C4": "See? The note says the chief guest was missing. Not me.",
+     "C6": "Not my phone. Mine's right here, with the show running on it.",
+     "C7": "That's not the crew car. That's the antique man's car.",
+     "C1": "Gold thread? I wear a crew T-shirt, detective.",
+     "C2": "Leather shoes? I wear rubber boots. Look.",
+     "C8": "Those aren't boot prints. Leather shoes."
+    }
+   },
+   "babu": {
+    "intents": {
+     "saw": {
+      "alt": [
+       { "if": ["babuConfessed"], "a": "When I came back through the garden, a man in polished shoes, with a gold shawl over his shoulders, climbed out of the music room window. He carried a long velvet case to the garage.", "sets": "witness" }
+      ]
+     },
+     "window": { "a": "Yes! At nine, the rich man with glasses asked me which music room window opens from outside. He said he wanted to photograph the haveli." }
+    },
+    "present": {
+     "C2": "Those are leather shoes. I wear rubber slippers. Look.",
+     "C8": "Leather shoes. Like the rich guests wear.",
+     "C7": "That's the rich man's car. He looked at the sword for a long, long time this afternoon.",
+     "C6": "A leather phone case. The rich man with glasses had one just like it.",
+     "C1": "A gold thread... the rich man wore a gold shawl on the stage."
+    }
+   }
+  },
+  "solution": {
+   "culprit": "prakash",
+   "proof": ["C1", "C2", "C3", "C4", "C6", "C7", "C8"],
+   "reveal": [
+    { "who": "narrator", "text": "Prakash Hegde takes off his glasses and wipes them slowly. On the stage, the drums fall silent." },
+    { "who": "prakash", "text": "A buyer in Dubai offered me a crore. Kamala would not sell for twenty lakh, so I decided she would not have to." },
+    { "who": "prakash", "text": "At five past ten I walked off the stage, climbed in through the window, and put the sword in my velvet case. It sat in my car while I gave out the prizes." },
+    { "who": "ajji", "text": "You told the detective a thief is not a collector, Prakash. Tonight you were only a thief." },
+    { "who": "narrator", "text": "The sword is found in the velvet case. On Vijayadashami morning it goes back on its cradle, under fresh flowers." },
+    { "who": "narrator", "text": "Case closed. The Dasara Sword is home." }
+   ],
+   "wrong": {
+    "manoj": "Manoj's sound never stopped all night, and those prints are leather shoes, not rubber boots. Look again at who left the stage.",
+    "babu": "Babu only took sugarcane for his sisters, and he saw a man in a gold shawl at the window. Look again at who left the stage."
+   },
+   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them.",
+   "caught": ["prakashLied", "phoneIsPrakash", "babuConfessed"],
+   "gotcha": ["prakashLied", "phoneIsPrakash"]
+  },
+  "toasts": { "witness": "New lead: Babu saw a man in a gold shawl carry a long velvet case to the garage." },
+  "hints": [
+   { "any": ["C3", "C4"], "asked": ["prakash", "where"], "not": ["prakashLied"], "text": "Prakash says he never left the stage. The recording and the event manager say otherwise. Show him the Stage recording or the Fireworks delay note." },
+   { "any": ["sawBabu", "C5"], "not": ["babuConfessed"], "text": "Prakash saw Babu carrying a long bundle. Ask Babu what he was carrying, or show him the Sugarcane note." },
+   { "all": ["babuConfessed"], "not": ["witness"], "text": "Babu went out of the back door at ten. Ask him if he saw anything." },
+   { "all": ["C6"], "not": ["phoneIsPrakash"], "text": "Someone lost a phone with the Hegde Antiques logo on it. Show it to the antique dealer." }
+  ],
+  "askFirst": [
+   ["prakash", "saw", "Ask Prakash Hegde if he saw anything strange from the stage."],
+   ["prakash", "where", "Ask Prakash Hegde where he was at ten o'clock."]
+  ],
+  "finalHint": "You have enough evidence. Who left his post and lied about it? Make your accusation with two clues that point at him."
+ },
+ "babu": {
+  "clues": {
+   "C1": { "name": "Jute scrap", "text": "A torn scrap of jute sacking is caught on the window latch, the kind of sack used to cover the roses in the rain." },
+   "C2": { "name": "Slipper prints", "text": "The sword's cradle is empty. Muddy rubber-slipper prints go from the window to the cradle and back. Small, light feet." },
+   "C3": { "name": "Stage recording", "text": "The speakers record everything. At ten o'clock Prakash Hegde gives his chief guest speech, clear and loud, until quarter past ten. The sound never drops once." },
+   "C4": { "name": "Fireworks delay note", "text": "A box of unlit Dasara fireworks. A note from the event manager: Fireworks delayed because of rain. Sound and stage crew all at their posts." },
+   "C5": { "name": "Sugarcane tray", "text": "The sugarcane sticks from the puja are all still on the tray, tied with a red ribbon. Nobody has touched them." },
+   "C6": { "name": "Buzzing phone", "text": "A cheap phone buzzing in the flower bed. A message from a scrap dealer: Bring the silver tiger tonight. Two lakh, cash. The lock screen shows two little girls in school uniforms." },
+   "C7": { "name": "Bundle in the sacks", "text": "In the corner of the garage, under a pile of rose sacks, is a long bundle wrapped in a gardening cloth. It smells of jasmine and kumkum, like the puja flowers on the sword." },
+   "C8": { "name": "Slipper trail", "text": "Rubber-slipper prints lead from the music room window, through the rose bed, to the garage." }
+  },
+  "suspects": {
+   "prakash": {
+    "intents": {
+     "mic": { "a": "My microphone? Perfect all night. The sound man did his job.", "sets": null },
+     "babu": { "a": "A shy, polite boy. He carried my chair and refused a tip. But he asked me what silver is worth these days. Odd." }
+    },
+    "present": {
+     "C3": "My speech, every word. I was on that stage the whole time.",
+     "C4": "All at their posts. So it was not the crew.",
+     "C6": "Two schoolgirls on the lock screen. The gardener boy told me about his two little sisters, Ammu and Chinnu.",
+     "C7": "Rose sacks. That is the gardener's corner of the garage.",
+     "C5": "All the sugarcane is still there? Then what was the boy carrying at ten?",
+     "C1": "Jute sacking. That comes from the garden, not the stage."
+    }
+   },
+   "manoj": {
+    "intents": {
+     "where": { "contradicts": null, "contraHint": null },
+     "phone": { "a": "Right here, in my pocket. I'm running the show from it." }
+    },
+    "present": {
+     "C3": "Hear that? Perfect sound all night. I never left the desk.",
+     "C4": "All at their posts. I told you.",
+     "C6": "Not mine. Two schoolgirls? Ask the gardener boy. He talks about his sisters all day.",
+     "C7": "Rose sacks? That's the gardener's stuff.",
+     "C1": "Jute? That's from the garden, not the stage.",
+     "C2": "Slippers. I wear rubber boots, see?",
+     "C8": "Slipper prints. Not boots."
+    }
+   },
+   "babu": {
+    "intents": {
+     "bundle": {
+      "alt": [
+       { "if": ["babuLied"], "a": "I... I cannot say. Please, detective." },
+       { "if": ["sawBabu"], "a": "Sugarcane. Four sugarcane sticks from the puja, for my little sisters. I wrapped them in a cloth and ran out the back door at ten." }
+      ]
+     },
+     "saw": { "alt": null }
+    },
+    "present": {
+     "C5": { "a": "Still on the tray? ... I must have taken different sugarcane. No. I am sorry. It was not sugarcane.", "sets": "babuLied" },
+     "C6": { "a": "My phone! Those are my sisters. The man... he buys old metal. Scrap. That is all.", "sets": "phoneIsBabu" },
+     "C1": "Jute sacks are everywhere in the garden.",
+     "C2": "Rubber slippers? Everyone who works here wears them.",
+     "C7": "My rose sacks? Anyone can go into the garage.",
+     "C8": "I walk through the roses every day, detective."
+    }
+   }
+  },
+  "solution": {
+   "culprit": "babu",
+   "proof": ["C1", "C2", "C5", "C6", "C7", "C8"],
+   "reveal": [
+    { "who": "narrator", "text": "Babu's eyes fill with tears. He looks down at his muddy slippers." },
+    { "who": "babu", "text": "My mother is sick, and my sisters' school wants its fees by Monday. A scrap dealer said the silver tiger alone would pay for a whole year." },
+    { "who": "babu", "text": "At ten I climbed in through the window, wrapped the sword in a cloth and ran with it through the roses. I hid it under the sacks in the garage. The sugarcane was a lie." },
+    { "who": "ajji", "text": "Babu, you dust that cradle every morning. You know this family would have helped you. Come, we will talk about your sisters' fees." },
+    { "who": "narrator", "text": "The sword is found under the rose sacks, without a scratch. On Vijayadashami morning it goes back on its cradle, and Babu puts the fresh flowers on it himself." },
+    { "who": "narrator", "text": "Case closed. The Dasara Sword is home." }
+   ],
+   "wrong": {
+    "prakash": "The stage recording proves Prakash Hegde was speaking on stage when the sword vanished. Wanting something is not stealing it.",
+    "manoj": "Manoj never left the sound desk: the recording never drops once. And those are slipper prints, not rubber boots. Look again at whose sugarcane story does not add up."
+   },
+   "weak": "You may have the right person, but that evidence won't convince the family. Choose two clues that point straight at them.",
+   "caught": ["babuLied", "phoneIsBabu"],
+   "gotcha": ["babuLied", "phoneIsBabu"]
+  },
+  "toasts": {},
+  "hints": [
+   { "any": ["sawBabu"], "not": ["babuLied"], "text": "Prakash saw Babu carrying something long at ten. Ask Babu what he was carrying." },
+   { "all": ["C5"], "not": ["babuLied"], "text": "All the puja sugarcane is still on the tray. If Babu says he took sugarcane, show him the Sugarcane tray." },
+   { "all": ["C6"], "not": ["phoneIsBabu"], "text": "Someone lost a phone with two schoolgirls on the lock screen. Who has two little sisters? Prakash may know." }
+  ],
+  "askFirst": [
+   ["prakash", "saw", "Ask Prakash Hegde if he saw anything strange from the stage."],
+   ["babu", "bundle", "Ask Babu what he was carrying."]
+  ],
+  "finalHint": "You have enough evidence. Whose story does not add up? Make your accusation with two clues that point at them."
+ }
+}
