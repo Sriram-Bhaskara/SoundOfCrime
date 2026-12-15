@@ -804,19 +804,19 @@ if (renderer) {
     const ang = Math.atan2(p.g.position.x, -(p.g.position.z - CAM_HOME.z));
     yaw.to = ang * 0.45;
   }
-  function examine(i, hold) { const p = cur && cur.props[i]; if (!p) return; push.on = true; push.t = 0; push.hold = !!hold; peekK = 0; push.to.copy(p.g.position).setY(1.45).lerp(CAM_HOME, hold ? 0.6 : 0.72); }
+  function examine(i, hold) { const p = cur && cur.props[i]; if (!p) return; if (walk.on && view === 'third') walk.face = Math.atan2(p.g.position.x - walk.x, -(p.g.position.z - walk.z)); push.on = true; push.t = 0; push.hold = !!hold; peekK = 0; push.to.copy(p.g.position).setY(1.45).lerp(CAM_HOME, hold ? 0.6 : 0.72); }
   function release() { push.hold = false; peekK = 0; if (push.on) push.t = Math.max(push.t, 1.8); setFocus(focusI); }
   function peek(k) { peekK = k; if (!cur) return; const p = cur.props[focusI]; if (!p) return; const ang = Math.atan2(p.g.position.x, -(p.g.position.z - CAM_HOME.z)); yaw.to = ang * 0.45 + k * 0.08; }
   function pulse(i) { const p = cur && cur.props[i]; if (p && p.pulse) p.pulse(); if (p) p.glow = 1; }
 
   const BOUNDS = { music: [4.4, -4.9, 2.1], courtyard: [8.3, -10.8, 2.1], kitchen: [3.9, -3.9, 2.1], garden: [9, -11.4, 3] };
-  const walk = { on: false, x: 0, z: 1.5, yaw: 0, pitch: 0, keys: new Set(), near: -1, dist: 0, moving: false, drag: null, auto: null };
+  const walk = { on: false, x: 0, z: 1.5, yaw: 0, pitch: 0, keys: new Set(), near: -1, dist: 0, moving: false, drag: null, auto: null, arrive: -1, arriveT: 0, face: null };
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  function walkHome() { walk.x = CAM_HOME.x; walk.z = CAM_HOME.z; walk.yaw = 0; walk.pitch = 0; walk.near = -1; walk.keys.clear(); }
+  function walkHome() { walk.x = CAM_HOME.x; walk.z = CAM_HOME.z - (view === 'third' && hero ? 0.6 : 0); walk.yaw = 0; walk.pitch = 0; walk.near = -1; walk.keys.clear(); walk.arrive = -1; walk.face = null; if (hero) hero.yaw = 0; heroSnap = true; }
   function setWalk(on) {
     if (!!on === walk.on) return walk.on;
-    walk.on = !!on; walk.keys.clear(); walk.near = -1; walk.auto = null;
-    if (walk.on) { walk.x = camera.position.x; walk.z = camera.position.z; walk.yaw = yaw.cur; walk.pitch = 0; push.on = false; push.hold = false; }
+    walk.on = !!on; walk.keys.clear(); walk.near = -1; walk.auto = null; walk.arrive = -1; walk.face = null; heroSnap = true;
+    if (walk.on) { walk.x = camera.position.x; walk.z = camera.position.z; walk.yaw = yaw.cur; walk.pitch = 0; push.on = false; push.hold = false; if (view === 'third' && hero && cur) { const b = BOUNDS[cur.id] || [4, -4, 2.1]; walk.x = Math.max(-b[0], Math.min(b[0], walk.x)); walk.z = Math.max(b[1], Math.min(CAM_HOME.z - 0.6, walk.z)); hero.yaw = walk.yaw; } }
     else { yaw.cur = walk.yaw; setFocus(focusI); }
     return walk.on;
   }
@@ -841,7 +841,9 @@ if (renderer) {
   }
   function walkStep(dt) {
     const K = walk.keys, has = (...a) => a.some(k => K.has(k));
-    if (K.size) walk.auto = null;
+    if (K.size) { walk.auto = null; walk.arrive = -1; walk.face = null; }
+    if (walk.arrive >= 0) { walk.arriveT -= dt; if (walk.arriveT <= 0) { const i = walk.arrive; walk.arrive = -1; if (window.onWalkArrive) window.onWalkArrive(i); } return; }
+    if (walk.face !== null && !walk.auto) { let df = walk.face - walk.yaw; while (df > Math.PI) df -= 2 * Math.PI; while (df < -Math.PI) df += 2 * Math.PI; walk.yaw += Math.sign(df) * Math.min(Math.abs(df), dt * 3); if (Math.abs(df) < 0.02) walk.face = null; }
     if (walk.auto) {
       const A = walk.auto, dx = A.x - walk.x, dz = A.z - walk.z, d = Math.hypot(dx, dz);
       let dy = A.yaw - walk.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
@@ -849,7 +851,7 @@ if (renderer) {
       walk.pitch += (A.pitch - walk.pitch) * Math.min(1, dt * 3);
       const st = Math.min(d, dt * 2.4);
       if (d > 0.02) { walk.x += dx / d * st; walk.z += dz / d * st; walk.moving = true; walk.dist += st; if (walk.dist > 0.65) { walk.dist = 0; if (window.onWalkStep) window.onWalkStep(); } }
-      if (d <= 0.02 && Math.abs(dy) < 0.03 && Math.abs(A.pitch - walk.pitch) < 0.03) { walk.auto = null; walk.moving = false; walk.near = A.i; focusI = A.i; if (window.onWalkArrive) window.onWalkArrive(A.i); }
+      if (d <= 0.02 && Math.abs(dy) < 0.03 && Math.abs(A.pitch - walk.pitch) < 0.03) { walk.auto = null; walk.moving = false; walk.near = A.i; focusI = A.i; if (view === 'third' && hero && !calm) { walk.arrive = A.i; walk.arriveT = 0.35; hero.settle = 1; } else if (window.onWalkArrive) window.onWalkArrive(A.i); }
       return;
     }
     walk.yaw += ((has('ArrowRight', 'e') ? 1 : 0) - (has('ArrowLeft', 'q') ? 1 : 0)) * dt * 1.7;
@@ -897,6 +899,136 @@ if (renderer) {
     });
   }
 
+  const HG = {};
+  const hgeo = (k, make) => HG[k] || (HG[k] = make());
+  const limbG = (r, l) => hgeo('l' + r + ':' + l, () => new THREE.CapsuleGeometry(r, l, 4, 10).translate(0, -(l / 2 + r), 0));
+  const UG = {
+    sph: () => hgeo('sph', () => new THREE.SphereGeometry(1, 20, 14)),
+    cap: () => hgeo('cap', () => new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.56)),
+    cyl: () => hgeo('cyl', () => new THREE.CylinderGeometry(1, 1, 1, 20)),
+    flare: () => hgeo('flare', () => new THREE.CylinderGeometry(0.19, 0.26, 1, 20, 1, true)),
+    box: () => hgeo('box', () => new THREE.BoxGeometry(1, 1, 1)),
+    tor: () => hgeo('tor', () => new THREE.TorusGeometry(1, 0.14, 6, 18)),
+    torso: () => hgeo('torso', () => new THREE.CapsuleGeometry(0.17, 0.28, 4, 12))
+  };
+  function hp(parent, geo, mat, x, y, z, sx = 1, sy = sx, sz = sx) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = false; m.receiveShadow = false; parent.add(m); return m; }
+  function grp(parent, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; }
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), new THREE.MeshBasicMaterial({ map: softDot(), color: 0x000000, transparent: true, opacity: 0.5, depthWrite: false }));
+  blob.rotation.x = -Math.PI / 2; blob.position.y = 0.016; blob.visible = false; scene.add(blob);
+  const HEROES = {};
+  let hero = null, view = 'third', heroSnap = true, slowEma = 0, slowT = 0, slowSaid = false;
+  function buildHero(L) {
+    const old = L.age === 'old', fem = L.sex === 'f';
+    const hm = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.82, transparent: true, emissive: c, emissiveIntensity: 0.16 });
+    const mt = { skin: hm(L.skin || '#a36a48'), hair: hm(L.hc || '#1a1210'), coat: hm(L.cloth || '#3b3b4b'), coat2: hm(L.cloth2 || L.cloth || '#2b2b3b'), shirt: hm(L.shirt || '#e5e7eb'), acc: hm(L.accent || '#fdba21'), dark: hm('#17120f'), trou: hm('#26211d') };
+    if (L.hat) mt.hat = hm(L.hat);
+    if (L.beard) mt.beard = hm(L.beard);
+    if (L.tie) mt.tie = hm(L.tie);
+    if (old) mt.leather = hm('#4a2e1a'); else if (L.hat) mt.leather = hm('#5a3a22');
+    const root = new THREE.Group(), body = grp(root, 0, 0, 0), hips = grp(body, 0, 0.92, 0);
+    const legs = [-1, 1].map(s => { const leg = grp(hips, s * 0.09, 0, 0); hp(leg, limbG(0.062, 0.3), mt.trou, 0, 0, 0); const knee = grp(leg, 0, -0.43, 0); hp(knee, limbG(0.055, 0.3), mt.trou, 0, 0, 0); hp(knee, UG.box(), mt.dark, 0, -0.44, -0.035, 0.1, 0.06, 0.21); return [leg, knee]; });
+    const skirt = fem || old ? 0.56 : 0.42;
+    hp(hips, UG.flare(), mt.coat, 0, 0.12 - skirt / 2, 0, 1, skirt, 0.8).material.side = THREE.DoubleSide;
+    const spine = grp(hips, 0, 0.02, 0);
+    hp(spine, UG.torso(), mt.coat, 0, 0.3, 0, 1, 1, 0.72);
+    hp(spine, UG.box(), mt.shirt, 0, 0.46, -0.112, 0.11, 0.17, 0.02);
+    hp(spine, UG.box(), mt.coat2, -0.07, 0.42, -0.118, 0.06, 0.26, 0.02).rotation.z = -0.25;
+    hp(spine, UG.box(), mt.coat2, 0.07, 0.42, -0.118, 0.06, 0.26, 0.02).rotation.z = 0.25;
+    if (mt.tie) hp(spine, UG.box(), mt.tie, 0, 0.43, -0.126, 0.035, 0.15, 0.015);
+    hp(spine, UG.tor(), mt.acc, 0, 0.57, 0, 0.1, 0.1, 0.13).rotation.x = Math.PI / 2;
+    if (fem || old) hp(spine, UG.box(), mt.acc, 0.06, 0.42, -0.125, 0.05, 0.22, 0.02);
+    hp(spine, UG.cyl(), mt.skin, 0, 0.64, 0, 0.048, 0.1, 0.048);
+    const head = grp(spine, 0, 0.67, 0);
+    hp(head, UG.sph(), mt.skin, 0, 0.11, 0, 0.102, 0.122, 0.108);
+    [-1, 1].forEach(s => hp(head, UG.sph(), mt.dark, s * 0.037, 0.125, -0.097, 0.012));
+    hp(head, UG.sph(), mt.skin, 0, 0.1, -0.108, 0.017, 0.022, 0.02);
+    let pony = null;
+    if (L.hair === 'pony' || L.hair === 'short' || L.hair === 'wavy' || L.hair === 'bun') hp(head, UG.cap(), mt.hair, 0, 0.124, 0.008, 0.112, 0.128, 0.117);
+    if (L.hair === 'pony') { pony = grp(head, 0, 0.16, 0.1); hp(pony, limbG(0.038, 0.2), mt.hair, 0, 0, 0); hp(pony, UG.sph(), mt.acc, 0, 0, 0, 0.03); pony.rotation.x = -0.4; }
+    if (L.hair === 'bun') hp(head, UG.sph(), mt.hair, 0, 0.2, 0.07, 0.055);
+    if (L.hair === 'bald') hp(head, UG.tor(), mt.hair, 0, 0.1, 0.012, 0.098, 0.098, 0.13).rotation.x = Math.PI / 2;
+    if (mt.beard) hp(head, UG.sph(), mt.beard, 0, 0.045, -0.04, 0.085, 0.08, 0.082);
+    if (L.mustache) hp(head, UG.box(), mt.hair, 0, 0.078, -0.107, 0.05, 0.012, 0.012);
+    if (mt.hat) { hp(head, UG.cyl(), mt.hat, 0, 0.19, 0, 0.19, 0.014, 0.19); hp(head, UG.cyl(), mt.hat, 0, 0.255, 0, 0.112, 0.12, 0.112); hp(head, UG.cyl(), mt.acc, 0, 0.215, 0, 0.115, 0.026, 0.115); }
+    if (L.glasses) { [-1, 1].forEach(s => hp(head, UG.tor(), mt.dark, s * 0.038, 0.125, -0.106, 0.026)); hp(head, UG.box(), mt.dark, 0, 0.128, -0.108, 0.025, 0.006, 0.006); }
+    const arms = [-1, 1].map(s => { const arm = grp(spine, s * 0.225, 0.5, 0); hp(arm, limbG(0.05, 0.22), mt.coat, 0, 0, 0); const el = grp(arm, 0, -0.32, 0); hp(el, limbG(0.045, 0.2), mt.coat, 0, 0, 0); hp(el, UG.sph(), mt.skin, 0, -0.31, 0, 0.045); arm.rotation.z = s * 0.08; return [arm, el]; });
+    let cane = null;
+    if (old) { cane = grp(arms[1][1], 0, -0.31, 0); hp(cane, UG.cyl(), mt.leather, 0, -0.42, -0.02, 0.012, 0.86, 0.012); hp(cane, UG.box(), mt.leather, 0, 0.01, -0.05, 0.02, 0.02, 0.11); }
+    else if (L.hair === 'pony') hp(arms[1][1], UG.box(), mt.coat2, 0, -0.34, -0.05, 0.11, 0.15, 0.025).rotation.x = 0.3;
+    if (!old && mt.leather) { hp(hips, UG.box(), mt.leather, 0.25, 0.04, 0.02, 0.06, 0.2, 0.24); hp(spine, UG.box(), mt.leather, 0, 0.3, 0, 0.36, 0.03, 0.27).rotation.z = 0.78; }
+    root.visible = false;
+    return { g: root, body, hips, spine, head, pony, cane, legL: legs[0][0], kneeL: legs[0][1], legR: legs[1][0], kneeR: legs[1][1], armL: arms[0][0], elL: arms[0][1], armR: arms[1][0], elR: arms[1][1], mats: Object.values(mt), stoop: old ? 0.13 : 0, ph: 0, mv: 0, yaw: 0, crouch: 0, settle: 0, alpha: 1 };
+  }
+  function setHero(look, id) {
+    if (!look || !id) return;
+    if (hero && hero.id === id) return;
+    if (hero) scene.remove(hero.g);
+    hero = HEROES[id] || (HEROES[id] = buildHero(look)); hero.id = id; scene.add(hero.g); hero.yaw = walk.yaw; heroSnap = true;
+  }
+  function setView(v) { const nv = v === 'first' ? 'first' : 'third'; if (nv !== view) { view = nv; heroSnap = true; if (nv === 'third' && cur) { const b = BOUNDS[cur.id] || [4, -4, 2.1]; walk.x = Math.max(-b[0], Math.min(b[0], walk.x)); walk.z = Math.max(b[1], Math.min(b[2], walk.z)); if (hero) hero.yaw = walk.yaw; } camPos.set(walk.x, 1.6, walk.z); } return view; }
+  const CEIL = { music: 4.4, kitchen: 3.6 };
+  const camPos = new V(0, 1.6, 1.5), camLook = new V(), camWant = new V(), lookWant = new V(), headV = new V(), propV = new V();
+  function heroFrame(dt, ps) {
+    const H = hero;
+    let dy = walk.yaw - H.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
+    H.yaw += dy * Math.min(1, dt * 10);
+    H.g.position.set(walk.x, 0, walk.z); H.g.rotation.y = -H.yaw;
+    H.mv += ((walk.moving ? 1 : 0) - H.mv) * Math.min(1, dt * 8);
+    H.ph += dt * 8.5 * H.mv;
+    const searching = push.on && push.hold ? 1 : 0;
+    H.crouch += (searching - H.crouch) * Math.min(1, dt * 5);
+    H.settle = Math.max(0, H.settle - dt * 2.6);
+    const amp = calm ? 0.22 : 0.55, s = Math.sin(H.ph), c = H.crouch, m = H.mv;
+    H.legL.rotation.x = s * amp * m + c * 0.75; H.legR.rotation.x = -s * amp * m + c * 0.75;
+    H.kneeL.rotation.x = -Math.max(0, Math.sin(H.ph + 1.2)) * amp * 1.3 * m - c * 1.35; H.kneeR.rotation.x = -Math.max(0, Math.sin(H.ph + 1.2 + Math.PI)) * amp * 1.3 * m - c * 1.35;
+    const caneK = H.cane ? 0.35 : 1;
+    H.armL.rotation.x = -s * amp * 0.8 * m + c * 0.5; H.armR.rotation.x = (s * amp * 0.8 * m) * caneK + c * 0.9;
+    H.elL.rotation.x = 0.18 + 0.25 * m + c * 0.4; H.elR.rotation.x = 0.18 + 0.25 * m + c * 0.5;
+    if (H.cane) H.cane.rotation.x = -(H.armR.rotation.x + H.elR.rotation.x);
+    H.body.position.y = (calm ? 0 : Math.abs(Math.cos(H.ph)) * 0.025 * m) - c * 0.2;
+    H.spine.rotation.x = -(H.stoop + c * 0.42 + (calm ? 0 : m * 0.05));
+    H.spine.scale.y = 1 + (calm ? 0 : Math.sin(T0 * 1.7) * 0.01 * (1 - m));
+    H.head.rotation.z = calm ? 0 : -peekK * 0.3 * c;
+    H.head.rotation.y = calm ? 0 : -peekK * 0.25 * c;
+    H.head.rotation.x = c * 0.25 + (calm ? 0 : Math.sin(H.settle * Math.PI) * 0.18);
+    if (H.pony) H.pony.rotation.x = -0.4 - (calm ? 0 : Math.abs(s) * 0.25 * m);
+    const fx = Math.sin(walk.yaw), fz = -Math.cos(walk.yaw);
+    headV.set(walk.x, 1.55 - c * 0.2, walk.z);
+    const cp = Math.max(0.06, Math.min(0.95, 0.34 - walk.pitch * 0.7)), D = 3;
+    const dx = -fx * Math.cos(cp), dyy = Math.sin(cp), dz = -fz * Math.cos(cp);
+    const b = BOUNDS[cur.id] || [4, -4, 2.1], xm = b[0] + 0.4, z0 = b[1] - 0.4, z1 = Math.max(2.32, b[2] + 0.2), ceil = (CEIL[cur.id] || 99) - 0.3;
+    let Lb = D;
+    if (dx > 1e-4) Lb = Math.min(Lb, (xm - headV.x) / dx); else if (dx < -1e-4) Lb = Math.min(Lb, (-xm - headV.x) / dx);
+    if (dz > 1e-4) Lb = Math.min(Lb, (z1 - headV.z) / dz); else if (dz < -1e-4) Lb = Math.min(Lb, (z0 - headV.z) / dz);
+    Lb = Math.min(Lb, (ceil - headV.y) / dyy);
+    const hl = Math.hypot(dx, dz) || 1e-4, ux = dx / hl, uz = dz / hl;
+    for (let i = 0; i < cur.props.length; i++) {
+      const p = cur.props[i], px = p.g.position.x - headV.x, pz = p.g.position.z - headV.z, a = px * ux + pz * uz;
+      if (a <= 0 || Math.abs(px * uz - pz * ux) > 0.6) continue;
+      if (headV.y + dyy * (a / hl) > (p.center ? p.center.y : 0.5) * 2 + 0.15) continue;
+      Lb = Math.min(Lb, (a - 0.6) / hl);
+    }
+    Lb = Math.max(0.3, Lb);
+    const lift = Math.max(0, Math.min((D - Lb) * 0.3, ceil - (headV.y + dyy * Lb))), near = 1 - Lb / D, ahead = 0.25 + 1.6 * (1 - near);
+    camWant.set(headV.x + dx * Lb, headV.y + dyy * Lb + lift, headV.z + dz * Lb);
+    lookWant.set(headV.x + fx * ahead, headV.y - 0.25 - near * 0.55 + walk.pitch * 1.2, headV.z + fz * ahead);
+    if (ps > 0) {
+      const fp = cur.props[focusI];
+      if (fp) { propV.copy(fp.center).applyMatrix4(fp.g.matrixWorld); propV.x += peekK * 0.55; lookWant.lerp(propV, ps); }
+      camWant.lerp(headV.set(walk.x - fx * 0.15, 1.62 - c * 0.1, walk.z - fz * 0.15), ps);
+      headV.set(walk.x, 1.55 - c * 0.2, walk.z);
+    }
+    if (heroSnap) { camPos.copy(camWant); camLook.copy(lookWant); heroSnap = false; }
+    else { const k = 1 - Math.exp(-dt * 7); camPos.lerp(camWant, k); camLook.lerp(lookWant, 1 - Math.exp(-dt * 10)); }
+    camPos.x = Math.max(-xm, Math.min(xm, camPos.x)); camPos.z = Math.max(z0, Math.min(z1, camPos.z)); camPos.y = Math.min(ceil, camPos.y);
+    const d = camPos.distanceTo(headV);
+    const al = Math.max(0, Math.min(1, (d - 0.45) / 0.45));
+    if (al !== H.alpha) { H.alpha = al; for (let i = 0; i < H.mats.length; i++) H.mats[i].opacity = al; }
+    H.g.visible = al > 0.02;
+    blob.visible = H.g.visible; blob.position.x = walk.x; blob.position.z = walk.z; blob.material.opacity = 0.5 * al * (1 - c * 0.3);
+    camera.position.copy(camPos); camTarget.copy(camLook);
+  }
+
   let last = performance.now(), T0 = 0;
   function frame() {
     const now = performance.now(); const dt = Math.min(Math.max((now - last) / 1000, 0), 0.1); last = now; T0 += dt;
@@ -908,8 +1040,16 @@ if (renderer) {
     yaw.cur += (yaw.to - yaw.cur) * Math.min(1, dt * (calm ? 8 : 3.2));
     const bob = calm ? 0 : Math.sin(T0 * 1.3) * 0.012, swayX = calm ? 0 : Math.sin(T0 * 0.37) * 0.04;
     const base = tmp2.set(CAM_HOME.x + swayX, CAM_HOME.y + bob, CAM_HOME.z).lerp(tmp.set(0, 1.5, 3.2), 1 - e);
-    if (push.on) { push.t += dt; if (push.hold && push.t > 1) push.t = 1; const k = push.t < 0.6 ? push.t / 0.6 : push.t < 1.8 ? 1 : Math.max(0, 1 - (push.t - 1.8) / 0.9); const s = k * k * (3 - 2 * k); base.lerp(push.to, s * (calm ? 0.3 : 1)); if (push.t > 2.7) push.on = false; }
-    if (walk.on) {
+    let ps = 0;
+    if (push.on) { push.t += dt; if (push.hold && push.t > 1) push.t = 1; const k = push.t < 0.6 ? push.t / 0.6 : push.t < 1.8 ? 1 : Math.max(0, 1 - (push.t - 1.8) / 0.9); const s = k * k * (3 - 2 * k); ps = s; base.lerp(push.to, s * (calm ? 0.3 : 1)); if (push.t > 2.7) push.on = false; }
+    const third = walk.on && view === 'third' && !!hero;
+    if (hero && !third) { hero.g.visible = false; blob.visible = false; }
+    if (third) {
+      walkStep(dt);
+      heroFrame(dt, ps);
+      slowEma += (dt - slowEma) * 0.03; slowT += dt;
+      if (!slowSaid && slowT > 6 && slowEma > 0.045 && window.onWalkSlow && window.onWalkSlow() !== false) slowSaid = true;
+    } else if (walk.on) {
       walkStep(dt);
       const wb = calm || !walk.moving ? 0 : Math.sin(T0 * 8.5) * 0.022;
       camera.position.set(walk.x, 1.6 + wb, walk.z);
@@ -919,6 +1059,8 @@ if (renderer) {
       camTarget.set(camera.position.x + Math.sin(yaw.cur) * 6, 1.05, camera.position.z - Math.cos(yaw.cur) * 6);
     }
     camera.lookAt(camTarget);
+    if (third) { camera.updateMatrixWorld(); torch.position.copy(propV.set(walk.x + Math.sin(walk.yaw) * 0.3, 1.25, walk.z - Math.cos(walk.yaw) * 0.3)); camera.worldToLocal(torch.position); }
+    else torch.position.set(0.3, -0.25, 0.1);
     const fp = walk.on && walk.near < 0 ? null : cur.props[focusI];
     if (walk.on && !fp) { torchAim.lerp(camTarget, Math.min(1, dt * 6)); torch.target.position.copy(torchAim); torch.target.updateMatrixWorld(); }
     if (fp) { tmp.copy(fp.center).applyMatrix4(fp.g.matrixWorld); tmp.x += peekK * 0.55; torchAim.lerp(tmp, Math.min(1, dt * 4)); torch.target.position.copy(torchAim); torch.target.updateMatrixWorld(); }
@@ -947,7 +1089,7 @@ if (renderer) {
 
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 
-  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, setWalk, walkKey, walkStop, walkTo, isWalking: () => walk.on, nearIndex: () => walk.near, ready: true };
+  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, setWalk, walkKey, walkStop, walkTo, setHero, setView, getView: () => view, isWalking: () => walk.on, nearIndex: () => walk.near, ready: true };
   Object.assign(window, { renderer, scene });
   if (window.sync3D) window.sync3D();
 }

@@ -150,7 +150,8 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Room | <kbd>←</kbd> <kbd>→</kbd> | Turn toward a sound. The focused sound gets louder and its name is read out |
 | Room | <kbd>Enter</kbd> | Walk up to it. Clues are hidden around it: move <kbd>←</kbd> <kbd>→</kbd>, follow the chime, and press <kbd>Enter</kbd> to search |
 | Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>B</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Case board · Hint · Accuse |
-| Walking (default) | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, click, <kbd>Enter</kbd> | Walk around each room in first person. Click an object (or its label) to walk to it and examine it, or walk up to it and press Enter. The narrator names what you are next to. While walking, <kbd>T</kbd> opens Suspects and <kbd>X</kbd> opens Accuse, because S and A walk |
+| Walking (default) | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, click, <kbd>Enter</kbd> | Walk around each room, seeing your detective from behind. Click an object (or its label) to walk to it and examine it, or walk up to it and press Enter. The narrator names what you are next to. While walking, <kbd>T</kbd> opens Suspects and <kbd>X</kbd> opens Accuse, because S and A walk |
+| Walking view | <kbd>V</kbd> | Switch between seeing your detective (third person) and looking through their eyes (first person). The choice is remembered. Settings has **Simple view** for slow computers: first person only, no character |
 | Guided mode | <kbd>G</kbd> | For screen readers: the arrow keys jump between the sounds in the room and Enter steps up to one. <kbd>G</kbd> again to walk |
 | Overheard | <kbd>O</kbd> | After a few clues, you may overhear two people whispering behind a door. What you hear becomes evidence on your case board. <kbd>O</kbd> plays it again |
 | Casebook | <kbd>C</kbd> on the case screen | Each case has 3 possible thieves, so there are 9 to catch. The casebook shows who you have caught, your stars, and 11 badges (No help needed, Lie catcher, Sharp ears, Eavesdropper, Hard-boiled, Grand master and more). A replay prefers a thief you have not caught yet |
@@ -162,6 +163,16 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Case Files | <kbd>1</kbd>–<kbd>3</kbd>, <kbd>Enter</kbd> | Pick a case and open it |
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
+
+### 🎭 Face to face
+
+When you question someone, your detective and the suspect or witness sit face to face, and both faces react: eyebrows, eyelids, where they look, the mouth, and small touches such as a sweat drop or a tight jaw. Suspects can look calm, amused, nervous, defensive, angry, hurt, shocked, smug or thoughtful. Your detective listens, thinks, looks suspicious, pleased, sympathetic or surprised.
+
+Faces are atmosphere, not evidence. The mood comes from the *kind* of question (an alibi question, evidence shown, small talk, a deflection), never from who the thief is, so every suspect looks equally nervous when asked where they were. `node tools/test_moods.mjs` checks this for all nine versions of the cases.
+
+**Your detective in the room.** While walking you see Kavya, Arjun or Iqbal, built from simple 3D shapes in code with their own colours: Kavya's ponytail and notebook, Arjun's hat and satchel, Iqbal's beard and cane. They walk, turn, crouch to search, tilt their head toward the chime and pause when they reach something. When you examine or search, the view pushes in and the detective fades so nothing hides the object. The camera stays inside walls and never sits behind a prop. Calm motion keeps only a minimal walk.
+
+**Describe expressions** (Settings) says the face out loud and in the captions before the line, for example "Vikram Rao looks nervous." It is on automatically in guided mode and can be set to always on or off.
 
 ### 🧩 The case board and proof (all three cases)
 
@@ -215,7 +226,7 @@ Question matching on reworded questions:
 | 🦯 **Blind and low-vision players** | Narration of every screen · 3D HRTF positional sound · sound names read out on focus · numbered choices everywhere |
 | 🧏 **Deaf and hard-of-hearing players** | Captions for every line · sound radar with pulse rings for every sound · large, high-contrast text |
 | 🧩 **Cognitive comfort** | No timers and no game over · a wrong accusation gets a gentle explanation and you carry on · hints that know what you have already found |
-| 🎛️ **Settings** | Narrator voice · captions · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) |
+| 🎛️ **Settings** | Narrator voice · captions · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) · describe expressions (says how a face looks, on by default in guided mode) |
 | ⌨️ **Input** | Keyboard only, mouse only, or voice · visible focus rings |
 
 ## 📊 Measurable results
@@ -266,6 +277,7 @@ SoundOfCrime/
     ├── index.html         The whole game: UI, procedural 3D audio, narration, portraits
     ├── engine.js          Evidence engine: facts, alibis, descriptions, caught lies, proof verdicts
     ├── matcher.js         Built-in question matcher (used when the AI is not loaded)
+    ├── moods.js           Picks a face for each line from the kind of question, never from who the thief is
     ├── scene3d.js         Real-time 3D haveli rooms with per-case festival dressing
     ├── cases.json         The list of case files, in order
     ├── case.json          Case 1: rooms, sounds, clues, suspects, answers, 37 small-talk topics, solution
@@ -274,7 +286,8 @@ SoundOfCrime/
     └── vendor/three/      three.js r187 (MIT licence), so the game runs fully offline
 tools/
 ├── validate_cases.mjs     Proves every case and every possible thief can be solved
-└── test_matcher.mjs       Question-matcher test: held-out wordings, off-topic and built-in phrasings
+├── test_matcher.mjs       Question-matcher test: held-out wordings, off-topic and built-in phrasings
+└── test_moods.mjs         Fairness test: the thief's face never differs from an innocent person's for the same kind of question
 ```
 
 Every sound is generated live with the Web Audio API, and every prop and character is drawn in code, so the game has **no downloaded art or audio files**. Narration uses the voices built into Windows, through the browser.
@@ -288,6 +301,7 @@ Check every case with Node (no install needed):
 ```bash
 node tools/validate_cases.mjs   # every case and every possible thief is solvable, with exactly one answer
 node tools/test_matcher.mjs     # 118/118 held-out wordings, 40/40 off-topic, 466/466 built-in phrasings
+node tools/test_moods.mjs       # faces never give the thief away
 ```
 
 ### Adding a new case
