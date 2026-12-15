@@ -2056,7 +2056,7 @@ function toggleView() {
   S.set.view = S.set.view === 'first' ? 'third' : 'first'; applySettings(); persist();
   say('narrator', S.set.view === 'third' ? 'You can see your detective now. Press V to look through their eyes.' : 'First person. You look through your detective\'s eyes. Press V to see them again.', { noCaption: true });
 }
-window.onWalkSlow = () => { if (S.set.simple) return; toast('Walking looks slow on this computer. Turn on Simple view in Settings for a smoother game.', 7000); live('Walking looks slow on this computer. Simple view in Settings can make it smoother.'); };
+window.onWalkSlow = () => { if (S.set.simple || S.ctx !== 'game') return false; toast('Walking looks slow on this computer. Turn on Simple view in Settings for a smoother game.', 7000); live('Walking looks slow on this computer. Simple view in Settings can make it smoother.'); };
 window.onWalkStep = () => { if (walkOn() && S.ctx === 'game') SFX.step(); };
 window.addEventListener('keyup', e => { if (walkOn()) SCENE3D.walkKey(walkNorm(e.key), false); });
 $$('#walkpad button').forEach(b => {
@@ -2281,6 +2281,6 @@ $('#btnBegin').onclick = async () => {
 </script>
 <script src="board.js?v=20261215za"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
-<script type="module" src="scene3d.js?v=20261216a"></script>
+<script type="module" src="scene3d.js?v=20261216b"></script>
 </body>
 </html>

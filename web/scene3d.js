@@ -1048,7 +1048,7 @@ if (renderer) {
       walkStep(dt);
       heroFrame(dt, ps);
       slowEma += (dt - slowEma) * 0.03; slowT += dt;
-      if (!slowSaid && slowT > 6 && slowEma > 0.045) { slowSaid = true; if (window.onWalkSlow) window.onWalkSlow(); }
+      if (!slowSaid && slowT > 6 && slowEma > 0.045 && window.onWalkSlow && window.onWalkSlow() !== false) slowSaid = true;
     } else if (walk.on) {
       walkStep(dt);
       const wb = calm || !walk.moving ? 0 : Math.sin(T0 * 8.5) * 0.022;
