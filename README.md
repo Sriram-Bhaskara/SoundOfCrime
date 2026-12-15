@@ -181,13 +181,7 @@ flowchart LR
 
 ### Intel CPU, GPU and NPU
 
-The AI panel lists every OpenVINO device on the PC. On an Intel® Core™ Ultra PC, that means the **CPU**, the **Intel Arc / integrated GPU** and the **NPU**. You can switch devices live, and **Run benchmark** times Whisper and question matching on each one. The results are saved to `results/`, so the numbers in the table below come straight from the game.
-
-| Device (Intel® Core™ Ultra) | Whisper, 3 s of speech | Question match |
-|---|:-:|:-:|
-| CPU | *run benchmark* | *run benchmark* |
-| GPU | *run benchmark* | *run benchmark* |
-| NPU | *run benchmark* | *run benchmark* |
+The AI panel lists every OpenVINO device on the PC: on an Intel® Core™ Ultra PC that is the **CPU**, the **Intel Arc / integrated GPU** and the **NPU**. You can switch devices live, and **Run benchmark** times Whisper and question matching on each one and saves the results to `results/`.
 
 Question matching on reworded questions:
 
