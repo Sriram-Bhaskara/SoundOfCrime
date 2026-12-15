@@ -160,6 +160,14 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
 
+### 🎭 Face to face
+
+When you question someone, your detective and the suspect or witness sit face to face, and both faces react: eyebrows, eyelids, where they look, the mouth, and small touches such as a sweat drop or a tight jaw. Suspects can look calm, amused, nervous, defensive, angry, hurt, shocked, smug or thoughtful. Your detective listens, thinks, looks suspicious, pleased, sympathetic or surprised.
+
+Faces are atmosphere, not evidence. The mood comes from the *kind* of question (an alibi question, evidence shown, small talk, a deflection), never from who the thief is, so every suspect looks equally nervous when asked where they were. `node tools/test_moods.mjs` checks this for all nine versions of the cases.
+
+**Describe expressions** (Settings) says the face out loud and in the captions before the line, for example "Vikram Rao looks nervous." It is on automatically in guided mode and can be set to always on or off.
+
 ### 🧩 The case board and proof (all three cases)
 
 Every clue and every answer adds facts to your **case board**: where people were, what the thief looks like, and whose things were found where. The board works out who is ruled out and why, flags alibis that the facts break, and shows a **timeline** of where each person was, with the gaps. It is a list that the narrator reads aloud, with a table for sighted players.
@@ -212,7 +220,7 @@ Question matching on reworded questions:
 | 🦯 **Blind and low-vision players** | Narration of every screen · 3D HRTF positional sound · sound names read out on focus · numbered choices everywhere |
 | 🧏 **Deaf and hard-of-hearing players** | Captions for every line · sound radar with pulse rings for every sound · large, high-contrast text |
 | 🧩 **Cognitive comfort** | No timers and no game over · a wrong accusation gets a gentle explanation and you carry on · hints that know what you have already found |
-| 🎛️ **Settings** | Narrator voice · captions · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) |
+| 🎛️ **Settings** | Narrator voice · captions · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) · describe expressions (says how a face looks, on by default in guided mode) |
 | ⌨️ **Input** | Keyboard only, mouse only, or voice · visible focus rings |
 
 ## 📊 Measurable results
@@ -263,6 +271,7 @@ SoundOfCrime/
     ├── index.html         The whole game: UI, procedural 3D audio, narration, portraits
     ├── engine.js          Evidence engine: facts, alibis, descriptions, caught lies, proof verdicts
     ├── matcher.js         Built-in question matcher (used when the AI is not loaded)
+    ├── moods.js           Picks a face for each line from the kind of question, never from who the thief is
     ├── scene3d.js         Real-time 3D haveli rooms with per-case festival dressing
     ├── cases.json         The list of case files, in order
     ├── case.json          Case 1: rooms, sounds, clues, suspects, answers, 37 small-talk topics, solution
@@ -271,7 +280,8 @@ SoundOfCrime/
     └── vendor/three/      three.js r187 (MIT licence), so the game runs fully offline
 tools/
 ├── validate_cases.mjs     Proves every case and every possible thief can be solved
-└── test_matcher.mjs       Question-matcher test: held-out wordings, off-topic and built-in phrasings
+├── test_matcher.mjs       Question-matcher test: held-out wordings, off-topic and built-in phrasings
+└── test_moods.mjs         Fairness test: the thief's face never differs from an innocent person's for the same kind of question
 ```
 
 Every sound is generated live with the Web Audio API, and every prop and character is drawn in code, so the game has **no downloaded art or audio files**. Narration uses the voices built into Windows, through the browser.
@@ -285,6 +295,7 @@ Check every case with Node (no install needed):
 ```bash
 node tools/validate_cases.mjs   # every case and every possible thief is solvable, with exactly one answer
 node tools/test_matcher.mjs     # 118/118 held-out wordings, 40/40 off-topic, 466/466 built-in phrasings
+node tools/test_moods.mjs       # faces never give the thief away
 ```
 
 ### Adding a new case

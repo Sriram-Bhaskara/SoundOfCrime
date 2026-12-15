@@ -156,6 +156,44 @@ h2 { font: 700 clamp(30px, 4vw, 46px)/1.1 var(--font-display); margin: 0; }
 .portrait .sweat { opacity: 0; }
 @keyframes nerv { 25% { transform: translateX(-4px) rotate(-1deg); } 75% { transform: translateX(4px) rotate(1deg); } }
 @keyframes sweat { from { transform: translateY(-4px); opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
+.portrait .brow, .portrait .lid, .portrait .llid, .portrait .ir { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
+.portrait .bL { transform: translateY(var(--bly, 0px)) rotate(var(--blr, 0deg)); }
+.portrait .bR { transform: translateY(var(--bry, var(--bly, 0px))) rotate(var(--brr, var(--blr, 0deg))); }
+.portrait .lid { transform: translateY(var(--lid, 0px)); }
+.portrait .llid { transform: translateY(var(--llid, 0px)); }
+.portrait .irL { transform: translate(var(--gx, 0px), var(--gy, 0px)) scale(var(--is, 1)); }
+.portrait .irR { transform: translate(calc(var(--gx, 0px) * -1), var(--gy, 0px)) scale(var(--is, 1)); }
+.portrait .face-g { transform-box: view-box; transform-origin: 100px 150px; transform: translateY(var(--hy, 0px)) rotate(var(--hr, 0deg)); transition: transform 0.22s ease; }
+.portrait .sway-g { transform-box: view-box; transform-origin: 100px 150px; animation: sway 7s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-0.7deg); } 50% { transform: rotate(0.7deg); } }
+.portrait .mm, .portrait .mx { opacity: 0; transition: opacity 0.18s ease; }
+.portrait .smile { opacity: var(--sm, 1); transition: opacity 0.18s ease; }
+.talking .portrait .mm { opacity: 0 !important; }
+[data-mood="calm"] { --bly: 0.5px; --lid: 1.2px; --llid: -0.5px; --sm: 0; }
+[data-mood="calm"] .m-soft, [data-mood="sympathetic"] .m-soft { opacity: 1; }
+[data-mood="amused"], [data-mood="pleased"] { --bly: -1px; --lid: 0.6px; --llid: -1.6px; --hr: 2deg; --sm: 0; }
+[data-mood="amused"] .m-smile, [data-mood="pleased"] .m-smile, [data-mood="amused"] .x-cheek, [data-mood="pleased"] .x-cheek { opacity: 1; }
+[data-mood="pleased"] { --gx: -1.2px; --hr: -2deg; }
+[data-mood="nervous"] { --bly: -1.5px; --blr: -8deg; --gx: 1.8px; --gy: 1.2px; --hr: -1.5deg; --hy: 1px; --sm: 0; }
+[data-mood="nervous"] .m-wavy, [data-mood="nervous"] .x-worry, [data-mood="nervous"] .sweat { opacity: 1; }
+[data-mood="defensive"] { --bly: 1.2px; --blr: 6deg; --lid: 1.8px; --hr: -1deg; --hy: -1.2px; --sm: 0; }
+[data-mood="defensive"] .m-flat, [data-mood="defensive"] .x-furrow { opacity: 1; }
+[data-mood="angry"] { --bly: 2px; --blr: 14deg; --lid: 2.4px; --gx: -1px; --hy: -0.6px; --sm: 0; }
+[data-mood="angry"] .m-frown, [data-mood="angry"] .x-furrow, [data-mood="angry"] .x-jaw, [data-mood="angry"] .x-flush { opacity: 1; }
+[data-mood="hurt"] { --bly: -1px; --blr: -12deg; --lid: 1.4px; --gx: 1px; --gy: 1.8px; --hr: 2.5deg; --hy: 1.5px; --sm: 0; }
+[data-mood="hurt"] .m-frown, [data-mood="hurt"] .x-worry, [data-mood="hurt"] .x-glint { opacity: 1; }
+[data-mood="shocked"], [data-mood="surprised"] { --bly: -4px; --blr: -3deg; --is: 0.82; --hy: -2px; --sm: 0; }
+[data-mood="shocked"] .m-o, [data-mood="surprised"] .m-o, [data-mood="shocked"] .x-worry { opacity: 1; }
+[data-mood="surprised"] { --bly: -3.2px; --is: 0.88; --hy: -1.2px; }
+[data-mood="smug"] { --bly: 0.5px; --blr: 4deg; --bry: -2px; --brr: -4deg; --lid: 2.2px; --llid: -1px; --hr: -2deg; --sm: 0; }
+[data-mood="smug"] .m-smirk, [data-mood="smug"] .x-dimple { opacity: 1; }
+[data-mood="thinking"] { --bly: 1px; --blr: 4deg; --bry: -2.5px; --brr: -6deg; --gx: 2px; --gy: -2.2px; --hr: 3deg; --sm: 0; }
+[data-mood="thinking"] .m-flat { opacity: 1; }
+[data-mood="listening"] { --bly: -0.5px; --gx: -1.4px; --hr: -2deg; }
+[data-mood="suspicious"] { --bly: 2px; --blr: 10deg; --bry: -1px; --brr: -2deg; --lid: 2.6px; --llid: -0.8px; --gx: -1.6px; --hr: -1deg; --sm: 0; }
+[data-mood="suspicious"] .m-flat { opacity: 1; }
+[data-mood="sympathetic"] { --bly: -1px; --blr: -9deg; --lid: 1px; --gx: -1px; --gy: 0.6px; --hr: 3.5deg; --sm: 0; }
+[data-mood="sympathetic"] .x-worry { opacity: 1; }
 
 #scr-story { align-items: center; justify-content: center; padding: 80px 24px 24px; }
 .folder { position: relative; width: min(980px, 94vw); min-height: 440px; perspective: 1600px; }
@@ -348,13 +386,27 @@ body.nocap #caption .ctext { visibility: hidden; }
 .chain .clue.stmt { background: linear-gradient(180deg, #DCE6F2, #C3D2E6); }
 .chain .clue.stmt .cid { color: #1E3A8A; }
 
-.talk { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 22px; width: min(1220px, 100%); height: 100%; max-height: 820px; padding: 22px; }
+.talk { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); gap: 22px; width: min(1220px, 100%); height: 100%; max-height: 820px; padding: 22px; }
 .talk-left { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; position: relative; }
 .talk-left .portrait { width: 300px; height: 315px; }
 .talk-left .n { font: 700 28px var(--font-display); }
 .talk-left .r { color: var(--acc); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; }
 .talk-left .d { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .talk-left .halo { position: absolute; top: 0; left: 50%; width: 320px; height: 320px; margin-left: -160px; border-radius: 50%; background: radial-gradient(circle, var(--acc), transparent 65%); opacity: 0.28; pointer-events: none; }
+.f2f { display: flex; align-items: flex-start; justify-content: center; width: 100%; gap: 6px; }
+.f2f .side { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; }
+.f2f .face { width: 100%; display: flex; justify-content: center; position: relative; }
+.talk-left .f2f .portrait { width: 100%; max-width: 220px; height: auto; aspect-ratio: 200 / 212; }
+.f2f .mirror .portrait { transform: scaleX(-1); }
+.f2f .halo { top: 0; width: 100%; height: auto; aspect-ratio: 1; margin-left: 0; transform: translateX(-50%); }
+.f2f .det .halo { opacity: 0.2; }
+.talk-left .f2f .n { font-size: 22px; line-height: 1.15; }
+.talk-left .f2f .r { font-size: 11.5px; letter-spacing: 1.5px; }
+#ov-talk.open .f2f .det { animation: f2fL 0.45s var(--ease-out); }
+#ov-talk.open .f2f .sus { animation: f2fR 0.45s var(--ease-out); }
+@keyframes f2fL { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes f2fR { from { opacity: 0; transform: translateX(28px); } }
+.bub .mdesc { display: block; font: italic 600 13.5px var(--font-ui); color: var(--muted); margin-bottom: 4px; }
 .talk-right { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
 .talk-right > .panel-head { flex: none; }
 .log { flex: 1 1 auto; min-height: 90px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px; scroll-behavior: smooth; }
@@ -458,8 +510,8 @@ body.nocap #caption .ctext { visibility: hidden; }
 ::-webkit-scrollbar-thumb:hover { background-color: rgba(253, 186, 33, 0.4); }
 @media (max-height: 780px) {
   .talk { padding: 16px; gap: 16px; }
-  .talk-left .portrait { width: 210px; height: 222px; }
-  .talk-left .halo { width: 230px; height: 230px; margin-left: -115px; }
+  .talk-left .f2f .portrait { max-width: 170px; }
+  .talk-left .f2f .n { font-size: 19px; }
   .qchips { max-height: 104px; }
   .evtray.open { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
   .mic { width: 62px; height: 62px; }
@@ -470,7 +522,9 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
 @media (max-width: 900px) {
   .auth-wrap { grid-template-columns: 1fr; gap: 24px; }
   .talk { grid-template-columns: 1fr; overflow-y: auto; }
-  .talk-left .portrait { width: 180px; height: 190px; }
+  .talk-left .f2f { max-width: 420px; }
+  .talk-left .f2f .portrait { max-width: 150px; }
+  .talk-left .d { font-size: 13.5px; }
   .paper { grid-template-columns: 1fr; }
 }
 #aipanel.web > :not(:first-child):not(#webNote) { display: none !important; }
@@ -746,6 +800,7 @@ body.walking input, body.walking textarea { -webkit-user-select: text; user-sele
 
 <script src="matcher.js?v=20261215za"></script>
 <script src="engine.js?v=20261215za"></script>
+<script src="moods.js?v=20261216a"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -754,7 +809,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const icon = (id, cls = '') => `<svg class="i ${cls}"><use href="#${id}"/></svg>`;
 
 let CASE = null, CASES = [];
-const DEF_SET = { music: true, voice: true, captions: true, calm: false, rate: 1, scale: 1 };
+const DEF_SET = { music: true, voice: true, captions: true, calm: false, rate: 1, scale: 1, describe: 'auto' };
 const S = { user: null, guest: false, set: { ...DEF_SET }, stats: { solved: 0, best: 0 }, save: null, saves: {}, det: null, ctx: 'splash', screen: 'splash', room: null, focus: 1, talkTo: null, ai: { state: 'off' } };
 
 const PEOPLE = {
@@ -851,25 +906,44 @@ function portrait(key) {
     ${old ? `<path d="M80 68 Q100 64 120 68 M82 74 Q100 70 118 74" stroke="${D(-26)}" stroke-width=".9" fill="none" opacity=".45"/><path d="M75 100 Q78 104 84 103 M125 100 Q122 104 116 103" stroke="${D(-24)}" stroke-width=".8" fill="none" opacity=".5"/><path d="M73 93 l-4 -1 M73 96 l-4 1 M127 93 l4 -1 M127 96 l4 1" stroke="${D(-26)}" stroke-width=".7" opacity=".5"/>` : ''}
   </g>`;
 
-  const eyeL = `<path d="M76 95 Q83 88.2 96 94.4 Q88 99.6 76 95Z" fill="#EFE7DE"/>
-    <g clip-path="url(#ey${id})"><circle cx="86.6" cy="94.6" r="4.6" fill="url(#ir${id})" stroke="${shade(iris, -45)}" stroke-width=".7"/><circle cx="86.6" cy="94.6" r="2" fill="#070404"/><ellipse cx="86" cy="89.6" rx="12" ry="3.4" fill="#000" opacity=".3"/></g>
-    <path d="M75.4 95.2 Q83 87.4 96.6 94.2" stroke="#120a07" stroke-width="${fem ? 2.4 : 1.9}" fill="none" stroke-linecap="round"/>
+  const mw = fem ? 10 : 11, my = 119.5, tilt = p.smirk ? 1.6 : 0;
+  const browStrands = strands(fem ? 8 : 14, [80, 83], [92, 81], [10, 3, 8, 3], shade(browC, -10), 0.7, 0.7);
+  const eyeL = (sd) => `<path d="M76 95 Q83 88.2 96 94.4 Q88 99.6 76 95Z" fill="#EFE7DE"/>
+    <g clip-path="url(#ey${id})"><g class="ir ir${sd}"><circle cx="86.6" cy="94.6" r="4.6" fill="url(#ir${id})" stroke="${shade(iris, -45)}" stroke-width=".7"/><circle cx="86.6" cy="94.6" r="2" fill="#070404"/><circle cx="${sd === 'L' ? 88.2 : 84.2}" cy="93.2" r="1.15" fill="#fff" opacity=".9"/></g><ellipse cx="86" cy="89.6" rx="12" ry="3.4" fill="#000" opacity=".3"/><path class="lid" d="M70 78 H102 V94.2 L96.6 94.2 Q83 87.4 75.4 95.2 L70 95.2Z" fill="${D(-4)}"/><path class="llid" d="M70 108 H102 V95.6 Q88 99.6 76 95 L70 95Z" fill="${D(-2)}"/></g>
+    <g class="lid"><path d="M75.4 95.2 Q83 87.4 96.6 94.2" stroke="#120a07" stroke-width="${fem ? 2.4 : 1.9}" fill="none" stroke-linecap="round"/>
     ${fem ? `<path d="M93 92.2 l3.6 -1.6 M95 93.4 l3.2 -0.6" stroke="#120a07" stroke-width="1" stroke-linecap="round"/>` : ''}
-    <path d="M77.5 90.6 Q84 85.2 95 89.6" stroke="${D(-34)}" stroke-width="1" fill="none" opacity=".6"/>
-    <path d="M78 96.6 Q87 100.6 95 95.4" stroke="${D(-24)}" stroke-width=".8" fill="none" opacity=".6"/>
+    <path d="M77.5 90.6 Q84 85.2 95 89.6" stroke="${D(-34)}" stroke-width="1" fill="none" opacity=".6"/></g>
+    <path class="llid" d="M78 96.6 Q87 100.6 95 95.4" stroke="${D(-24)}" stroke-width=".8" fill="none" opacity=".6"/>
     ${old ? `<path d="M78 99.6 Q87 103.4 95 99" stroke="${D(-22)}" stroke-width=".8" fill="none" opacity=".5"/>` : ''}
-    <path d="M${fem ? 74 : 73} 84.5 Q84 ${fem ? 78 : 79.2} 96 ${fem ? 83 : 83.5} Q84 ${fem ? 80.6 : 82} ${fem ? 74 : 73} 86.4Z" fill="${browC}" opacity=".92"/>
-    ${strands(fem ? 8 : 14, [80, 83], [92, 81], [10, 3, 8, 3], shade(browC, -10), 0.7, 0.7)}`;
-  const eyes = `<g class="eyes" style="--bd:${(pid % 5) * 0.7}s">${eyeL}<g transform="translate(200 0) scale(-1 1)">${eyeL}</g><circle cx="88.2" cy="93.2" r="1.15" fill="#fff" opacity=".9"/><circle cx="115.8" cy="93.2" r="1.15" fill="#fff" opacity=".9"/></g>`;
+    <g class="brow b${sd}"><path d="M${fem ? 74 : 73} 84.5 Q84 ${fem ? 78 : 79.2} 96 ${fem ? 83 : 83.5} Q84 ${fem ? 80.6 : 82} ${fem ? 74 : 73} 86.4Z" fill="${browC}" opacity=".92"/>
+    ${browStrands}</g>`;
+  const eyes = `<g class="eyes" style="--bd:${(pid % 5) * 0.7}s">${eyeL('L')}<g transform="translate(200 0) scale(-1 1)">${eyeL('R')}</g></g>`;
+  const ink = shade(lipBase, -55);
+  const mm = (k, d, w = 1.3) => `<path class="mm m-${k}" d="${d}" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+  const moodBits = `<g class="mood-g">
+    ${mm('smile', `M${100 - mw - 1} ${119.5 - 2.4} Q100 ${119.5 + 4.2} ${100 + mw + 1} ${119.5 - 2.4}`, 1.4)}
+    ${mm('soft', `M${100 - mw} ${119.5 - 0.8} Q100 ${119.5 + 2.4} ${100 + mw} ${119.5 - 0.8}`)}
+    ${mm('frown', `M${100 - mw + 1} ${119.5 + 2.6} Q100 ${119.5 - 1.6} ${100 + mw - 1} ${119.5 + 2.6}`, 1.4)}
+    ${mm('flat', `M${100 - mw + 2.5} ${119.5 + 0.6} L${100 + mw - 2.5} ${119.5 + 0.6}`, 1.6)}
+    ${mm('smirk', `M${100 - mw + 1} ${119.5 + 0.9} Q${102} ${119.5 + 1.8} ${100 + mw + 1.5} ${119.5 - 2.8}`, 1.4)}
+    ${mm('wavy', `M${100 - mw + 1} ${119.5 + 1} Q${100 - mw / 2} ${119.5 - 1} 100 ${119.5 + 1} Q${100 + mw / 2} ${119.5 + 3} ${100 + mw - 1} ${119.5 + 1}`)}
+    <ellipse class="mm m-o" cx="100" cy="${119.5 + 1.6}" rx="${fem ? 3.4 : 3.8}" ry="4.4" fill="#2a0e0e" stroke="${shade(lipBase, -10)}" stroke-width="1.4"/>
+    <path class="mx x-dimple" d="M${100 + mw + 2} ${119.5 - 4} q1.6 1.6 0.6 3.6" stroke="${D(-40)}" stroke-width=".9" fill="none" opacity=".7"/>
+    <path class="mx x-cheek" d="M${100 - mw - 4} ${119.5 - 6} q-2 3 -0.4 6 M${100 + mw + 4} ${119.5 - 6} q2 3 0.4 6" stroke="${D(-38)}" stroke-width=".9" fill="none" opacity=".6"/>
+    <path class="mx x-furrow" d="M96.6 82.6 l1 4.2 M103.4 82.6 l-1 4.2" stroke="${D(-46)}" stroke-width="1" fill="none" opacity=".75"/>
+    <path class="mx x-worry" d="M92 76.4 Q100 74.6 108 76.4 M93.6 79.2 Q100 77.8 106.4 79.2" stroke="${D(-34)}" stroke-width=".8" fill="none" opacity=".6"/>
+    <path class="mx x-jaw" d="M76 117 q2 5 6 8 M124 117 q-2 5 -6 8" stroke="${D(-40)}" stroke-width="1" fill="none" opacity=".45"/>
+    <g class="mx x-flush"><ellipse cx="80" cy="111" rx="10" ry="5.4" fill="#D9606A" opacity=".24" ${blur(3)}/><ellipse cx="120" cy="111" rx="10" ry="5.4" fill="#D9606A" opacity=".22" ${blur(3)}/></g>
+    <g class="mx x-glint"><ellipse cx="88" cy="97.6" rx="3.6" ry=".7" fill="#fff" opacity=".32"/><ellipse cx="112" cy="97.6" rx="3.6" ry=".7" fill="#fff" opacity=".32"/></g>
+  </g>`;
 
   const nose = `<path d="M93.6 106.6 Q95 111.6 100 111.4 Q105 111.6 106.4 106.6" stroke="${D(-38)}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".75"/><ellipse cx="96.3" cy="109" rx="2" ry="1.1" fill="${D(-60)}" opacity=".85"/><ellipse cx="103.7" cy="109" rx="2" ry="1.1" fill="${D(-60)}" opacity=".85"/><ellipse cx="99.4" cy="105.6" rx="3" ry="2" fill="${D(22)}" opacity=".45" ${blur(1)}/>${p.nosering ? `<circle cx="94" cy="107.4" r="1.1" fill="#F4D58D"/>` : ''}`;
 
-  const mw = fem ? 10 : 11, my = 119.5, tilt = p.smirk ? 1.6 : 0;
-  const lips = `<path d="M${100 - mw} ${my + tilt * 0.3} Q${100 - mw * 0.55} ${my - 3.2} ${100 - 2.6} ${my - 2.4} Q100 ${my - 1.4} ${100 + 2.6} ${my - 2.4} Q${100 + mw * 0.55} ${my - 3.2} ${100 + mw} ${my - tilt} Q100 ${my + 0.6} ${100 - mw} ${my + tilt * 0.3}Z" fill="${shade(lipBase, -10)}"/>
+  const lips = `<g class="lips"><path d="M${100 - mw} ${my + tilt * 0.3} Q${100 - mw * 0.55} ${my - 3.2} ${100 - 2.6} ${my - 2.4} Q100 ${my - 1.4} ${100 + 2.6} ${my - 2.4} Q${100 + mw * 0.55} ${my - 3.2} ${100 + mw} ${my - tilt} Q100 ${my + 0.6} ${100 - mw} ${my + tilt * 0.3}Z" fill="${shade(lipBase, -10)}"/>
     <path d="M${100 - mw + 0.8} ${my + 0.3} Q100 ${my + 1.4} ${100 + mw - 0.8} ${my - tilt + 0.3} Q${100 + mw * 0.5} ${my + 5.6} 100 ${my + 6} Q${100 - mw * 0.5} ${my + 5.6} ${100 - mw + 0.8} ${my + 0.3}Z" fill="${lipBase}"/>
     <ellipse cx="100" cy="${my + 3.2}" rx="4" ry="1.2" fill="#fff" opacity="${fem ? 0.28 : 0.16}" ${blur(1)}/>
     <path class="smile" d="M${100 - mw - 0.5} ${my + tilt * 0.3} Q100 ${my + 1.2} ${100 + mw + 0.5} ${my - tilt}" stroke="${shade(lipBase, -55)}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-    <g class="mo"><ellipse cx="100" cy="${my + 0.8}" rx="${mw - 3}" ry="3.6" fill="#2a0e0e"/><rect x="${100 - mw + 5}" y="${my - 2.4}" width="${(mw - 5) * 2}" height="1.6" rx=".8" fill="#EDE6DC" opacity=".9"/></g>`;
+    <g class="mo"><ellipse cx="100" cy="${my + 0.8}" rx="${mw - 3}" ry="3.6" fill="#2a0e0e"/><rect x="${100 - mw + 5}" y="${my - 2.4}" width="${(mw - 5) * 2}" height="1.6" rx=".8" fill="#EDE6DC" opacity=".9"/></g></g>`;
 
   let facial = '';
   if (p.mustache) facial += `<path d="M86 116 Q93 110 100 113 Q107 110 114 116 Q110 119 104 117 Q100 118 96 117 Q90 119 86 116Z" fill="${p.mustache}"/>` + strands(16, [100, 113], [88, 117], [4, 2, 6, 3], shade(p.mustache, -25), 0.6) + strands(16, [100, 113], [112, 117], [4, 2, 6, 3], shade(p.mustache, -25), 0.6);
@@ -891,7 +965,7 @@ function portrait(key) {
 
   const hat = p.hat ? `<path d="M64 66 C64 40 80 28 100 28 C120 28 136 40 136 66Z" fill="${p.hat}"/><path d="M84 34 Q100 30 116 34" stroke="${shade(p.hat, -22)}" stroke-width="2" fill="none"/><path d="M70 50 C70 38 80 32 90 31" stroke="#fff" stroke-width="2" opacity=".12" fill="none"/><rect x="65" y="56" width="70" height="8" fill="${shade(p.accent, -20)}" opacity=".85"/><ellipse cx="100" cy="66" rx="58" ry="10" fill="${p.hat}"/><ellipse cx="100" cy="64" rx="56" ry="7" fill="${shade(p.hat, 14)}" opacity=".5"/><ellipse cx="100" cy="76" rx="40" ry="6" fill="#000" opacity=".3" ${blur(3)}/>` : '';
 
-  return `<svg class="portrait" viewBox="0 0 200 212" aria-hidden="true"><defs>${defs}${xdefs}</defs><circle cx="100" cy="102" r="98" fill="url(#bg${id})"/><g class="body-g" filter="url(#pt${id})">${hairBack}${body}${neck}${ear(0)}${ear(1)}<path d="${head}" fill="url(#sk${id})"/>${shadeLayer}<path d="${head}" fill="url(#rim${id})"/>${eyes}${nose}${lips}${facial}${hairFront}${glasses}${jewel}<path class="sweat" d="M136 76 q4 7 0 10 q-4 -3 0 -10z" fill="#7DD3FC"/>${hat}</g></svg>`;
+  return `<svg class="portrait" viewBox="0 0 200 212" aria-hidden="true"><defs>${defs}${xdefs}</defs><circle cx="100" cy="102" r="98" fill="url(#bg${id})"/><g class="body-g" filter="url(#pt${id})">${hairBack}${body}${neck}<g class="face-g"><g class="sway-g">${ear(0)}${ear(1)}<path d="${head}" fill="url(#sk${id})"/>${shadeLayer}<path d="${head}" fill="url(#rim${id})"/>${eyes}${nose}${lips}${p.beard ? '' : moodBits}${facial}${p.beard ? moodBits : ''}${hairFront}${glasses}${jewel}<path class="sweat" d="M136 76 q4 7 0 10 q-4 -3 0 -10z" fill="#7DD3FC"/>${hat}</g></g></g></svg>`;
 }
 function mixHex(a, b, t) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = (s, k) => (s >> k) & 255; return '#' + [16, 8, 0].map(k => Math.round(c(pa, k) + (c(pb, k) - c(pa, k)) * t).toString(16).padStart(2, '0')).join(''); }
 
@@ -1105,8 +1179,19 @@ function typeInto(el, text, ms, caret) {
   typeTimer = setInterval(() => { i += 1; el.innerHTML = esc(text.slice(0, i)) + (caret ? '<span class="caret"></span>' : ''); if (i >= text.length) clearInterval(typeTimer); }, step);
 }
 function setTalking(who, on) { $$('[data-who]').forEach(el => el.classList.toggle('talking', on && el.dataset.who === who)); }
+function describeOn() { return S.set.describe === true || (S.set.describe !== false && !walkOn()); }
+function faceEl(who) { return who === 'detective' ? $('#talkDet') : $('#talkPortrait'); }
+function faceMood(who, mood) { const el = faceEl(who); if (el && mood) el.dataset.mood = mood; }
+function moodDesc(who, mood) { return describeOn() && mood && mood !== 'neutral' && who !== 'detective' && who !== 'narrator' ? SOCMoods.describe(nameFor(who), mood) : ''; }
+const peopleIds = () => TALKERS().map(x => x.id).concat('ajji');
+let settleT = 0;
+function settle(who, m) { clearTimeout(settleT); const tok = sayToken; settleT = setTimeout(() => { if (tok !== sayToken || S.ctx !== 'talk') return; faceMood(who, m.rest); faceMood('detective', m.detective); }, 1200); }
 async function say(who, text, opts = {}) {
-  live(nameFor(who) + ': ' + text);
+  const talkOpen = S.ctx === 'talk' && !!$('#talkDet');
+  if (talkOpen) { clearTimeout(settleT); if (who === 'detective') faceMood('detective', opts.mood || 'thinking'); else if (opts.mood) { faceMood(who, opts.mood); faceMood('detective', 'listening'); } }
+  const desc = talkOpen ? moodDesc(who, opts.mood) : '';
+  live((desc ? desc + ' ' : '') + nameFor(who) + ': ' + text);
+  if (desc && S.set.voice) await speak(desc, 'narrator');
   if (S.screen === 'game' && !opts.noCaption) {
     const key = portraitKey(who);
     const av = $('#capAv'); if (av.dataset.k !== key) { av.innerHTML = portrait(key); av.dataset.k = key; av.dataset.who = who; }
@@ -1654,32 +1739,36 @@ function openTalk(id) {
   const s = TALKERS().find(x => x.id === id);
   S.talkTo = s;
   $('#talkBox').style.setProperty('--acc', s.accent);
-  $('#talkLeft').innerHTML = `<div class="halo"></div><div data-who="${s.id}" id="talkPortrait">${portrait(s.id)}</div><div class="n">${esc(s.name)}</div><div class="r">${esc(s.role)}</div><div class="d">${esc(s.desc)}</div>`;
+  const d = S.det || {};
+  $('#talkLeft').innerHTML = `<div class="f2f"><div class="side det" style="--acc:${d.accent || '#FDBA21'}"><div class="halo"></div><div class="face mirror" data-who="detective" id="talkDet" data-mood="listening">${portrait(d.id)}</div><div class="n">${esc(d.name || 'Detective')}</div><div class="r">${esc(d.title || 'Detective')}</div></div><div class="side sus" style="--acc:${s.accent}"><div class="halo"></div><div class="face" data-who="${s.id}" id="talkPortrait" data-mood="neutral">${portrait(s.id)}</div><div class="n">${esc(s.name)}</div><div class="r">${esc(s.role)}</div></div></div><div class="d">${esc(s.desc)}</div>`;
   $('#log').innerHTML = '';
   $('#aistrip').innerHTML = '';
   renderChips();
   openOverlay('talk');
   S.ctx = 'talk'; setTension(1);
   updateMicState();
-  logBub('them', s.greeting);
-  say(s.id, s.greeting, { noCaption: true });
+  const gm = SOCMoods.lineMood({ kind: 'greeting', mood: s.greetingMood }, peopleIds());
+  logBub('them', s.greeting, '', moodDesc(s.id, gm.mood));
+  say(s.id, s.greeting, { noCaption: true, mood: gm.mood }).then(() => settle(s.id, gm));
 }
 function renderChips() {
   const s = S.talkTo, asked = S.save.asked[s.id] || [];
   $('#qchips').innerHTML = s.intents.map((it, i) => `<button class="qchip ${asked.includes(it.id) ? 'asked' : ''}" style="--i:${i}" data-q="${it.id}"><span class="kbd">${i + 1}</span>${asked.includes(it.id) ? icon('i-check') : ''}${esc(it.label)}</button>`).join('');
   $$('#qchips .qchip').forEach(b => b.onclick = () => { S.save.stats.chips++; askIntent(b.dataset.q, b.textContent.replace(/^\d/, '').trim(), 'chip'); });
 }
-function logBub(kind, text, via) {
+function logBub(kind, text, via, desc) {
   const b = document.createElement('div'); b.className = 'bub ' + kind;
-  b.innerHTML = esc(text) + (via ? `<span class="via">${esc(via)}</span>` : '');
+  b.innerHTML = (desc ? `<span class="mdesc">${esc(desc)}</span>` : '') + esc(text) + (via ? `<span class="via">${esc(via)}</span>` : '');
   $('#log').appendChild(b); $('#log').scrollTop = $('#log').scrollHeight;
 }
 async function askPersonal(topic) {
   const s = S.talkTo, a = s.personal && s.personal[topic];
   if (!a) return false;
   S.save.stats.personal = (S.save.stats.personal || 0) + 1; persist();
-  logBub('them', a);
-  await say(s.id, a, { noCaption: true });
+  const m = SOCMoods.lineMood({ kind: 'personal', topic, mood: (s.personalMood || {})[topic] }, peopleIds());
+  logBub('them', a, '', moodDesc(s.id, m.mood));
+  await say(s.id, a, { noCaption: true, mood: m.mood });
+  settle(s.id, m);
   return true;
 }
 const DEFLECT = {};
@@ -1695,18 +1784,21 @@ async function askIntent(intentId, shown, via) {
   noteEv(altI >= 0 ? `a:${s.id}:${it.id}:${altI}` : `i:${s.id}:${it.id}`);
   addFlag(ans.sets);
   persist(); renderChips();
-  logBub('them', ans.a);
-  await say(s.id, ans.a, { noCaption: true });
-  if (contradicted(it)) contradiction(s, it);
+  const m = SOCMoods.lineMood({ kind: altI >= 0 ? 'alt' : 'intent', intent: it, line: ans }, peopleIds());
+  logBub('them', ans.a, '', moodDesc(s.id, m.mood));
+  await say(s.id, ans.a, { noCaption: true, mood: m.mood });
+  if (contradicted(it)) contradiction(s, it); else settle(s.id, m);
   if (CASE.toasts && CASE.toasts[ans.sets]) toast(CASE.toasts[ans.sets], 5000);
 }
 function contradiction(s, it) {
   SFX.bad(); banner('Contradiction!', 'That does not match what you know.'); setTension(2); setTimeout(() => { if (S.ctx === 'talk') setTension(1); }, 9000);
   const tp = $('#talkPortrait'); tp.classList.remove('nervous'); void tp.offsetWidth; tp.classList.add('nervous');
+  const rx = SOCMoods.reaction('contradiction'), rd = moodDesc(s.id, rx.mood);
+  faceMood(s.id, rx.mood); faceMood('detective', rx.detective);
   const ev = it.contradicts.find(c => CASE.clues[c] && S.save.found.includes(c));
   const msg = ev ? `That doesn't add up. Show ${s.name} the evidence: ${CASE.clues[ev].name}. Press E.` : (it.contraHint || "That doesn't add up. Find proof.");
-  logBub('sys', msg);
-  setTimeout(() => say('detective', msg, { noCaption: true }), 1200);
+  logBub('sys', (rd ? rd + ' ' : '') + msg);
+  setTimeout(() => say('detective', (rd ? rd + ' ' : '') + msg, { noCaption: true, mood: rx.detective }).then(() => settle(s.id, rx)), 1200);
 }
 async function askText(text, via, aiInfo) {
   text = text.trim(); if (!text) return;
@@ -1722,9 +1814,10 @@ async function askText(text, via, aiInfo) {
   if (via === 'voice') S.save.stats.voice++; else S.save.stats.typed++;
   if (intent) return askIntent(intent, text, via);
   const sugg = ranked.filter(r => r[1] > 0.5).slice(0, 2).map(r => s.intents.find(x => x.id === r[0])).filter(Boolean);
-  const dl = deflectLine(s);
-  logBub('them', dl);
-  await say(s.id, dl, { noCaption: true });
+  const dl = deflectLine(s), dm = SOCMoods.lineMood({ kind: 'deflect', index: DEFLECT[s.id], mood: (s.deflectMood || [])[DEFLECT[s.id]] }, peopleIds());
+  logBub('them', dl, '', moodDesc(s.id, dm.mood));
+  await say(s.id, dl, { noCaption: true, mood: dm.mood });
+  settle(s.id, dm);
   if (sugg.length) {
     const b = document.createElement('div'); b.className = 'bub sys';
     b.innerHTML = 'Did you mean: ' + sugg.map(x => `<button class="qchip" style="margin:4px" data-q="${x.id}">${esc(x.label)}</button>`).join('');
@@ -1760,12 +1853,19 @@ async function present(id) {
   const s = S.talkTo, c = CASE.clues[id];
   $('#evtray').classList.remove('open');
   logBub('me', `Shows: ${c.name}`);
-  let r = s.present[id] || s.presentDefault;
+  let r = s.present[id] || s.presentDefault, caught = false;
   if (s.present[id]) noteEv(`p:${s.id}:${id}`);
   const a = typeof r === 'string' ? r : r.a;
-  if (typeof r === 'object') { addFlag(r.sets); persist(); if ((CASE.solution.gotcha || []).includes(r.sets)) { banner('Gotcha!', s.name + ' is shaken.', true); SFX.clue(); const tp = $('#talkPortrait'); tp.classList.remove('nervous'); void tp.offsetWidth; tp.classList.add('nervous'); } }
-  logBub('them', a);
-  await say(s.id, a, { noCaption: true });
+  if (typeof r === 'object') { addFlag(r.sets); persist(); if ((CASE.solution.gotcha || []).includes(r.sets)) { caught = true; banner('Gotcha!', s.name + ' is shaken.', true); SFX.clue(); const tp = $('#talkPortrait'); tp.classList.remove('nervous'); void tp.offsetWidth; tp.classList.add('nervous'); } }
+  const m = SOCMoods.lineMood({ kind: 'present', reply: s.present[id] || null, line: typeof s.present[id] === 'object' ? s.present[id] : null, mood: s.present[id] ? undefined : s.presentMood }, peopleIds());
+  logBub('them', a, '', moodDesc(s.id, m.mood));
+  await say(s.id, a, { noCaption: true, mood: m.mood });
+  if (caught) {
+    const rx = SOCMoods.reaction('caught'), rd = moodDesc(s.id, rx.mood);
+    faceMood(s.id, rx.mood); faceMood('detective', rx.detective);
+    if (rd) { logBub('sys', rd); if (S.set.voice) await say('narrator', rd, { noCaption: true }); }
+    settle(s.id, rx);
+  } else settle(s.id, m);
   if (typeof r === 'object') renderChips();
 }
 
@@ -1963,19 +2063,21 @@ const SETTINGS = [
   ['voice', 'i-volume', 'Narrator voice', 'Speak every line out loud'],
   ['captions', 'i-captions', 'Captions', 'Show spoken lines as text'],
   ['calm', 'i-moon', 'Calm motion', 'Turn off moving animations'],
+  ['describe', 'i-user', 'Describe expressions', ''],
   ['rate', 'i-gauge', 'Speech speed', ''],
   ['scale', 'i-type', 'Text size', '']
 ];
 function renderSettings() {
   $('#setGrid').innerHTML = SETTINGS.map(([k, ic, t, d]) => {
-    const v = S.set[k]; const isBool = typeof v === 'boolean';
-    const sub = k === 'rate' ? ({ 0.8: 'Slow', 1: 'Normal', 1.2: 'Fast' }[v] || 'Normal') : k === 'scale' ? ({ 1: 'Normal', 1.15: 'Large', 1.3: 'Extra large' }[v] || 'Normal') : d;
+    const v = k === 'describe' ? describeOn() : S.set[k]; const isBool = typeof v === 'boolean';
+    const sub = k === 'describe' ? (S.set.describe === 'auto' || S.set.describe === undefined ? 'Auto: on in guided mode' : S.set.describe ? 'Always say how faces look' : 'Off') : k === 'rate' ? ({ 0.8: 'Slow', 1: 'Normal', 1.2: 'Fast' }[v] || 'Normal') : k === 'scale' ? ({ 1: 'Normal', 1.15: 'Large', 1.3: 'Extra large' }[v] || 'Normal') : d;
     return `<button class="toggle ${isBool && v ? 'on' : ''}" data-k="${k}"><span class="ic">${icon(ic)}</span><span><b>${t}</b><small>${sub}</small></span>${isBool ? '<span class="sw"></span>' : ''}</button>`;
   }).join('');
   $$('#setGrid .toggle').forEach(b => b.onclick = () => {
     const k = b.dataset.k;
     if (k === 'rate') S.set.rate = { 0.8: 1, 1: 1.2, 1.2: 0.8 }[S.set.rate] || 1;
     else if (k === 'scale') S.set.scale = { 1: 1.15, 1.15: 1.3, 1.3: 1 }[S.set.scale] || 1;
+    else if (k === 'describe') S.set.describe = S.set.describe === 'auto' || S.set.describe === undefined ? true : S.set.describe === true ? false : 'auto';
     else S.set[k] = !S.set[k];
     applySettings(); musicLevel(); persist(); renderSettings();
   });
