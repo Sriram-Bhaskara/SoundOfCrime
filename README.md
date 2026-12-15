@@ -51,6 +51,8 @@ You explore four rooms through **3D sound**, collect **eight clues**, interrogat
 <b><a href="docs/demo.mp4">▶ Watch the full narrated playthrough (4.5 min, 1080p, with sound)</a></b>
 <br>
 <sub>The Peacock Necklace, solved from start to finish. Turn the sound on 🔊</sub>
+<br><br>
+<b><a href="docs/SoundOfTheCrime_Demo_3min.mp4">▶ 3-minute pitch video: the problem, how it works, free walking, the case board and accessibility (1080p)</a></b>
 </div>
 
 The playthrough shows the case files, the story, finding clues by listening, questioning Anita, catching her lie with evidence, the accusation, the reveal and the end-screen stats. You hear the narrator read every room, clue and menu, with the game's rain and sound effects underneath. That is how a blind player experiences the game. The video was recorded from the web demo, with the question typed. The narration in it uses Windows' Indian English voices, while the game itself uses the voices built into your browser.
