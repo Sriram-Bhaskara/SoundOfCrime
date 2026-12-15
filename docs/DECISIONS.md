@@ -23,3 +23,12 @@ Choices made during the investigation upgrade, so they can be reviewed later.
 - **Accusation.** For cases with a world model the player picks any number of clues and statements. Strong (others ruled out, thief tied to the theft) solves the case. The thief with weak evidence gets "not enough proof" plus the engine's reason. An innocent suspect gets the case's own explanation, plus the engine's reason when the evidence directly clears them. Both count as a wrong accusation, as before.
 - **Stars are unchanged.** The new end-screen stat "Lies uncovered" is shown but does not change the star rules, so old and new cases are scored the same way.
 - **Player-made links between facts** (spec 5.5) are not built yet; free notes are. The auto-detected contradictions are shown under "Things that don't add up".
+
+## Phase 2 (second part)
+
+- **Witnesses** live in a case's `witnesses` list, with the same shape as suspects (questions, evidence replies, small talk, portrait). They appear after the suspects in "Question someone" and in the notebook, but never in the accusation. `ai.py` adds them to the question bank. Person ids stay unique across cases (the validator checks suspects and witnesses together).
+- **Savitri, the cook**, is the necklace witness. She watched the garden from the kitchen back door at 9:45 PM and describes, never names, whoever she saw. Her description is written for each of the three possible thieves, and the validator checks that she could see the garden and that the description fits the real thief.
+- **Two routes or more.** The validator now looks for different ways to prove each case (it removes one piece of a proof and searches again). A case with a world model must have at least two. Each version of the necklace case has three.
+- **Matcher test set grew** with 7 wordings for Savitri, so the held-out total is now 118, with 40 off-topic checks. Her "Who was it?" question was renamed "Did you see their face?" because "who was it" reduces to the same words as the small-talk "who are you".
+- **Time-aware questions** (spec 5.4) are not built: every suspect's "where were you" answer already covers the whole theft window, and Savitri answers "what time was that". A free time parser is left for later.
+- **Records** (spec 5.3) are not a separate kind yet: the fireworks photos and the lost phone already work as records through the same clue and fact system.

@@ -165,6 +165,24 @@
      "C4": "Nothing missing? Then why was the driver sneaking into the garage?",
      "C2": "Very big bare feet? Look at mine, detective. Size five."
     }
+   },
+   "savitri": {
+    "intents": {
+     "look": {
+      "a": "A man. Tall, grey hair, and no chappals, barefoot in the mud. He walked like he knew every stone in this garden. And the jewellery lady was out there too, by the flower bed, talking on her phone.",
+      "reveals": [
+       "savitriSawGreyMan",
+       "savitriSawAnita"
+      ]
+     },
+     "saw": {
+      "a": "At quarter to ten, someone went quickly past my back door, through the garden, toward the music room window. Somebody who knows this house."
+     }
+    },
+    "present": {
+     "C5": "Anita madam's kit, closed up neat. She polished the necklace at my table this afternoon.",
+     "C4": "Sparklers for the staff children? Yes, Ajji gave them out at nine. I counted them myself."
+    }
    }
   },
   "solution": {
@@ -351,6 +369,13 @@
       "courtyard",
       "music"
      ]
+    },
+    "savitri": {
+     "21:15": "kitchen",
+     "21:30": "kitchen",
+     "21:45": "kitchen",
+     "22:00": "kitchen",
+     "22:15": "kitchen"
     }
    },
    "facts": {
@@ -431,7 +456,52 @@
       "21:45"
      ],
      "by": "sundar"
+    },
+    "savitriSawWoman": null,
+    "savitriSawGreyMan": {
+     "kind": "desc",
+     "attrs": {
+      "sex": "m",
+      "hair": "grey",
+      "feet": "big"
+     },
+     "loc": "garden",
+     "slots": [
+      "21:45"
+     ],
+     "crime": true,
+     "by": "savitri"
+    },
+    "savitriSawAnita": {
+     "kind": "at",
+     "p": "anita",
+     "loc": "garden",
+     "slots": [
+      "21:45"
+     ],
+     "by": "savitri"
     }
+   },
+   "traits": {
+    "anita": {
+     "feet": "small",
+     "shoes": "sandals",
+     "clothes": "yellow saree"
+    },
+    "sundar": {
+     "feet": "big",
+     "shoes": "chappals",
+     "clothes": "kurta",
+     "hair": "grey"
+    },
+    "joseph": {
+     "feet": "medium",
+     "shoes": "sports",
+     "clothes": "jacket",
+     "strap": "camera",
+     "hair": "black"
+    },
+    "savitri": {}
    }
   }
  },
@@ -576,6 +646,17 @@
      "C1": "A lens cloth? I use red cloths, not blue.",
      "C8": "Sports shoes? I am wearing sandals, detective.",
      "C2": "Zigzag soles? I am wearing sandals, detective."
+    }
+   },
+   "savitri": {
+    "intents": {
+     "look": {
+      "a": "A young man. Sports shoes, and something swinging on a strap round his neck, a camera maybe. He ran like a boy late for school. The jewellery lady was out there too, by the flower bed, on her phone.",
+      "reveals": [
+       "savitriSawYoungMan",
+       "savitriSawAnita"
+      ]
+     }
     }
    }
   },
@@ -766,6 +847,13 @@
       "courtyard",
       "music"
      ]
+    },
+    "savitri": {
+     "21:15": "kitchen",
+     "21:30": "kitchen",
+     "21:45": "kitchen",
+     "22:00": "kitchen",
+     "22:15": "kitchen"
     }
    },
    "facts": {
@@ -842,7 +930,50 @@
      ],
      "crime": true,
      "by": "sundar"
+    },
+    "savitriSawWoman": null,
+    "savitriSawYoungMan": {
+     "kind": "desc",
+     "attrs": {
+      "sex": "m",
+      "shoes": "sports",
+      "strap": "camera"
+     },
+     "loc": "garden",
+     "slots": [
+      "21:45"
+     ],
+     "crime": true,
+     "by": "savitri"
+    },
+    "savitriSawAnita": {
+     "kind": "at",
+     "p": "anita",
+     "loc": "garden",
+     "slots": [
+      "21:45"
+     ],
+     "by": "savitri"
     }
+   },
+   "traits": {
+    "anita": {
+     "feet": "small",
+     "shoes": "sandals",
+     "clothes": "yellow saree"
+    },
+    "sundar": {
+     "feet": "big",
+     "shoes": "chappals",
+     "clothes": "kurta"
+    },
+    "joseph": {
+     "feet": "medium",
+     "shoes": "sports",
+     "clothes": "jacket",
+     "strap": "camera"
+    },
+    "savitri": {}
    }
   }
  }

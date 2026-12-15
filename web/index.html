@@ -677,7 +677,7 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
 
 <div class="overlay" id="ov-coach"><div class="coach card-glass" role="dialog" aria-modal="true" aria-labelledby="coachTitle"><div class="cstep" id="coachStep"></div><div class="cico" id="coachIco"></div><h3 id="coachTitle"></h3><p id="coachText"></p><div class="ckeys" id="coachKeys"></div><div class="cdots" id="coachDots"></div><div style="display:flex;gap:10px"><button class="btn sm ghost" id="coachSkip">Skip tour</button><button class="btn primary" id="coachNext">Next <span class="kbd">Enter</span></button></div></div></div>
 <div class="overlay" id="ov-map"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-map"/></svg><h2>Rooms of the mansion</h2><div class="spacer"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="grid-cards" id="mapGrid"></div></div></div>
-<div class="overlay" id="ov-suspects"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-users"/></svg><h2>Question a suspect</h2><div class="spacer"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="grid-cards" id="suspGrid"></div></div></div>
+<div class="overlay" id="ov-suspects"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-users"/></svg><h2>Question someone</h2><div class="spacer"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="grid-cards" id="suspGrid"></div></div></div>
 <div class="overlay" id="ov-notebook"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-book"/></svg><h2>Detective's notebook</h2><div class="spacer"></div><div class="subtabs"><button class="btn sm" id="nbClues">Clues</button><button class="btn sm ghost" id="nbTest">Testimony</button></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="nbBody"></div></div></div>
 <div class="overlay" id="ov-board"><div class="panel card-glass" role="dialog" aria-modal="true" aria-labelledby="boardTitle"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-search"/></svg><h2 id="boardTitle">Case board</h2><div class="spacer"></div><div class="subtabs" id="boardTabs" role="tablist"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="boardBody" aria-live="polite"></div></div></div>
 <div class="overlay" id="ov-talk"><div class="talk card-glass" id="talkBox">
@@ -1044,15 +1044,16 @@ function pickVoice(gender) {
   const pools = [VOICES.filter(v => /en-IN/i.test(v.lang) && re.test(v.name)), VOICES.filter(v => re.test(v.name) && /natural|online/i.test(v.name)), VOICES.filter(v => re.test(v.name)), VOICES.filter(v => /en-IN/i.test(v.lang)), VOICES];
   return pools.find(p => p.length)?.[0] || null;
 }
+const TALKERS = () => CASE.suspects.concat(CASE.witnesses || []);
 function voiceFor(who) {
   if (who === 'narrator' || who === 'detective') return S.det ? S.det.voice : { pitch: 1, rate: 1, gender: 'female' };
   if (who === 'ajji') return CASE.ajji.voice;
-  const s = CASE.suspects.find(x => x.id === who); return s ? s.voice : { pitch: 1, rate: 1, gender: 'male' };
+  const s = TALKERS().find(x => x.id === who); return s ? s.voice : { pitch: 1, rate: 1, gender: 'male' };
 }
 function nameFor(who) {
   if (who === 'narrator' || who === 'detective') return S.det ? S.det.name : 'Narrator';
   if (who === 'ajji') return CASE.ajji.name;
-  return CASE.suspects.find(x => x.id === who)?.name || who;
+  return TALKERS().find(x => x.id === who)?.name || who;
 }
 function portraitKey(who) { return who === 'narrator' || who === 'detective' ? (S.det ? S.det.id : 'narrator') : who; }
 
@@ -1351,7 +1352,7 @@ async function runStory(kind) {
     const who = $('#storyWho');
     if (who.dataset.k !== key) {
       who.dataset.k = key;
-      const role = L.who === 'narrator' ? S.det.title : L.who === 'ajji' ? 'Our client' : (CASE.suspects.find(s => s.id === L.who)?.role || '');
+      const role = L.who === 'narrator' ? S.det.title : L.who === 'ajji' ? 'Our client' : (TALKERS().find(s => s.id === L.who)?.role || '');
       who.innerHTML = `<div class="who-swap" data-who="${L.who}">${portrait(key)}</div><div class="wname">${esc(nameFor(L.who))}</div><div class="wrole">${esc(role)}</div>`;
     }
     $$('#storyDots span').forEach((s, k) => s.classList.toggle('on', k <= i));
@@ -1593,10 +1594,10 @@ function openMap() {
   say('narrator', 'Rooms. ' + CASE.rooms.map((r, i) => `${i + 1}, ${r.name}`).join('. ') + '. Press a number to go there.', { noCaption: true });
 }
 function openSuspects() {
-  $('#suspGrid').innerHTML = CASE.suspects.map((s, i) => `<button class="scard" style="--i:${i};--acc:${s.accent}" data-s="${s.id}" data-who="${s.id}"><span class="kbd num">${i + 1}</span>${portrait(s.id)}<div class="n">${esc(s.name)}</div><div class="r">${esc(s.role)}</div><div class="d">${esc(s.desc)}</div></button>`).join('');
+  $('#suspGrid').innerHTML = TALKERS().map((s, i) => `<button class="scard" style="--i:${i};--acc:${s.accent}" data-s="${s.id}" data-who="${s.id}"><span class="kbd num">${i + 1}</span>${portrait(s.id)}<div class="n">${esc(s.name)}</div><div class="r">${esc(s.role)}</div><div class="d">${esc(s.desc)}</div></button>`).join('');
   $$('#suspGrid .scard').forEach(b => b.onclick = () => openTalk(b.dataset.s));
   openOverlay('suspects');
-  say('narrator', 'Suspects. ' + CASE.suspects.map((s, i) => `${i + 1}, ${s.name}, ${s.role}`).join('. ') + '. Press a number to question them.', { noCaption: true });
+  say('narrator', (CASE.witnesses ? 'Suspects and witnesses. ' : 'Suspects. ') + TALKERS().map((s, i) => `${i + 1}, ${s.name}, ${s.role}`).join('. ') + '. Press a number to question them.', { noCaption: true });
 }
 
 let nbTab = 'clues';
@@ -1608,7 +1609,7 @@ function openNotebook(tab) {
       ? `<div class="clue" style="--i:${i};--rot:${((i * 37) % 7) - 3}deg"><div class="cid">CLUE ${id.slice(1)} · ${esc(CASE.rooms.find(r => r.id === c.room).name)}</div><h4>${esc(c.name)}</h4><p>${esc(c.text)}</p></div>`
       : `<div class="clue unknown" style="--i:${i}"><div class="cid">CLUE ${id.slice(1)}</div><h4>Not found yet</h4><p>Somewhere in the ${esc(CASE.rooms.find(r => r.id === c.room).name)}…</p></div>`).join('')}</div></div>`;
   } else {
-    $('#nbBody').innerHTML = `<div class="testimony">${CASE.suspects.map(s => {
+    $('#nbBody').innerHTML = `<div class="testimony">${TALKERS().map(s => {
       const asked = S.save.asked[s.id] || [];
       const items = asked.map(id => { const it = s.intents.find(x => x.id === id); return it ? `<li class="${contradicted(it) ? 'flag' : ''}">${esc(answerFor(s, it).a)}</li>` : ''; }).join('');
       return `<div class="tcard"><b>${esc(s.name)}</b>${items ? `<ul>${items}</ul>` : '<div class="muted" style="margin-top:6px">Not questioned yet.</div>'}</div>`;
@@ -1630,7 +1631,7 @@ function answerFor(s, it) {
 function contradicted(it) { return it.contradicts && it.contradicts.some(hasFlag); }
 
 function openTalk(id) {
-  const s = CASE.suspects.find(x => x.id === id);
+  const s = TALKERS().find(x => x.id === id);
   S.talkTo = s;
   $('#talkBox').style.setProperty('--acc', s.accent);
   $('#talkLeft').innerHTML = `<div class="halo"></div><div data-who="${s.id}" id="talkPortrait">${portrait(s.id)}</div><div class="n">${esc(s.name)}</div><div class="r">${esc(s.role)}</div><div class="d">${esc(s.desc)}</div>`;
@@ -1968,7 +1969,7 @@ window.addEventListener('keydown', e => {
   }
   if (S.ctx === 'board' && boardKey(e)) return;
   if (S.ctx === 'map' && num && CASE.rooms[num - 1]) { closeOverlays(); enterRoom(CASE.rooms[num - 1].id); return; }
-  if (S.ctx === 'suspects' && num && CASE.suspects[num - 1]) return openTalk(CASE.suspects[num - 1].id);
+  if (S.ctx === 'suspects' && num && TALKERS()[num - 1]) return openTalk(TALKERS()[num - 1].id);
   if (S.ctx === 'accuse') {
     if (ACC.step === 1 && num && CASE.suspects[num - 1]) return pickSuspect(CASE.suspects[num - 1].id);
     if (CASE.world && ACC.step === 2) { if (chainKey(e)) return; }
@@ -2092,7 +2093,7 @@ $('#btnBegin').onclick = async () => {
   CASES.forEach(c => {
     c.ajji = c.ajji || base.ajji; c.detectives = c.detectives || base.detectives;
     c.smalltalk = talk.map(t => ({ id: t.id, q: t.q.concat((c.smalltalkExtra || {})[t.id] || []) }));
-    c.suspects.forEach(p => { if (p.look) PEOPLE[p.id] = p.look; });
+    c.suspects.concat(c.witnesses || []).forEach(p => { if (p.look) PEOPLE[p.id] = p.look; });
   });
   await Promise.all(CASES.map(async c => { try { const r = await fetch('variants_' + c.id + '.json'); VARIANTS[c.id] = r.ok ? await r.json() : {}; } catch (e) { VARIANTS[c.id] = {}; } }));
   CASES = CASES.map(c => { const o = JSON.stringify(c); const n = JSON.parse(o); Object.defineProperty(n, '_orig', { value: o }); return n; });

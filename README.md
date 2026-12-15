@@ -160,6 +160,8 @@ The narrator reads every room, menu and choice aloud with its number, so a blind
 
 Every clue and every answer adds facts to your **case board**: where people were, what the thief looks like, and whose things were found where. The board works out who is ruled out and why, flags alibis that the facts break, and shows a **timeline** of where each person was, with the gaps. It is a list that the narrator reads aloud, with a table for sighted players.
 
+Witnesses describe, they don't name: Savitri the cook saw someone cross the garden at 9:45 PM, and you match her description to a suspect.
+
 To accuse, you pick the suspect and then **all the evidence that proves it**: clues and statements. The case holds up only if your evidence rules out everyone else *and* ties the thief to the theft. If it doesn't, Ajji tells you what is missing, and you carry on.
 
 ### 🔁 Replay
@@ -278,7 +280,7 @@ Check every case with Node (no install needed):
 
 ```bash
 node tools/validate_cases.mjs   # every case and every possible thief is solvable, with exactly one answer
-node tools/test_matcher.mjs     # 106/106 held-out wordings, 36/36 off-topic, 428/428 built-in phrasings
+node tools/test_matcher.mjs     # 118/118 held-out wordings, 40/40 off-topic, 466/466 built-in phrasings
 ```
 
 ### Adding a new case

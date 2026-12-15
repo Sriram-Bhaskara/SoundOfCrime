@@ -9,6 +9,7 @@ const T = {
   necklace: {
     joseph: [['can i look at your pictures', 'photos'], ['was anita there during the fireworks', 'anita'], ['what time were the fireworks', 'fireworks'], ['where were you when the necklace vanished', 'where'], ['your opinion on sundar', 'sundar'], ['show me your camera', 'photos']],
     sundar: [['did you visit the garage', 'garage'], ['tell me about the vehicle', 'car'], ['how much are the emeralds worth', 'necklace'], ['what do you think about anita', 'anita'], ['did you see anybody suspicious', 'saw'], ['what is in the boot of the car', 'car']],
+    savitri: [['who did you see near the garden', 'saw'], ['what was the person wearing', 'look'], ['what time did this happen', 'time'], ['was it a man', 'look'], ['did you get a look at their face', 'face'], ['where were you all evening', 'where'], ['did you notice someone go by', 'saw']],
     anita: [['where were you when it was stolen', 'where'], ['are you short of money', 'money'], ['how is business', 'money'], ['when do you leave', 'leaving'], ['who keeps texting you', 'phone'], ['tell me about the jewel', 'necklace'], ['do you trust joseph', 'joseph'], ['did you notice anything odd', 'saw'], ['when is your bus', 'leaving']]
   },
   sword: {
@@ -25,7 +26,7 @@ let n = 0, ok = 0, off = 0, offBad = 0, self = 0, selfOk = 0;
 const fails = [];
 const cases = loadCases();
 for (const c of cases) {
-  for (const s of c.suspects) {
+  for (const s of c.suspects.concat(c.witnesses || [])) {
     const bank = M.buildBank(s, c.smalltalk);
     const held = ((T[c.id] || {})[s.id] || []).concat(SMALL.filter(([, id]) => s.personal && s.personal[id.slice(2)]));
     for (const [q, want] of held) { n++; const got = M.match(bank, q).intent; if (got === want) ok++; else fails.push(`${c.id}/${s.id}: "${q}" -> ${got} (want ${want})`); }

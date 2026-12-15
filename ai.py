@@ -77,7 +77,7 @@ class AIEngine:
     def build_bank(self, embed):
         bank = {}
         for case in self.load_cases():
-            for s in case["suspects"]:
+            for s in case["suspects"] + case.get("witnesses", []):
                 texts, ids = [], []
                 for it in s["intents"]:
                     for q in [it["label"]] + it["q"]:

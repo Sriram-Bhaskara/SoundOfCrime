@@ -1041,6 +1041,10 @@
    [
     "courtyard",
     "garage"
+   ],
+   [
+    "kitchen",
+    "garden"
    ]
   ],
   "traits": {
@@ -1059,7 +1063,8 @@
     "shoes": "sports",
     "clothes": "jacket",
     "strap": "camera"
-   }
+   },
+   "savitri": {}
   },
   "items": {
    "rouge": {
@@ -1131,6 +1136,13 @@
      "courtyard",
      "music"
     ]
+   },
+   "savitri": {
+    "21:15": "kitchen",
+    "21:30": "kitchen",
+    "21:45": "kitchen",
+    "22:00": "kitchen",
+    "22:15": "kitchen"
    }
   },
   "claims": {
@@ -1157,6 +1169,14 @@
      "21:45",
      "22:00",
      "22:15"
+    ]
+   },
+   "savitri": {
+    "loc": "kitchen",
+    "slots": [
+     "21:30",
+     "21:45",
+     "22:00"
     ]
    }
   },
@@ -1285,7 +1305,143 @@
      "21:45",
      "22:00"
     ]
+   },
+   "savitriSawWoman": {
+    "kind": "desc",
+    "attrs": {
+     "sex": "f",
+     "clothes": "yellow saree",
+     "feet": "small"
+    },
+    "loc": "garden",
+    "slots": [
+     "21:45"
+    ],
+    "crime": true,
+    "by": "savitri"
    }
   }
- }
+ },
+ "witnesses": [
+  {
+   "id": "savitri",
+   "name": "Savitri",
+   "role": "Cook, 52 · witness",
+   "accent": "#F59E0B",
+   "desc": "Has cooked for the Rao family for twenty years. Flour on her hands, a ladle in her apron.",
+   "witness": true,
+   "look": {
+    "sex": "f",
+    "age": "old",
+    "skin": "#8A5A3C",
+    "hair": "bun",
+    "hc": "#5E5650",
+    "outfit": "saree",
+    "cloth": "#B45309",
+    "cloth2": "#92400E",
+    "border": "#FDE68A",
+    "bindi": true,
+    "earrings": true,
+    "accent": "#F59E0B"
+   },
+   "voice": {
+    "pitch": 1.05,
+    "rate": 0.9,
+    "gender": "female"
+   },
+   "greeting": "Detective! Come, come. Mind the hot ghee. I saw something tonight, from my back door.",
+   "default": "Aiyyo, I did not follow. Ask me what I saw from the kitchen.",
+   "presentDefault": "I am only the cook, detective. I don't know about that.",
+   "deflect": [
+    "Ask me about tonight, detective. I was at my stove the whole evening.",
+    "Hm? Ask me what I saw from the back door."
+   ],
+   "intents": [
+    {
+     "id": "where",
+     "label": "Where were you tonight?",
+     "q": [
+      "where were you tonight",
+      "where were you during the fireworks",
+      "where were you at ten",
+      "what were you doing tonight",
+      "what's your alibi"
+     ],
+     "a": "Here, at my stove, the whole evening. Two hundred jalebis do not fry themselves. The back door was open for the smoke."
+    },
+    {
+     "id": "saw",
+     "label": "Did you see anyone outside?",
+     "q": [
+      "did you see anyone",
+      "did you see anyone outside",
+      "did you see anybody in the garden",
+      "who did you see",
+      "did you notice anything strange",
+      "anything unusual tonight",
+      "did anyone go past the back door"
+     ],
+     "a": "At quarter to ten, someone went quickly past my back door, through the garden, toward the music room window. Not a guest. Guests stay in the courtyard.",
+     "reveals": []
+    },
+    {
+     "id": "look",
+     "label": "What did they look like?",
+     "q": [
+      "what did they look like",
+      "describe them",
+      "what were they wearing",
+      "what did you see of them",
+      "man or woman",
+      "was it a man or a woman",
+      "how did they look"
+     ],
+     "a": "A woman. Yellow saree, with a red border, and small sandals going squelch, squelch in the mud. I only saw her back, in the lamplight.",
+     "reveals": [
+      "savitriSawWoman"
+     ]
+    },
+    {
+     "id": "time",
+     "label": "What time was that?",
+     "q": [
+      "what time was that",
+      "when was that",
+      "when did you see them",
+      "what time did you see them",
+      "at what time"
+     ],
+     "a": "Quarter to ten. I had just put the third batch of jalebis in the ghee, and the rockets were going off."
+    },
+    {
+     "id": "face",
+     "label": "Did you see their face?",
+     "q": [
+      "did you see their face",
+      "did you see who it was",
+      "do you know who it was",
+      "who was that person",
+      "can you name them",
+      "was it anita",
+      "was it sundar",
+      "was it joseph",
+      "could you recognise them"
+     ],
+     "a": "I did not see a face, detective, and I will not guess and ruin somebody. I can only tell you what I saw."
+    }
+   ],
+   "present": {
+    "C5": "Anita madam's kit. She sat at my table this afternoon, polishing the necklace with that little red cloth.",
+    "C4": "Sparklers? Sundar asked me for a bag to carry a box. I did not ask what for.",
+    "C2": "Wet prints on the velvet? From the garden mud, for sure. It was a swamp tonight."
+   },
+   "personal": {
+    "greet": "Namaskara, detective. Sit, sit. Have a jalebi.",
+    "name": "Savitri. Everyone in this house calls me Savitri-amma.",
+    "age": "Fifty-two. Twenty of those years in this kitchen.",
+    "food": "Jalebis, holige, bisi bele bath. Ajji says my holige is better than her mother's. Don't tell her mother.",
+    "thanks": "Go, go. And take a jalebi for the road."
+   }
+  }
+ ]
 }

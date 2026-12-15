@@ -2,12 +2,13 @@
 const SAVE_VERSION = 2;
 const arr = v => (v == null ? [] : Array.isArray(v) ? v : [v]);
 const uniq = a => [...new Set(a)];
+const everyone = c => (c.suspects || []).concat(c.witnesses || []);
 
 function patchCase(c, v) {
   const set = (obj, k, val) => { if (val === null) delete obj[k]; else obj[k] = val; };
   Object.entries(v.clues || {}).forEach(([k, val]) => { c.clues[k] = { ...c.clues[k], ...val }; });
   Object.entries(v.suspects || {}).forEach(([sid, sp]) => {
-    const s = c.suspects.find(x => x.id === sid); if (!s) return;
+    const s = everyone(c).find(x => x.id === sid); if (!s) return;
     Object.entries(sp).forEach(([k, val]) => {
       if (k === 'intents') Object.entries(val).forEach(([iid, iv]) => { const it = s.intents.find(x => x.id === iid); if (it) Object.entries(iv).forEach(([f, fv]) => set(it, f, fv)); });
       else if (k === 'present' || k === 'personal') { s[k] = s[k] || {}; Object.entries(val).forEach(([f, fv]) => set(s[k], f, fv)); }
@@ -42,7 +43,7 @@ function migrateSave(s) {
 function evidence(c) {
   const out = {};
   Object.entries(c.clues || {}).forEach(([id, cl]) => { out['c:' + id] = { kind: 'clue', id, reveals: arr(cl.reveals), sets: [], needs: [id], text: cl.text, label: cl.name }; });
-  (c.suspects || []).forEach(s => {
+  everyone(c).forEach(s => {
     (s.intents || []).forEach(it => {
       out['i:' + s.id + ':' + it.id] = { kind: 'answer', who: s.id, intent: it.id, reveals: arr(it.reveals), sets: arr(it.sets), needs: [], text: it.a, label: it.label };
       arr(it.alt).forEach((al, k) => { out['a:' + s.id + ':' + it.id + ':' + k] = { kind: 'answer', who: s.id, intent: it.id, reveals: arr(al.reveals), sets: arr(al.sets), needsAny: arr(al.if), needs: [], text: al.a, label: it.label }; });
@@ -110,7 +111,7 @@ function evaluate(c, facts, heard) {
 }
 
 function locName(c, id) { const L = ((c.world || {}).locations || {})[id]; return L ? L.name : id; }
-function personName(c, id) { const s = (c.suspects || []).find(x => x.id === id); return s ? s.name : id; }
+function personName(c, id) { const s = everyone(c).find(x => x.id === id); return s ? s.name : id; }
 function slotText(slots) { const a = arr(slots); return a.length > 1 ? `from ${a[0]} to ${a[a.length - 1]}` : `at ${a[0]}`; }
 
 function clock(sl) { const [h, m] = String(sl).split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; }
@@ -163,6 +164,14 @@ function minimalProof(c, keys, culprit) {
   return cur;
 }
 
+function proofRoutes(c, keys, culprit) {
+  const all = [...keys], first = minimalProof(c, all, culprit), routes = [];
+  if (!first) return routes;
+  routes.push(first);
+  first.forEach(k => { const alt = minimalProof(c, all.filter(x => x !== k), culprit); if (alt && !routes.some(r => r.slice().sort().join() === alt.slice().sort().join())) routes.push(alt); });
+  return routes;
+}
+
 function pathAt(W, p, slot) { return arr(((W.truth || {})[p] || {})[slot]); }
 
 function validate(c) {
@@ -176,7 +185,7 @@ function validate(c) {
   const onSpot = spotClues(c);
   Object.keys(c.clues || {}).forEach(id => { if (onSpot[id] !== 1) err(`Clue ${id} is on ${onSpot[id] || 0} spots (needs exactly 1)`); });
   (c.rooms || []).forEach(r => (r.spots || []).forEach(sp => { if (sp.clue && !(c.clues || {})[sp.clue]) err(`Spot ${r.id}/${sp.id} points at unknown clue ${sp.clue}`); if (!sp.clue) nonEmpty(sp.text, `spot ${r.id}/${sp.id} text`); }));
-  S.forEach(s => {
+  everyone(c).forEach(s => {
     ['name', 'greeting', 'default', 'presentDefault'].forEach(k => nonEmpty(s[k], `${s.id}.${k}`));
     (s.intents || []).forEach(it => {
       nonEmpty(it.label, `${s.id}.${it.id} label`); nonEmpty(it.a, `${s.id}.${it.id} answer`);
@@ -263,11 +272,13 @@ function validate(c) {
   ids.filter(p => p !== sol.culprit).forEach(p => { if (E.people[p].possible) err(`Ambiguous: ${p} is never ruled out`); });
   liars.forEach(p => { if (!E.people[p].lies.length) (p === sol.culprit ? err : warn)(`${p} lies about where they were, but no reachable fact shows it`); });
   ids.filter(p => !liars.includes(p)).forEach(p => { if (E.people[p].lies.length) err(`${p} tells the truth but a fact contradicts them (${E.people[p].lies.join(', ')})`); });
-  const minimal = minimalProof(c, R.keys, sol.culprit);
-  info.minimalProof = minimal;
+  const routes = proofRoutes(c, R.keys, sol.culprit);
+  info.minimalProof = routes[0] || null;
+  info.routes = routes;
+  if (routes.length < 2) err(`Only ${routes.length} way to prove the case; a non-linear case needs at least 2`);
   return { ok: !errors.length, errors, warnings, info };
 }
 
-const E = { SAVE_VERSION, patchCase, migrateSave, evidence, reachable, factsOf, traitsOf, descFits, evaluate, verdict, minimalProof, validate, personName, locName, slotText, clock, span, attrText, itemName, factText, whyText };
+const E = { everyone, SAVE_VERSION, patchCase, migrateSave, evidence, reachable, factsOf, traitsOf, descFits, evaluate, verdict, minimalProof, validate, proofRoutes, personName, locName, slotText, clock, span, attrText, itemName, factText, whyText };
 if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.SOCEngine = E;
 })(typeof self !== 'undefined' ? self : this);
