@@ -41,3 +41,9 @@ Choices made during the investigation upgrade, so they can be reviewed later.
 - **A suspect's own alibi is never proof.** An early draft let Vikram's "I was at the card table" clear him in the Lakshmi version. It was removed; he is cleared there by the bare footprints instead. An admission against a suspect's own interest (Lakshmi saying she went out, Vikram saying he was on the phone on the terrace) still counts.
 - **New shoe words** in the engine: "goes barefoot" and "wears leather shoes".
 - Each version of the case has three ways to prove it. The Dasara Sword is still on the older rules.
+
+## Free walking
+
+- **Optional, not the default.** Guided mode (pick a place with the arrows, Enter to step up to it) stays the default because it works with a screen reader and needs no aiming. Free walking is a toggle (F or the "Walk freely" button) for players who want to roam.
+- **No new barriers in walking mode.** Movement is keyboard-first (W A S D or arrows; arrows turn), mouse drag only adds looking up and down, there is no speed or timer, and walls and props stop you. Whatever you are next to is named aloud, and Enter examines it, so the clue search works the same way. Soft footsteps play as you move; calm mode turns off head bob.
+- In walking mode W A S D move you, so Suspects and Accuse are reached through their buttons (Tab) instead of S and A.

@@ -148,6 +148,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Room | <kbd>←</kbd> <kbd>→</kbd> | Turn toward a sound. The focused sound gets louder and its name is read out |
 | Room | <kbd>Enter</kbd> | Walk up to it. Clues are hidden around it: move <kbd>←</kbd> <kbd>→</kbd>, follow the chime, and press <kbd>Enter</kbd> to search |
 | Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>B</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Case board · Hint · Accuse |
+| Free walking (optional) | <kbd>F</kbd>, then <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, <kbd>Enter</kbd> | Walk around the room in first person. The narrator names what you are next to; Enter examines it. <kbd>F</kbd> again returns to guided mode (the default, built for screen readers) |
 | Case board | <kbd>1</kbd>–<kbd>4</kbd> | People (who is ruled out, who lied), Facts, Timeline, Notes. Read aloud as a list |
 | Interrogation | hold <kbd>Space</kbd> | Ask any question out loud (Whisper on OpenVINO) |
 | Interrogation | type, or <kbd>1</kbd>–<kbd>8</kbd> | Type a question, or pick a listed one |

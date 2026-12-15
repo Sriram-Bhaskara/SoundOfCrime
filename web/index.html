@@ -477,6 +477,9 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
 #webNote { margin-top: 14px; line-height: 1.55; }
 #webNote p { margin: 0 0 12px; }
 #webNote a { color: #FDBA21; }
+body.walking .orb .tag { display: none; }
+#walkhelp { display: none; }
+body.walking #walkhelp { display: block; position: fixed; left: 50%; bottom: 128px; transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 999px; background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 15px; pointer-events: none; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -642,6 +645,8 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
       <button class="btn" data-act="suspects"><svg class="i"><use href="#i-users"/></svg>Suspects <span class="kbd">S</span></button>
       <button class="btn" data-act="notebook"><svg class="i"><use href="#i-book"/></svg>Notebook <span class="kbd">N</span></button>
       <button class="btn hidden" data-act="board" id="btnBoard"><svg class="i"><use href="#i-search"/></svg>Case board <span class="kbd">B</span></button>
+      <div id="walkhelp" aria-hidden="true">W A S D or ↑ ↓ walk · ← → turn · drag to look · Enter examine · F guided mode</div>
+      <button class="btn" data-act="walk" id="btnWalk" aria-pressed="false"><svg class="i"><use href="#i-foot"/></svg>Walk freely <span class="kbd">F</span></button>
       <button class="btn" data-act="hint"><svg class="i"><use href="#i-bulb"/></svg>Hint <span class="kbd">H</span></button>
       <button class="btn primary" data-act="accuse"><svg class="i"><use href="#i-gavel"/></svg>Accuse <span class="kbd">A</span></button>
     </div>
@@ -996,7 +1001,8 @@ const SFX = {
   drum() { if (!audio()) return; const t = T(); [0, 0.28, 0.56].forEach((dt, i) => { blip(AU.sfx, { t: t + dt, f: 120 - i * 15, f2: 40, d: 0.45, v: 0.5 }); burst(AU.sfx, { t: t + dt, type: 'lowpass', f: 300, d: 0.2, v: 0.3 }); }); },
   win() { if (!audio()) return; const t = T(); [392, 523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => blip(AU.sfx, { t: t + i * 0.12, type: 'triangle', f, d: 0.9, v: 0.15 })); },
   rec() { if (!audio()) return; blip(AU.sfx, { f: 660, f2: 990, d: 0.1, v: 0.12 }); },
-  recEnd() { if (!audio()) return; blip(AU.sfx, { f: 990, f2: 660, d: 0.1, v: 0.12 }); }
+  recEnd() { if (!audio()) return; blip(AU.sfx, { f: 990, f2: 660, d: 0.1, v: 0.12 }); },
+  step() { if (!audio()) return; burst(AU.sfx, { type: 'lowpass', f: 380 + Math.random() * 160, d: 0.09, v: 0.16 }); }
 };
 
 const MUS = { bus: null, src: null, tension: 0, duck: false };
@@ -1547,7 +1553,7 @@ function objectiveSteps() {
   const talked = CASE.suspects.filter(s => (S.save.asked[s.id] || []).length).length;
   const caught = (CASE.solution.caught || []).some(f => S.save.flags.includes(f));
   return [
-    { t: 'Find clues by listening', c: `${found}/${tot}`, ok: found >= tot, how: 'Use ← → (or click) to pick a sound and press Enter to walk up to it. Then move ← → around it and follow the chime to find the hidden clue. Amber rings have not been checked yet.' },
+    { t: 'Find clues by listening', c: `${found}/${tot}`, ok: found >= tot, how: WALK ? 'Walk with W A S D or the arrow keys. When the narrator names something next to you, press Enter. Then move ← → around it and follow the chime to find the hidden clue.' : 'Use ← → (or click) to pick a sound and press Enter to walk up to it. Then move ← → around it and follow the chime to find the hidden clue. Amber rings have not been checked yet.' },
     { t: 'Question every suspect', c: `${talked}/${CASE.suspects.length}`, ok: talked >= CASE.suspects.length, how: WEB ? 'Press S and pick a suspect. Type any question, or tap a numbered one.' : 'Press S, pick a suspect, then hold Space and ask out loud. You can also tap a numbered question.' },
     { t: 'Catch a lie with evidence', c: caught ? '✓' : '', ok: caught, how: 'While questioning, press E and show a clue that breaks their story.' },
     { t: 'Name the thief with proof', c: '', ok: false, how: CASE.world ? 'Press A. Pick the suspect, then the evidence that proves it. Press B to check your case board first.' : 'Press A. Pick the suspect, then the two clues that prove it.' }
@@ -1898,7 +1904,27 @@ $('#endCases').onclick = () => showCases();
 $('#endDet').onclick = () => showDetectives();
 
 $$('[data-act]').forEach(b => b.addEventListener('click', () => gameAct(b.dataset.act)));
-function gameAct(a) { ({ map: openMap, suspects: openSuspects, notebook: () => openNotebook('clues'), board: () => openBoard(), hint, accuse: openAccuse })[a](); }
+function gameAct(a) { ({ map: openMap, suspects: openSuspects, notebook: () => openNotebook('clues'), board: () => openBoard(), walk: () => toggleWalk(), hint, accuse: openAccuse })[a](); }
+let WALK = false, WALKNEAR = -1;
+const WALKKEYS = ['w', 'a', 's', 'd', 'q', 'e', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+const walkNorm = k => (k.length === 1 ? k.toLowerCase() : k);
+function toggleWalk() {
+  if (!window.SCENE3D || !SCENE3D.setWalk) return say('narrator', 'Free walking needs the 3D view, which is not available on this device.');
+  if (SR.on) endSearch();
+  WALK = SCENE3D.setWalk(!WALK); WALKNEAR = -1;
+  $('#btnWalk').setAttribute('aria-pressed', String(WALK)); $('#btnWalk').classList.toggle('primary', WALK);
+  document.body.classList.toggle('walking', WALK);
+  updateObjective();
+  say('narrator', WALK ? 'Free walking. W or the Up arrow walks forward, S or Down walks back, A and D step sideways, the Left and Right arrows turn. You can also drag with the mouse to look around. Walk up to something and press Enter to examine it. Press F to go back to guided mode.' : 'Guided mode. The Left and Right arrows move between places in the room.');
+}
+window.onWalkNear = i => {
+  WALKNEAR = i; if (!WALK || S.ctx !== 'game' || i < 0) return;
+  const r = CASE_ROOM(); if (!r.spots[i]) return;
+  S.focus = i; $$('.orb').forEach((o, k) => o.classList.toggle('focus', k === i)); aimBeam(); focusGains(); SFX.hover();
+  say('narrator', `${r.spots[i].name}. Press Enter to examine.`);
+};
+window.onWalkStep = () => { if (WALK && S.ctx === 'game') SFX.step(); };
+window.addEventListener('keyup', e => { if (WALK && window.SCENE3D) SCENE3D.walkKey(walkNorm(e.key), false); });
 
 const SETTINGS = [
   ['music', 'i-music', 'Suspense music', 'Background score with heartbeat'],
@@ -1953,8 +1979,12 @@ window.addEventListener('keydown', e => {
     if (k === 'r' || k === 'R') return say('narrator', `${nooksFor(CASE_ROOM().spots[SR.i])[SR.n]}. ${chimeWords()}`);
     if ('mMsSnNhHaAbB'.includes(k)) endSearch();
   }
+  if (WALK && S.ctx !== 'game' && window.SCENE3D) SCENE3D.walkStop();
   if (S.ctx === 'game') {
     const r = CASE_ROOM();
+    if (k === 'f' || k === 'F') { e.preventDefault(); return toggleWalk(); }
+    if (WALK && WALKKEYS.includes(walkNorm(k))) { e.preventDefault(); SCENE3D.walkKey(walkNorm(k), true); return; }
+    if (WALK && (k === 'Enter' || k === ' ') && !(e.target.closest && e.target.closest('.btn'))) { e.preventDefault(); if (WALKNEAR < 0) return say('narrator', 'Nothing close enough. Walk up to something first.', { noCaption: true }); return examine(); }
     if (k === 'ArrowLeft') { e.preventDefault(); setFocus(S.focus - 1, true); }
     else if (k === 'ArrowRight') { e.preventDefault(); setFocus(S.focus + 1, true); }
     else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (!e.target.closest || !e.target.closest('.btn')) examine(); }

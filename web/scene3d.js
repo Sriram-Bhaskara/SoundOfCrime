@@ -792,6 +792,7 @@ if (renderer) {
       if (cur.rain) { rain = rainSystem(T.rain, cur.rain); rain.material.opacity = T.rainOp; scene.add(rain); }
       enterT = 0; exposure = 0;
       camera.position.set(0, 1.5, 3.2);
+      walkHome();
     }
     setStates(states); setFocus(focus);
   }
@@ -808,6 +809,41 @@ if (renderer) {
   function peek(k) { peekK = k; if (!cur) return; const p = cur.props[focusI]; if (!p) return; const ang = Math.atan2(p.g.position.x, -(p.g.position.z - CAM_HOME.z)); yaw.to = ang * 0.45 + k * 0.08; }
   function pulse(i) { const p = cur && cur.props[i]; if (p && p.pulse) p.pulse(); if (p) p.glow = 1; }
 
+  const BOUNDS = { music: [4.4, -4.9, 2.1], courtyard: [8.3, -10.8, 2.1], kitchen: [3.9, -3.9, 2.1], garden: [9, -11.4, 3] };
+  const walk = { on: false, x: 0, z: 1.5, yaw: 0, pitch: 0, keys: new Set(), near: -1, dist: 0, moving: false, drag: null };
+  function walkHome() { walk.x = CAM_HOME.x; walk.z = CAM_HOME.z; walk.yaw = 0; walk.pitch = 0; walk.near = -1; walk.keys.clear(); }
+  function setWalk(on) {
+    walk.on = !!on; walk.keys.clear(); walk.near = -1;
+    if (walk.on) { walk.x = camera.position.x; walk.z = camera.position.z; walk.yaw = yaw.cur; walk.pitch = 0; push.on = false; push.hold = false; }
+    else { yaw.cur = walk.yaw; setFocus(focusI); }
+    return walk.on;
+  }
+  function walkKey(k, down) { if (down) walk.keys.add(k); else walk.keys.delete(k); }
+  function walkStop() { walk.keys.clear(); walk.drag = null; }
+  function walkStep(dt) {
+    const K = walk.keys, has = (...a) => a.some(k => K.has(k));
+    walk.yaw += ((has('ArrowRight', 'e') ? 1 : 0) - (has('ArrowLeft', 'q') ? 1 : 0)) * dt * 1.7;
+    const f = (has('ArrowUp', 'w') ? 1 : 0) - (has('ArrowDown', 's') ? 1 : 0), st = (has('d') ? 1 : 0) - (has('a') ? 1 : 0);
+    walk.moving = !!(f || st);
+    if (walk.moving) {
+      const sp = 2.1 * dt / Math.hypot(f, st), sn = Math.sin(walk.yaw), cs = Math.cos(walk.yaw);
+      let nx = walk.x + (sn * f + cs * st) * sp, nz = walk.z + (-cs * f + sn * st) * sp;
+      const b = BOUNDS[cur.id] || [4, -4, 2.1];
+      nx = Math.max(-b[0], Math.min(b[0], nx)); nz = Math.max(b[1], Math.min(b[2], nz));
+      cur.props.forEach(p => { const dx = nx - p.g.position.x, dz = nz - p.g.position.z, d = Math.hypot(dx, dz), r = 0.7; if (d < r && d > 1e-4) { nx = p.g.position.x + dx / d * r; nz = p.g.position.z + dz / d * r; } });
+      walk.dist += Math.hypot(nx - walk.x, nz - walk.z); walk.x = nx; walk.z = nz;
+      if (walk.dist > 0.65) { walk.dist = 0; if (window.onWalkStep) window.onWalkStep(); }
+    }
+    let best = -1, bd = 2.6;
+    const fx = Math.sin(walk.yaw), fz = -Math.cos(walk.yaw);
+    cur.props.forEach((p, i) => { const dx = p.g.position.x - walk.x, dz = p.g.position.z - walk.z, d = Math.hypot(dx, dz); if (d < bd && (dx * fx + dz * fz) / (d || 1) > 0.45) { bd = d; best = i; } });
+    if (best !== walk.near) { walk.near = best; if (best >= 0) focusI = best; if (window.onWalkNear) window.onWalkNear(best); }
+  }
+  window.addEventListener('pointerdown', e => { if (!walk.on || e.button !== 0 || (e.target.closest && e.target.closest('button, input, textarea, a, select, .overlay, [role="dialog"]'))) return; walk.drag = { x: e.clientX, y: e.clientY }; });
+  window.addEventListener('pointermove', e => { if (!walk.on || !walk.drag) return; walk.yaw += (e.clientX - walk.drag.x) * 0.0045; walk.pitch = Math.max(-0.6, Math.min(0.5, walk.pitch - (e.clientY - walk.drag.y) * 0.0035)); walk.drag.x = e.clientX; walk.drag.y = e.clientY; });
+  window.addEventListener('pointerup', () => { walk.drag = null; });
+  window.addEventListener('blur', walkStop);
+
   const tmp = new V(), tmp2 = new V();
   let orbEls = [], orbScan = 0, stageEl = null;
   function layoutLabels() {
@@ -818,6 +854,7 @@ if (renderer) {
     cur.props.forEach((p, i) => {
       const el = orbEls[i]; if (!el) return;
       tmp.copy(p.anchor).project(camera);
+      const off = walk.on && (tmp.z > 1 || Math.abs(tmp.x) > 1.05 || Math.abs(tmp.y) > 1.05); el.style.visibility = off ? 'hidden' : '';
       let x = (tmp.x + 1) / 2 * innerWidth - r.left, y = (1 - tmp.y) / 2 * innerHeight - r.top;
       x = Math.max(70, Math.min(r.width - 70, x)); y = Math.max(60, Math.min(r.height - 90, y));
       el.style.left = x.toFixed(1) + 'px'; el.style.top = y.toFixed(1) + 'px';
@@ -836,10 +873,18 @@ if (renderer) {
     const bob = calm ? 0 : Math.sin(T0 * 1.3) * 0.012, swayX = calm ? 0 : Math.sin(T0 * 0.37) * 0.04;
     const base = tmp2.set(CAM_HOME.x + swayX, CAM_HOME.y + bob, CAM_HOME.z).lerp(tmp.set(0, 1.5, 3.2), 1 - e);
     if (push.on) { push.t += dt; if (push.hold && push.t > 1) push.t = 1; const k = push.t < 0.6 ? push.t / 0.6 : push.t < 1.8 ? 1 : Math.max(0, 1 - (push.t - 1.8) / 0.9); const s = k * k * (3 - 2 * k); base.lerp(push.to, s * (calm ? 0.3 : 1)); if (push.t > 2.7) push.on = false; }
-    camera.position.copy(base);
-    camTarget.set(camera.position.x + Math.sin(yaw.cur) * 6, 1.05, camera.position.z - Math.cos(yaw.cur) * 6);
+    if (walk.on) {
+      walkStep(dt);
+      const wb = calm || !walk.moving ? 0 : Math.sin(T0 * 8.5) * 0.022;
+      camera.position.set(walk.x, 1.6 + wb, walk.z);
+      camTarget.set(walk.x + Math.sin(walk.yaw) * Math.cos(walk.pitch) * 6, 1.6 + Math.sin(walk.pitch) * 6, walk.z - Math.cos(walk.yaw) * Math.cos(walk.pitch) * 6);
+    } else {
+      camera.position.copy(base);
+      camTarget.set(camera.position.x + Math.sin(yaw.cur) * 6, 1.05, camera.position.z - Math.cos(yaw.cur) * 6);
+    }
     camera.lookAt(camTarget);
-    const fp = cur.props[focusI];
+    const fp = walk.on && walk.near < 0 ? null : cur.props[focusI];
+    if (walk.on && !fp) { torchAim.lerp(camTarget, Math.min(1, dt * 6)); torch.target.position.copy(torchAim); torch.target.updateMatrixWorld(); }
     if (fp) { tmp.copy(fp.center).applyMatrix4(fp.g.matrixWorld); tmp.x += peekK * 0.55; torchAim.lerp(tmp, Math.min(1, dt * 4)); torch.target.position.copy(torchAim); torch.target.updateMatrixWorld(); }
     cur.props.forEach((p, i) => {
       p.glow = Math.max(0, (p.glow || 0) - dt * 1.4);
@@ -866,7 +911,7 @@ if (renderer) {
 
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 
-  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, ready: true };
+  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, setWalk, walkKey, walkStop, ready: true };
   Object.assign(window, { renderer, scene });
   if (window.sync3D) window.sync3D();
 }
