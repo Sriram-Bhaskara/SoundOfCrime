@@ -377,6 +377,7 @@ body.nocap #caption .ctext { visibility: hidden; }
 @keyframes popIn { from { opacity: 0; transform: scale(0.6); } }
 .stars { display: flex; gap: 12px; justify-content: center; font-size: 54px; color: var(--marigold); }
 .stars .i { fill: currentColor; stroke: none; animation: starIn 0.8s var(--ease-spring) both; animation-delay: calc(var(--i) * 220ms + 600ms); filter: drop-shadow(0 0 18px rgba(253, 186, 33, 0.6)); }
+.endgoal { max-width: 640px; margin: 0; padding: 12px 18px; border-radius: 14px; background: rgba(253, 186, 33, 0.1); border: 1px solid rgba(253, 186, 33, 0.35); color: #fde7b0; font-size: 17px; line-height: 1.5; text-align: center; }
 .stars .i.off { color: rgba(255, 255, 255, 0.15); filter: none; }
 @keyframes starIn { from { opacity: 0; transform: scale(0) rotate(-120deg); } }
 .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; width: min(1000px, 100%); }
@@ -623,6 +624,7 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
     <div class="verdict" id="endRank">Master Detective</div>
     <div class="stars" id="endStars"></div>
     <p class="lead" id="endLine"></p>
+    <p class="endgoal" id="endGoal" role="status"></p>
     <div class="statgrid" id="endStats"></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
       <button class="btn primary" id="endCases"><svg class="i"><use href="#i-search"/></svg>Choose another case</button>
@@ -1206,15 +1208,37 @@ function chooseDetective() {
 function useCase(id) {
   CASE = CASES.find(c => c.id === id) || CASES[0];
   S.save = S.saves[CASE.id] || null;
+  applyLayout();
   document.title = 'Sound of the Crime — ' + CASE.title;
 }
-function newSave() { return { case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, start: Date.now() } }; }
+function shuffleLayout() {
+  const L = {};
+  CASE.rooms.forEach(r => {
+    const base = r.spots.map(s => s.id).sort((a, b) => r.spots.find(s => s.id === a)._p0 - r.spots.find(s => s.id === b)._p0);
+    let ids = base.slice();
+    while (ids.join() === base.join()) { for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } }
+    L[r.id] = ids;
+  });
+  return L;
+}
+function applyLayout() {
+  CASE.rooms.forEach(r => {
+    r.spots.forEach(s => { if (s._p0 === undefined) s._p0 = s.pos; });
+    const slots = r.spots.map(s => s._p0).sort((a, b) => a - b);
+    const ids = S.save && S.save.layout && S.save.layout[r.id];
+    const byId = id => r.spots.find(s => s.id === id);
+    const order = ids && ids.length === r.spots.length && ids.every(byId) ? ids.map(byId) : r.spots.slice().sort((a, b) => a._p0 - b._p0);
+    order.forEach((s, i) => (s.pos = slots[i]));
+    r.spots = order;
+  });
+}
+function newSave() { const replay = !!(S.stats.cases || {})[CASE.id]; return { case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, layout: replay ? shuffleLayout() : null, stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, start: Date.now() } }; }
 let caseIdx = 0;
 function caseState(c) { return S.saves[c.id] ? 'progress' : (S.stats.cases || {})[c.id] ? 'solved' : 'new'; }
 function caseTag(c) {
   const st = caseState(c);
   if (st === 'progress') return `In progress · ${S.saves[c.id].found.length} of ${Object.keys(c.clues).length} clues`;
-  if (st === 'solved') return 'Solved · ' + S.stats.cases[c.id] + ' of 3 stars';
+  if (st === 'solved') return 'Solved · ' + S.stats.cases[c.id] + ' of 3 stars · replay with clues moved';
   return 'New case';
 }
 function showCases() {
@@ -1240,8 +1264,8 @@ function pickCase(i, voice) {
 function startCase(fresh) {
   const c = CASES[caseIdx]; useCase(c.id); S.stats.last = c.id;
   if (S.save && !fresh) { S.save.det = S.det.id; persist(); say('detective', "Back on the case.", { noCaption: true }); enterGame(S.save.room || 'music', true); return; }
-  S.save = newSave(); persist();
-  say('detective', "I'm on the case.", { noCaption: true });
+  S.save = newSave(); applyLayout(); persist();
+  say('detective', S.save.layout ? "I'm on the case. Things have been moved since last time, so I'll listen again." : "I'm on the case.", { noCaption: true });
   setTimeout(() => runStory('intro'), 500);
 }
 $('#caseGo').onclick = () => startCase(false);
@@ -1772,6 +1796,12 @@ function showEnd() {
   const found = S.save.found.length, tot = Object.keys(CASE.clues).length;
   let stars = 3; if (st.wrong > 0) stars--; if (st.hints > 3 || found < tot - 2) stars--; stars = Math.max(1, stars);
   const rank = stars === 3 ? 'Master Detective' : stars === 2 ? 'Sharp Detective' : 'Rookie Detective';
+  const prev = (S.stats.cases || {})[CASE.id] || 0;
+  const tips = [];
+  if (st.wrong > 0) tips.push('accuse only once, with no wrong guesses');
+  if (st.hints > 3) tips.push('use 3 hints or fewer');
+  if (found < tot - 2) tips.push(`find at least ${tot - 2} of the ${tot} clues`);
+  const goal = stars === 3 ? (prev === 3 ? 'Perfect again.' : 'Perfect case.') + ' Play again and the clues will be in new places.' : 'For more stars next time: ' + tips.join(', and ') + '. When you play again, the clues will be in new places.';
   S.stats.solved = (S.stats.solved || 0) + 1; S.stats.best = Math.max(S.stats.best || 0, stars);
   S.stats.cases = { ...(S.stats.cases || {}), [CASE.id]: Math.max((S.stats.cases || {})[CASE.id] || 0, stars) };
   delete S.saves[CASE.id]; S.save = null; persist();
@@ -1780,12 +1810,13 @@ function showEnd() {
   $('#endRank').textContent = rank;
   $('#endStars').innerHTML = [0, 1, 2].map(i => `<svg class="i ${i < stars ? '' : 'off'}" style="--i:${i}"><use href="#i-star"/></svg>`).join('');
   $('#endLine').textContent = `${S.det.name} ${CASE.endLine}`;
+  $('#endGoal').textContent = (stars > prev && prev ? 'New personal best! ' : '') + goal;
   const items = [[`${found}/${tot}`, 'Clues found'], [st.voice, 'Questions by voice'], [st.typed + st.chips, 'Typed or chosen'], [st.hints, 'Hints used'], [st.wrong, 'Wrong accusations'], [`${mins} min`, 'Case time']];
   $('#endStats').innerHTML = items.map(([v, k], i) => `<div class="stat" style="animation:rise .8s var(--ease-out) ${0.8 + i * 0.1}s both"><b>${v}</b><span>${k}</span></div>`).join('');
   SFX.win();
-  say('narrator', `Case closed. Your rank: ${rank}. ${stars} out of 3 stars.`, { noCaption: true });
+  say('narrator', `Case closed. Your rank: ${rank}. ${stars} out of 3 stars. ${$('#endGoal').textContent}`, { noCaption: true });
 }
-$('#endAgain').onclick = () => { S.save = newSave(); persist(); runStory('intro'); };
+$('#endAgain').onclick = () => { S.save = newSave(); applyLayout(); persist(); runStory('intro'); };
 $('#endCases').onclick = () => showCases();
 $('#endDet').onclick = () => showDetectives();
 

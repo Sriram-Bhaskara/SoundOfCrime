@@ -742,7 +742,7 @@ if (renderer) {
   const moon = new THREE.DirectionalLight(0x8ea8ff, 0.9); moon.position.set(-6, 12, 4); scene.add(moon);
   const hemi = new THREE.HemisphereLight(0x3a4060, 0x3a2414, 0.5); scene.add(hemi);
 
-  function buildRoom(id, spots) {
+  function buildRoom(id, spots, key) {
     seed = id.length * 9973;
     const group = BUILD[id] ? BUILD[id]() : new THREE.Group();
     if (DRESS[THEME] && DRESS[THEME][id]) DRESS[THEME][id](group);
@@ -755,10 +755,11 @@ if (renderer) {
       if (ROT[id] && ROT[id][s.id] === 'wall') {
         const a = spotDir(s.pos); const z = -Math.min(dist * Math.cos(a), id === 'music' ? 5.4 : 4.4);
         p.set(Math.tan(a) * -z, 0, z);
-        if (id === 'music' && s.id === 'clock') { p.set(-2.3, 0, -5.2); }
-        if (id === 'music' && s.id === 'window') { p.set(3.0, 0, -5.4); }
-        if (id === 'kitchen' && s.id === 'stove') { p.set(-2.0, 0, -3.9); }
-        if (id === 'kitchen' && s.id === 'door') { p.set(3.4, 0, -4.36); }
+        const wx = s.pos > 0.3 ? 1 : s.pos < -0.3 ? -1 : 0;
+        if (id === 'music' && s.id === 'clock') { p.set(2.3 * wx, 0, -5.2); }
+        if (id === 'music' && s.id === 'window') { p.set(3.0 * wx, 0, -5.4); }
+        if (id === 'kitchen' && s.id === 'stove') { p.set(2.0 * wx, 0, -3.9); }
+        if (id === 'kitchen' && s.id === 'door') { p.set(3.4 * wx, 0, -4.36); }
         pr.g.rotation.y = 0;
       } else facing(pr.g, p);
       pr.g.position.copy(p);
@@ -769,7 +770,7 @@ if (renderer) {
       return pr;
     });
     scene.add(group);
-    return { id, key: THEME + ':' + id, group, props, rain: group.userData.rain, moon: group.userData.moon, flick: (() => { const a = []; group.traverse(o => { if (o.userData.flick) a.push(o.userData.flick); }); return a; })(), sway: (() => { const a = []; group.traverse(o => { if (o.userData.sway) a.push(o); }); return a; })() };
+    return { id, key, group, props, rain: group.userData.rain, moon: group.userData.moon, flick: (() => { const a = []; group.traverse(o => { if (o.userData.flick) a.push(o.userData.flick); }); return a; })(), sway: (() => { const a = []; group.traverse(o => { if (o.userData.sway) a.push(o); }); return a; })() };
   }
 
   const yaw = { cur: 0, to: 0 }, push = { t: 0, on: false, to: new V() };
@@ -777,11 +778,11 @@ if (renderer) {
   const camTarget = new V(), torchAim = new V();
 
   function setRoom(id, spots, states, focus, theme) {
-    const th = THEMES[theme] ? theme : 'veena', T = THEMES[th], key = th + ':' + id;
+    const th = THEMES[theme] ? theme : 'veena', T = THEMES[th], key = th + ':' + id + ':' + spots.map(s => s.id).join(',');
     if (!cur || cur.key !== key) {
       if (cur) cur.group.visible = false;
       THEME = th;
-      ROOMS[key] = ROOMS[key] || buildRoom(id, spots);
+      ROOMS[key] = ROOMS[key] || buildRoom(id, spots, key);
       cur = ROOMS[key]; cur.group.visible = true;
       scene.background = new THREE.Color(T.sky[id] || SKY[id] || 0x0a0812); scene.fog.color.copy(scene.background); scene.fog.density = (FOG[id] || 0.04) * T.fogK;
       moon.color.setHex(T.moon); hemi.color.setHex(T.hemi);

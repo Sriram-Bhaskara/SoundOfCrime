@@ -136,7 +136,7 @@ The `web/` folder also works on its own as a static website, for example on Verc
 
 - It skips the login and plays as a guest, and progress is saved in the browser.
 - The 3D rooms, 3D sound, narration, captions and all three cases work.
-- Questions are typed (matched by keywords) or picked from the numbered list.
+- Questions are typed or picked from the numbered list. Typed questions are matched on their meaning without AI (see Fallbacks below).
 - Voice questions and AI question matching need OpenVINO, so they run only in the full version above.
 
 The live demo redeploys automatically from `main` on every push. To host your own copy on Vercel, import this repository, set **Root Directory** to `web`, **Framework Preset** to **Other**, leave the build command empty, and deploy.
@@ -155,6 +155,11 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
 
+### 🔁 Replay
+
+- **The clues move.** Your first playthrough of a case uses the designed layout. Every replay of a solved case shuffles where each sound sits (left, straight ahead or right) in all four rooms. The 3D props, the 3D sound and the narration all follow the new layout, so you have to listen again instead of replaying from memory.
+- **Earn all three stars.** At the end you get a rank (Rookie, Sharp or Master Detective). The game tells you exactly what earns the next star: no wrong accusations, 3 hints or fewer, and at least 6 of 8 clues. There are no timers. Your best rank for each case is shown on the case list.
+
 ## 🧠 On-device AI (Intel® OpenVINO™ GenAI)
 
 ```mermaid
@@ -171,7 +176,7 @@ flowchart LR
 - **Speech recognition:** `OpenVINO/whisper-base-fp16-ov` through `openvino_genai.WhisperPipeline`.
 - **Question understanding:** `OpenVINO/bge-base-en-v1.5-fp16-ov` through `openvino_genai.TextEmbeddingPipeline`. The player can word a question any way. Cosine similarity matches it to the closest question in that suspect's list, and a confidence threshold decides whether to answer.
 - **Why the answers are pre-written:** the AI only decides *which* answer fits. A suspect can never invent a clue or contradict the mystery, so every case stays fair and the demo never breaks.
-- **Fallbacks:** if the models are missing or still loading, typed questions use keyword matching and every question is also a numbered button. The game can always be finished.
+- **Fallbacks:** if the models are missing or still loading, typed questions use a built-in matcher. It groups words with the same meaning (for example *mobile* and *texting* both mean *phone*), gives rare words more weight, and favours case questions over small talk. In our tests it matched 106 of 106 reworded questions, gave no answer to off-topic ones, and still matched all 428 built-in phrasings. Every question is also a numbered button. The game can always be finished.
 - **AI panel** (top right): device picker, model names, live latency of the last transcription and match, and a benchmark across every OpenVINO device. Results are saved to `results/`.
 
 ### Intel CPU, GPU and NPU
