@@ -773,7 +773,8 @@ if (renderer) {
     return { id, key, group, props, rain: group.userData.rain, moon: group.userData.moon, flick: (() => { const a = []; group.traverse(o => { if (o.userData.flick) a.push(o.userData.flick); }); return a; })(), sway: (() => { const a = []; group.traverse(o => { if (o.userData.sway) a.push(o); }); return a; })() };
   }
 
-  const yaw = { cur: 0, to: 0 }, push = { t: 0, on: false, to: new V() };
+  const yaw = { cur: 0, to: 0 }, push = { t: 0, on: false, hold: false, to: new V() };
+  let peekK = 0;
   let enterT = 0, exposure = 0;
   const camTarget = new V(), torchAim = new V();
 
@@ -802,7 +803,9 @@ if (renderer) {
     const ang = Math.atan2(p.g.position.x, -(p.g.position.z - CAM_HOME.z));
     yaw.to = ang * 0.45;
   }
-  function examine(i) { const p = cur && cur.props[i]; if (!p) return; push.on = true; push.t = 0; push.to.copy(p.g.position).setY(1.45).lerp(CAM_HOME, 0.72); }
+  function examine(i, hold) { const p = cur && cur.props[i]; if (!p) return; push.on = true; push.t = 0; push.hold = !!hold; peekK = 0; push.to.copy(p.g.position).setY(1.45).lerp(CAM_HOME, hold ? 0.6 : 0.72); }
+  function release() { push.hold = false; peekK = 0; if (push.on) push.t = Math.max(push.t, 1.8); setFocus(focusI); }
+  function peek(k) { peekK = k; if (!cur) return; const p = cur.props[focusI]; if (!p) return; const ang = Math.atan2(p.g.position.x, -(p.g.position.z - CAM_HOME.z)); yaw.to = ang * 0.45 + k * 0.08; }
   function pulse(i) { const p = cur && cur.props[i]; if (p && p.pulse) p.pulse(); if (p) p.glow = 1; }
 
   const tmp = new V(), tmp2 = new V();
@@ -832,12 +835,12 @@ if (renderer) {
     yaw.cur += (yaw.to - yaw.cur) * Math.min(1, dt * (calm ? 8 : 3.2));
     const bob = calm ? 0 : Math.sin(T0 * 1.3) * 0.012, swayX = calm ? 0 : Math.sin(T0 * 0.37) * 0.04;
     const base = tmp2.set(CAM_HOME.x + swayX, CAM_HOME.y + bob, CAM_HOME.z).lerp(tmp.set(0, 1.5, 3.2), 1 - e);
-    if (push.on) { push.t += dt; const k = push.t < 0.6 ? push.t / 0.6 : push.t < 1.8 ? 1 : Math.max(0, 1 - (push.t - 1.8) / 0.9); const s = k * k * (3 - 2 * k); base.lerp(push.to, s * (calm ? 0.3 : 1)); if (push.t > 2.7) push.on = false; }
+    if (push.on) { push.t += dt; if (push.hold && push.t > 1) push.t = 1; const k = push.t < 0.6 ? push.t / 0.6 : push.t < 1.8 ? 1 : Math.max(0, 1 - (push.t - 1.8) / 0.9); const s = k * k * (3 - 2 * k); base.lerp(push.to, s * (calm ? 0.3 : 1)); if (push.t > 2.7) push.on = false; }
     camera.position.copy(base);
     camTarget.set(camera.position.x + Math.sin(yaw.cur) * 6, 1.05, camera.position.z - Math.cos(yaw.cur) * 6);
     camera.lookAt(camTarget);
     const fp = cur.props[focusI];
-    if (fp) { tmp.copy(fp.center).applyMatrix4(fp.g.matrixWorld); torchAim.lerp(tmp, Math.min(1, dt * 4)); torch.target.position.copy(torchAim); torch.target.updateMatrixWorld(); }
+    if (fp) { tmp.copy(fp.center).applyMatrix4(fp.g.matrixWorld); tmp.x += peekK * 0.55; torchAim.lerp(tmp, Math.min(1, dt * 4)); torch.target.position.copy(torchAim); torch.target.updateMatrixWorld(); }
     cur.props.forEach((p, i) => {
       p.glow = Math.max(0, (p.glow || 0) - dt * 1.4);
       const f = i === focusI;
@@ -863,7 +866,7 @@ if (renderer) {
 
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 
-  window.SCENE3D = { setRoom, setStates, setFocus, examine, pulse, show, setCalm, ready: true };
+  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, ready: true };
   Object.assign(window, { renderer, scene });
   if (window.sync3D) window.sync3D();
 }

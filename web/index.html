@@ -219,6 +219,19 @@ h2 { font: 700 clamp(30px, 4vw, 46px)/1.1 var(--font-display); margin: 0; }
 .orb.focus .lbl { background: linear-gradient(110deg, #EA580C, #E11D48); border-color: transparent; }
 .orb.done .core { color: #86EFAC; border-color: rgba(134, 239, 172, 0.5); }
 .orb.done .tag { color: #86EFAC; }
+#search { position: absolute; left: 50%; bottom: 14px; z-index: 6; width: min(660px, calc(100% - 32px)); padding: 16px 18px 14px; border-radius: 22px; text-align: center; background: rgba(14, 10, 24, 0.86); backdrop-filter: blur(14px); border: 1px solid rgba(253, 186, 33, 0.35); box-shadow: 0 24px 50px -20px #000; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity 0.3s ease, transform 0.45s var(--ease-spring); }
+#search.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+#search .sr-eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FDBA21; }
+#search h3 { margin: 4px 0 12px; font-size: 20px; }
+#search .nooks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+#search .nook { min-height: 72px; padding: 10px 8px; border-radius: 16px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: inherit; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: transform 0.3s var(--ease-spring), border-color 0.2s, background 0.2s; }
+#search .nook span { font-size: 13px; font-weight: 500; color: var(--dim); min-height: 1.2em; }
+#search .nook.focus { border-color: #FDBA21; background: rgba(253, 186, 33, 0.14); transform: translateY(-3px); }
+#search .nook.focus span { color: #FDE68A; }
+#search .nook.tried { opacity: 0.55; }
+#search .sr-help { margin-top: 12px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; color: var(--dim); font-size: 13px; }
+body.searching #orbs { opacity: 0.18; pointer-events: none; transition: opacity 0.3s; }
+body.searching .stage-help { visibility: hidden; }
 .stage-help { position: absolute; right: 18px; bottom: 16px; display: flex; gap: 8px; align-items: center; color: var(--dim); font-size: 13px; flex-wrap: wrap; justify-content: flex-end; max-width: 46%; }
 
 #world { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s var(--ease-out); pointer-events: none; }
@@ -615,8 +628,9 @@ body.calm *, body.calm *::before, body.calm *::after { animation-duration: 0.001
     <div class="beam" id="beam"></div>
     <div class="listener"><div class="head"><svg class="i"><use href="#i-ear"/></svg></div></div>
     <div id="orbs"></div>
+    <div id="search" role="group" aria-label="Search around the object"></div>
     <aside class="objective" id="objective" aria-label="Case objectives"><div class="ob-eyebrow">Your goal</div><div class="ob-goal" id="obGoal"></div><ol id="obList"></ol><div class="ob-room" id="obRoom"></div><div class="legend" aria-hidden="true"><span><i style="background:#FDBA21"></i>New</span><span><i style="background:#94A3B8"></i>Checked</span><span><i style="background:#34D399"></i>Clue</span></div></aside>
-    <div class="stage-help"><span class="kbd">←</span><span class="kbd">→</span> listen <span class="kbd">Enter</span> examine <span class="kbd">R</span> repeat</div>
+    <div class="stage-help"><span class="kbd">←</span><span class="kbd">→</span> listen <span class="kbd">Enter</span> walk up <span class="kbd">R</span> repeat</div>
   </div>
   <div id="caption" class="card-glass" aria-live="polite"><div class="cav" id="capAv"></div><div><div class="cname" id="capName"></div><div class="ctext" id="capText"></div></div></div>
 </section>
@@ -1097,7 +1111,7 @@ function go(name, at) {
   SFX.whoosh();
   sync3D();
 }
-function openOverlay(id) { closeOverlays(true); $('#ov-' + id).classList.add('open'); S.ctx = id; SFX.whoosh(); }
+function openOverlay(id) { endSearch(); closeOverlays(true); $('#ov-' + id).classList.add('open'); S.ctx = id; SFX.whoosh(); }
 function closeOverlays(silent) { if (S.ctx === 'talk' || S.ctx === 'accuse') setTension(0); const was = $$('.overlay.open').length; $$('.overlay').forEach(o => o.classList.remove('open')); if (S.ctx === 'talk') stopRec(true); S.ctx = S.screen; $('#evtray').classList.remove('open'); if (was && !silent && S.screen === 'game') document.activeElement && document.activeElement.blur(); }
 $$('[data-close]').forEach(b => b.addEventListener('click', () => closeOverlays()));
 $$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOverlays(); }));
@@ -1346,6 +1360,7 @@ function enterGame(roomId, resumed) {
   enterRoom(roomId, resumed ? 'resume' : 'first');
 }
 async function enterRoom(id, mode) {
+  endSearch();
   S.room = id; S.save.room = id; persist();
   const r = CASE_ROOM();
   S.focus = 1;
@@ -1358,7 +1373,7 @@ async function enterRoom(id, mode) {
   setAmbience(r);
   const list = r.spots.map(s => `${s.name.toLowerCase()} ${side(s.pos)}`).join(', ');
   let t = `${r.name}. ${r.desc} You hear: ${list}.`;
-  if (mode === 'first') t += ' Use the left and right arrows to listen, and Enter to examine. Press H any time for a hint.';
+  if (mode === 'first') t += ' Use the left and right arrows to listen, and Enter to walk up to a sound. Clues are hidden, so search around each place. Press H any time for a hint.';
   if (mode === 'resume') t = 'Welcome back, detective. ' + t;
   await sleep(500);
   say('narrator', t);
@@ -1395,18 +1410,88 @@ function pulseOrb(i) {
   if (window.SCENE3D) SCENE3D.pulse(i);
   const rp = $$('.orb .ring-p')[i]; if (!rp) return; rp.classList.remove('go'); void rp.offsetWidth; rp.classList.add('go');
 }
+const NOOKS = {
+  stand: ['Under the stand', 'Behind the stand', 'The carpet beside it'],
+  window: ['The window sill', 'Around the latch', 'The floor below'],
+  stage: ['Under the stage', 'Behind the speakers', 'By the steps'],
+  fireworks: ['Inside the box', 'Under the box', 'The ground beside it'],
+  tray: ['On the tray', 'Under the tray', 'The shelf behind'],
+  flowers: ['Between the marigolds', 'Down by the roots', 'Along the edge'],
+  path: ['The near end', 'The middle', 'The far end'],
+  garage: ['By the door', 'Under the workbench', 'Behind the sacks']
+};
+const SR = { on: false, i: 0, n: 1, tried: [] };
+function nooksFor(s) { return NOOKS[s.id] || ['The left side', 'The middle', 'The right side']; }
+function hideAt(r, s) { const h = S.save.hide || (S.save.hide = {}), k = r.id + s.id; if (h[k] === undefined) { h[k] = Math.floor(Math.random() * 3); persist(); } return h[k]; }
+function chime() { const r = CASE_ROOM(), h = hideAt(r, r.spots[SR.i]); return { d: Math.abs(h - SR.n), dir: Math.sign(h - SR.n) }; }
+function chimeWords() { const { d, dir } = chime(), w = dir < 0 ? 'left' : 'right'; return d === 0 ? 'The chime is loud, right here.' : d === 1 ? `The chime is close, to your ${w}.` : `The chime is faint, far to your ${w}.`; }
+function chimeTag() { const { d, dir } = chime(), a = dir < 0 ? '←' : '→'; return d === 0 ? 'Chime: loud here' : d === 1 ? `Chime: close ${a}` : `Chime: faint ${a}${a}`; }
+function searchPing() {
+  if (!audio()) return;
+  const { d, dir } = chime(), p = AU.ctx.createStereoPanner(), t = T();
+  p.pan.value = d ? dir * 0.85 : 0; p.connect(AU.sfx);
+  const f = [1568, 1046.5, 784][d], v = [0.2, 0.09, 0.035][d];
+  blip(p, { t, f, d: 0.4, v });
+  if (!d) blip(p, { t: t + 0.13, f: f * 1.5, d: 0.35, v: v * 0.7 });
+  setTimeout(() => { try { p.disconnect(); } catch (e) {} }, 1400);
+}
+function renderSearch() {
+  const box = $('#search');
+  if (!SR.on) { box.classList.remove('on'); return; }
+  const s = CASE_ROOM().spots[SR.i], nk = nooksFor(s);
+  box.innerHTML = `<div class="sr-eyebrow">Searching</div><h3>${esc(s.name)}</h3><div class="nooks">${nk.map((n, k) => `<button class="nook ${k === SR.n ? 'focus' : ''} ${SR.tried.includes(k) ? 'tried' : ''}" data-k="${k}" aria-current="${k === SR.n}">${esc(n)}<span>${k === SR.n ? chimeTag() : SR.tried.includes(k) ? 'Nothing here' : ''}</span></button>`).join('')}</div><div class="sr-help"><span class="kbd">←</span><span class="kbd">→</span> move around <span class="kbd">Enter</span> search here <span class="kbd">Esc</span> step back</div>`;
+  box.classList.add('on');
+  box.querySelectorAll('.nook').forEach(b => b.onclick = () => { const k = +b.dataset.k; if (k === SR.n) searchNook(); else moveNook(k - SR.n); });
+}
+function startSearch() {
+  const r = CASE_ROOM(), s = r.spots[S.focus], h = hideAt(r, s), opts = [0, 1, 2].filter(k => k !== h);
+  SR.on = true; SR.i = S.focus; SR.tried = []; SR.n = opts[Math.floor(Math.random() * opts.length)];
+  if (window.SCENE3D) { SCENE3D.examine(S.focus, true); SCENE3D.peek(SR.n - 1); }
+  document.body.classList.add('searching');
+  renderSearch(); searchPing();
+  const nk = nooksFor(s);
+  const intro = S.save.srTut ? `You step up to the ${s.name.toLowerCase()}. Search around it.` : `You step up to the ${s.name.toLowerCase()}. Something may be hidden here. Use left and right to move around it, and follow the chime: it gets louder as you get closer. Press Enter to search, or Escape to step back.`;
+  S.save.srTut = 1; persist();
+  say('narrator', `${intro} You are at: ${nk[SR.n].toLowerCase()}. ${chimeWords()}`);
+}
+function moveNook(d) {
+  if (!SR.on) return;
+  const n = clamp(SR.n + d, 0, 2);
+  if (n === SR.n) { SFX.hover(); return say('narrator', `You can't go further. ${chimeWords()}`); }
+  SR.n = n; SFX.hover();
+  if (window.SCENE3D) SCENE3D.peek(SR.n - 1);
+  renderSearch(); searchPing();
+  const nk = nooksFor(CASE_ROOM().spots[SR.i]);
+  say('narrator', `${nk[SR.n]}${SR.tried.includes(SR.n) ? ', already searched' : ''}. ${chimeWords()}`);
+}
+function searchNook() {
+  if (!SR.on) return;
+  const r = CASE_ROOM(), s = r.spots[SR.i], h = hideAt(r, s), nk = nooksFor(s);
+  if (SR.n === h) { flyClue(s.clue, $$('#search .nook')[SR.n]); endSearch(); return foundClue(s, nk[h]); }
+  if (!SR.tried.includes(SR.n)) SR.tried.push(SR.n);
+  SFX.click(); renderSearch();
+  say('narrator', `You search ${nk[SR.n].toLowerCase()}. Nothing there. ${chimeWords()}`);
+}
+function endSearch() {
+  if (!SR.on) return;
+  SR.on = false; document.body.classList.remove('searching'); renderSearch();
+  if (window.SCENE3D) SCENE3D.release();
+}
+async function foundClue(s, where) {
+  const c = CASE.clues[s.clue];
+  S.save.found.push(s.clue); persist();
+  SFX.clue(); banner('New clue', c.name, true);
+  updateOrbs(); updateProgress();
+  await say('narrator', `Found it, ${where.toLowerCase()}! New clue: ${c.name}. ${c.text}`);
+  if (S.save.found.length === Object.keys(CASE.clues).length) say('narrator', 'You have found every clue. Question the suspects, then make your accusation.');
+}
 async function examine() {
   const r = CASE_ROOM(), s = r.spots[S.focus];
+  if (s.clue && !S.save.found.includes(s.clue)) return startSearch();
   if (window.SCENE3D) SCENE3D.examine(S.focus);
   if (s.clue) {
     const c = CASE.clues[s.clue];
-    if (S.save.found.includes(s.clue)) return say('narrator', `Already in your notebook: ${c.name}. ${c.text}`);
-    S.save.found.push(s.clue); persist();
-    flyClue(s.clue, $$('.orb')[S.focus]);
-    SFX.clue(); banner('New clue', c.name, true);
-    updateOrbs(); updateProgress();
-    await say('narrator', `New clue: ${c.name}. ${c.text}`);
-    if (S.save.found.length === Object.keys(CASE.clues).length) say('narrator', 'You have found every clue. Question the suspects, then make your accusation.');
+    return say('narrator', `Already in your notebook: ${c.name}. ${c.text}`);
   } else {
     S.save.heard[r.id + s.id] = 1; persist(); updateOrbs();
     say('narrator', s.text);
@@ -1444,7 +1529,7 @@ function objectiveSteps() {
   const talked = CASE.suspects.filter(s => (S.save.asked[s.id] || []).length).length;
   const caught = (CASE.solution.caught || []).some(f => S.save.flags.includes(f));
   return [
-    { t: 'Find clues by listening', c: `${found}/${tot}`, ok: found >= tot, how: 'Use ← → (or click) to pick a sound. Press Enter to examine it. Amber rings have not been checked yet.' },
+    { t: 'Find clues by listening', c: `${found}/${tot}`, ok: found >= tot, how: 'Use ← → (or click) to pick a sound and press Enter to walk up to it. Then move ← → around it and follow the chime to find the hidden clue. Amber rings have not been checked yet.' },
     { t: 'Question every suspect', c: `${talked}/${CASE.suspects.length}`, ok: talked >= CASE.suspects.length, how: WEB ? 'Press S and pick a suspect. Type any question, or tap a numbered one.' : 'Press S, pick a suspect, then hold Space and ask out loud. You can also tap a numbered question.' },
     { t: 'Catch a lie with evidence', c: caught ? '✓' : '', ok: caught, how: 'While questioning, press E and show a clue that breaks their story.' },
     { t: 'Name the thief with proof', c: '', ok: false, how: 'Press A. Pick the suspect, then the two clues that prove it.' }
@@ -1464,7 +1549,7 @@ function updateObjective() {
 }
 const COACH = [
   { ico: 'i-ear', t: 'Listen to the room', p: 'Every room has three sounds. Wear headphones: each sound comes from its real direction. Use the arrow keys, or click a label, to turn your torch towards a sound.', k: '<span class="kbd">←</span><span class="kbd">→</span> pick a sound' },
-  { ico: 'i-search', t: 'Examine what you hear', p: 'Press Enter on a sound to walk up and examine it. Rings on the floor show progress: amber means not checked, grey means checked, green means you found a clue.', k: '<span class="kbd">Enter</span> examine <span class="kbd">M</span> change room' },
+  { ico: 'i-search', t: 'Search for hidden clues', p: 'Press Enter on a sound to walk up to it. Clues are hidden around it: move left and right, and follow the chime. It gets louder and closer as you near the clue. Press Enter to search a place. Rings on the floor show progress: amber means not checked, grey means checked, green means you found a clue.', k: '<span class="kbd">Enter</span> walk up / search <span class="kbd">←</span><span class="kbd">→</span> move around <span class="kbd">Esc</span> step back' },
   { ico: 'i-mic', t: 'Question, then accuse', p: 'Talk to suspects with your own voice. Show them evidence to catch a lie. When you are sure, accuse the thief with two clues as proof. The goal box on the left always shows your next step.', k: '<span class="kbd">S</span> suspects <span class="kbd">E</span> evidence <span class="kbd">A</span> accuse <span class="kbd">H</span> hint' }
 ];
 let coachI = 0;
@@ -1902,6 +1987,14 @@ window.addEventListener('keydown', e => {
   if (S.ctx === 'coach') { if (k === 'Enter' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); coachNext(); } else if (k === 'Escape') { e.preventDefault(); coachDone(); } return; }
   if (S.ctx === 'story') { if (k === ' ' || k === 'Enter') { e.preventDefault(); skipLine(); } else if (k === 'Escape') { S.storySkip = true; skipLine(); } return; }
   if (k === 'Escape' && $$('.overlay.open').length) { e.preventDefault(); if (S.ctx === 'talk' && $('#evtray').classList.contains('open')) return $('#evtray').classList.remove('open'); return closeOverlays(); }
+  if (S.ctx === 'game' && SR.on) {
+    if (k === 'ArrowLeft') { e.preventDefault(); return moveNook(-1); }
+    if (k === 'ArrowRight') { e.preventDefault(); return moveNook(1); }
+    if (k === 'Enter' || k === ' ') { e.preventDefault(); return searchNook(); }
+    if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); endSearch(); return say('narrator', 'You step back.', { noCaption: true }); }
+    if (k === 'r' || k === 'R') return say('narrator', `${nooksFor(CASE_ROOM().spots[SR.i])[SR.n]}. ${chimeWords()}`);
+    if ('mMsSnNhHaA'.includes(k)) endSearch();
+  }
   if (S.ctx === 'game') {
     const r = CASE_ROOM();
     if (k === 'ArrowLeft') { e.preventDefault(); setFocus(S.focus - 1, true); }
