@@ -150,7 +150,8 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Room | <kbd>←</kbd> <kbd>→</kbd> | Turn toward a sound. The focused sound gets louder and its name is read out |
 | Room | <kbd>Enter</kbd> | Walk up to it. Clues are hidden around it: move <kbd>←</kbd> <kbd>→</kbd>, follow the chime, and press <kbd>Enter</kbd> to search |
 | Room | <kbd>M</kbd> <kbd>S</kbd> <kbd>N</kbd> <kbd>B</kbd> <kbd>H</kbd> <kbd>A</kbd> | Rooms · Suspects · Notebook · Case board · Hint · Accuse |
-| Walking (default) | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, click, <kbd>Enter</kbd> | Walk around each room in first person. Click an object (or its label) to walk to it and examine it, or walk up to it and press Enter. The narrator names what you are next to. While walking, <kbd>T</kbd> opens Suspects and <kbd>X</kbd> opens Accuse, because S and A walk |
+| Walking (default) | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / arrows, mouse drag, click, <kbd>Enter</kbd> | Walk around each room, seeing your detective from behind. Click an object (or its label) to walk to it and examine it, or walk up to it and press Enter. The narrator names what you are next to. While walking, <kbd>T</kbd> opens Suspects and <kbd>X</kbd> opens Accuse, because S and A walk |
+| Walking view | <kbd>V</kbd> | Switch between seeing your detective (third person) and looking through their eyes (first person). The choice is remembered. Settings has **Simple view** for slow computers: first person only, no character |
 | Guided mode | <kbd>G</kbd> | For screen readers: the arrow keys jump between the sounds in the room and Enter steps up to one. <kbd>G</kbd> again to walk |
 | Case board | <kbd>1</kbd>–<kbd>4</kbd> | People (who is ruled out, who lied), Facts, Timeline, Notes. Read aloud as a list |
 | Interrogation | hold <kbd>Space</kbd> | Ask any question out loud (Whisper on OpenVINO) |
@@ -165,6 +166,8 @@ The narrator reads every room, menu and choice aloud with its number, so a blind
 When you question someone, your detective and the suspect or witness sit face to face, and both faces react: eyebrows, eyelids, where they look, the mouth, and small touches such as a sweat drop or a tight jaw. Suspects can look calm, amused, nervous, defensive, angry, hurt, shocked, smug or thoughtful. Your detective listens, thinks, looks suspicious, pleased, sympathetic or surprised.
 
 Faces are atmosphere, not evidence. The mood comes from the *kind* of question (an alibi question, evidence shown, small talk, a deflection), never from who the thief is, so every suspect looks equally nervous when asked where they were. `node tools/test_moods.mjs` checks this for all nine versions of the cases.
+
+**Your detective in the room.** While walking you see Kavya, Arjun or Iqbal, built from simple 3D shapes in code with their own colours: Kavya's ponytail and notebook, Arjun's hat and satchel, Iqbal's beard and cane. They walk, turn, crouch to search, tilt their head toward the chime and pause when they reach something. When you examine or search, the view pushes in and the detective fades so nothing hides the object. The camera stays inside walls and never sits behind a prop. Calm motion keeps only a minimal walk.
 
 **Describe expressions** (Settings) says the face out loud and in the captions before the line, for example "Vikram Rao looks nervous." It is on automatically in guided mode and can be set to always on or off.
 
