@@ -111,7 +111,7 @@ class AIEngine:
         f = self.models / kind / "SOURCE.txt"
         return f.read_text().strip() if f.exists() else kind
 
-    def transcribe(self, pcm):
+    def transcribe(self, pcm, lang="en"):
         if self.state != "ready":
             return {"ok": False, "error": "AI is still loading"}
         audio = np.frombuffer(pcm, dtype=np.float32)
@@ -124,7 +124,7 @@ class AIEngine:
         audio = audio * min(0.9 / peak, 8.0)
         t = time.perf_counter()
         with self.lock:
-            r = self.whisper.generate(audio.tolist(), language="<|en|>", task="transcribe", return_timestamps=False)
+            r = self.whisper.generate(audio.tolist(), language=f"<|{lang}|>", task="translate" if lang != "en" else "transcribe", return_timestamps=False)
         ms = (time.perf_counter() - t) * 1000
         text = str(r).strip()
         if re.sub(r"[^a-z ]", "", text.lower()).strip() in HALLUCINATIONS:

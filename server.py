@@ -99,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"ok": False, "error": "AI is off"})
             if not raw or len(raw) % 4:
                 return self.send_json({"ok": False, "error": "Bad audio"}, 400)
-            return self.send_json(ai.transcribe(raw))
+            return self.send_json(ai.transcribe(raw, "hi" if "lang=hi" in self.path else "en"))
         data = self.read_json()
         if path == "/api/match":
             if not ai:

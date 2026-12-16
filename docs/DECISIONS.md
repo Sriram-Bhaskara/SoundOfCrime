@@ -100,3 +100,21 @@ One case took about five minutes, and the only thing that changed on replay was 
 - **Search.** It uses the question matcher's word groups and stemming, so a search for *mobile* finds a line about a phone. Lines that contain every search word come first; if none do, lines that contain some of them are listed, best first. Nothing is limited or hidden, since this is a memory aid, not a puzzle.
 - **By ear.** The narrator says how many lines match and who said each one (up to nine, numbered). A number replays the line in the speaker's own voice; S searches again. Personal small talk is not kept, because it is not evidence.
 
+## Checks and quick fixes
+
+- **Checked by hand.** A keyboard-only playthrough with narration, and saves from two older versions of the game: both load with their clues, questions and Recall intact.
+- **Narrated tutorial and testimony.** The "How to play" cards and the Testimony tab were visual only. Both are now read aloud: each card with its number, and each person with how many answers they gave and how many do not add up.
+- **Typo-proof questions.** Chat-speak ("wat", "hw old r u", "thx") and small typos are fixed before either matcher sees the question, so the AI gets the corrected text too. A word is only corrected if it is unknown and the fix is a single dropped, added or swapped letter. A test set of 16 misspelt questions passes on both matchers.
+- **Personal topics in "Did you mean…?".** Suggestions now include personal topics, not only case questions.
+- **Savitri's small talk.** The cook in case 2 answered 5 of the 48 personal topics. She now answers all 48, in character, and never about the case.
+- **Questions about someone else stay on the case.** "What was the person wearing" used to pick a personal topic. Personal topics now score lower when the question is about a third person and not about "you". This also lowered off-topic answers on the built-in matcher from 146 to 137 of 270.
+- **Recall by voice.** In the full version, hold Space in Recall and say a word to search.
+
+## Hindi
+
+- **Translate at the moment of output.** The case files, the evidence engine, the matcher and the saves all stay in English. `web/i18n.js` translates each string just as it is shown, spoken or captioned: a dictionary of whole lines first, then one sentence at a time, then patterns for sentences the game builds ("Vikram Rao was not at the terrace at 10:15 PM." becomes "विक्रम राव रात 10:15 बजे छत पर नहीं थे।"). Because nothing upstream changes, the proof logic and the nine solvable versions are untouched, and old saves load in either language.
+- **Complete, and checked.** `tools/i18n_check.mjs` finds every line of case text and fails if any lacks Hindi (1288 of 1288 today). A scripted playthrough of all three cases in Hindi (every room, search, question, evidence, overheard scene, board tab, accusation and ending) collects any line that was shown or spoken in English. The last run left only a typed test word, a URL and model names.
+- **Voice.** The narrator and suspects use the Hindi voice built into Windows when there is one. Without one, the speech stays English so it is never garbled, while captions and screens stay Hindi. Spoken questions in Hindi mode go to Whisper with its translate task, so they arrive as English and use the same matcher and the same pre-written answers. The AI still never writes an answer.
+- **Grammar.** Hindi changes a noun's ending before में, पर and के ("बगीचा" becomes "बगीचे में"), so composed sentences pass through a short list of fixes. Verbs that describe the thief use forms that read naturally for a man or a woman ("पहने है").
+- **Not yet reviewed by a native speaker.** The translation was written for this game in simple spoken Hindi. It should be reviewed by a native speaker before it is promoted as finished.
+- **Typing stays English.** Typed questions are matched in English. Matching typed Hindi would need a second set of phrasings for every question, so it was left out.

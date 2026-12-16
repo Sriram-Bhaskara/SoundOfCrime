@@ -154,7 +154,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Walking view | <kbd>V</kbd> | Switch between seeing your detective (third person) and looking through their eyes (first person). The choice is remembered. Settings has **Simple view** for slow computers: first person only, no character |
 | Guided mode | <kbd>G</kbd> | For screen readers: the arrow keys jump between the sounds in the room and Enter steps up to one. <kbd>G</kbd> again to walk |
 | Overheard | <kbd>O</kbd> | After a few clues, you may overhear two people whispering behind a door. What you hear becomes evidence on your case board. <kbd>O</kbd> plays it again |
-| Recall | <kbd>L</kbd> | Everything you have heard, kept in order: clues, every answer, what suspects said when shown evidence, and overheard whispers. Type a word (a name, a place, a thing) and press Enter; the narrator reads how many lines match and who said them. Press a number to hear a line again in that person's voice, or <kbd>S</kbd> to search again. Words with the same meaning match, so *mobile* finds what Vikram said about his phone. It is also a tab in the notebook |
+| Recall | <kbd>L</kbd> | Everything you have heard, kept in order: clues, every answer, what suspects said when shown evidence, and overheard whispers. Type a word (a name, a place, a thing) and press Enter; the narrator reads how many lines match and who said them. Press a number to hear a line again in that person's voice, or <kbd>S</kbd> to search again. In the full version you can also hold <kbd>Space</kbd> and say the word. Words with the same meaning match, so *mobile* finds what Vikram said about his phone. It is also a tab in the notebook |
 | Casebook | <kbd>C</kbd> on the case screen | Each case has 3 possible thieves, so there are 9 to catch. The casebook shows who you have caught, your stars, and 11 badges (No help needed, Lie catcher, Sharp ears, Eavesdropper, Hard-boiled, Grand master and more). A replay prefers a thief you have not caught yet |
 | Hard mode | <kbd>D</kbd> on the case screen | Opens after your first solved case. The chime says only near or far (no left or right), each hint costs a star, and an accusation padded with extra evidence is turned down. Still no timers and no game over |
 | Case board | <kbd>1</kbd>–<kbd>4</kbd> | People (who is ruled out, who lied), Facts, Timeline, Notes. Read aloud as a list |
@@ -162,6 +162,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Interrogation | type, or <kbd>1</kbd>–<kbd>8</kbd> | Type a question, or pick a listed one |
 | Interrogation | <kbd>E</kbd> then a number | Show a clue to the suspect |
 | Case Files | <kbd>1</kbd>–<kbd>3</kbd>, <kbd>Enter</kbd> | Pick a case and open it |
+| Language | <kbd>L</kbd> on the title screen, or Settings → Language | Play in Hindi (हिन्दी) or English. In Hindi, every menu, story line, answer, caption and narrated sentence is in Hindi and read by the computer's Hindi voice. Hindi questions spoken out loud are understood too (Whisper translates them on the PC); typed questions stay in English |
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
 
@@ -228,6 +229,7 @@ Question matching on reworded questions:
 | 🧏 **Deaf and hard-of-hearing players** | Captions for every line · sound radar with pulse rings for every sound · large, high-contrast text |
 | 🧩 **Cognitive comfort** | No timers and no game over · a wrong accusation gets a gentle explanation and you carry on · hints that know what you have already found |
 | 🎛️ **Settings** | Narrator voice · captions · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) · describe expressions (says how a face looks, on by default in guided mode) |
+| 🗣️ **Hindi** | The whole game in Hindi: menus, story, every answer, captions and narration, using the Hindi voice built into Windows. If no Hindi voice is installed, the narrator speaks English while the captions stay in Hindi |
 | ⌨️ **Input** | Keyboard only, mouse only, or voice · visible focus rings |
 
 ## 📊 Measurable results
@@ -278,6 +280,8 @@ SoundOfCrime/
     ├── index.html         The whole game: UI, procedural 3D audio, narration, portraits
     ├── engine.js          Evidence engine: facts, alibis, descriptions, caught lies, proof verdicts
     ├── matcher.js         Built-in question matcher (used when the AI is not loaded)
+    ├── i18n.js            Hindi mode: translates every line the game shows or speaks, at the moment it appears
+    ├── i18n/              Hindi text: hi_ui.js (menus and narration patterns) and one file per case
     ├── moods.js           Picks a face for each line from the kind of question, never from who the thief is
     ├── scene3d.js         Real-time 3D haveli rooms with per-case festival dressing
     ├── cases.json         The list of case files, in order
@@ -291,7 +295,10 @@ tools/
 ├── test_personal.mjs      Personal-question test for the built-in matcher (three question sets, case questions, off-topic)
 ├── test_personal_ai.py    The same test for the OpenVINO matcher (run with the .venv Python)
 ├── personal_questions.json The wordings both personal-question tests use
-└── test_moods.mjs         Fairness test: the thief's face never differs from an innocent person's for the same kind of question
+├── test_moods.mjs         Fairness test: the thief's face never differs from an innocent person's for the same kind of question
+├── spell.mjs              Applies the matcher's typo and chat-speak fixes (used by the AI test)
+├── i18n_check.mjs         Checks every line of case text has a Hindi translation
+└── i18n_merge.py          Merges a numbered list of new Hindi lines into a web/i18n file
 ```
 
 Every sound is generated live with the Web Audio API, and every prop and character is drawn in code, so the game has **no downloaded art or audio files**. Narration uses the voices built into Windows, through the browser.
@@ -308,6 +315,7 @@ node tools/test_matcher.mjs     # 118/118 held-out wordings, 40/40 off-topic, 46
 node tools/test_moods.mjs       # faces never give the thief away
 node tools/test_personal.mjs    # personal questions reach the right pre-written answer
 .venv\Scripts\python tools\test_personal_ai.py   # the same, with the OpenVINO matcher
+node tools/i18n_check.mjs       # every line of case text has Hindi (1288/1288)
 ```
 
 ### Adding a new case
