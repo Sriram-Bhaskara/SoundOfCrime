@@ -37,7 +37,7 @@ You explore four rooms through **3D sound**, collect **eight clues**, interrogat
 - **Built for blind and low-vision players.** Every screen, choice and clue is narrated. You can finish the whole game with your eyes closed.
 - **Also built for players who cannot hear.** Every line is captioned, and every sound shows a visual pulse on the sound radar.
 - **Ask anything.** Hold <kbd>Space</kbd> and ask a question in your own words. Whisper and BGE on Intel OpenVINO run on your own PC and pick the right answer.
-- **Suspects stay in character.** Ask about their family, their food or cricket, and they answer as themselves (37 personal topics each).
+- **Suspects stay in character.** Ask about their family, food, faith, health, travels, regrets or plans, and they answer as themselves (48 personal topics each, every answer pre-written). Personal questions are matched as carefully as case questions: across three sets of 445 test wordings, every one reaches the right answer for all nine suspects, with the AI and without it.
 
 <div align="center">
 <img src="docs/screenshots/veena-music.png" alt="The Music Room in The Missing Veena: a 3D haveli room with a grandfather clock, an empty veena stand and a rattling window, with the goal panel and narrator caption" width="90%">
@@ -204,7 +204,7 @@ flowchart LR
 - **Speech recognition:** `OpenVINO/whisper-base-fp16-ov` through `openvino_genai.WhisperPipeline`.
 - **Question understanding:** `OpenVINO/bge-base-en-v1.5-fp16-ov` through `openvino_genai.TextEmbeddingPipeline`. The player can word a question any way. Cosine similarity matches it to the closest question in that suspect's list, and a confidence threshold decides whether to answer.
 - **Why the answers are pre-written:** the AI only decides *which* answer fits. A suspect can never invent a clue or contradict the mystery, so every case stays fair and the demo never breaks.
-- **Fallbacks:** if the models are missing or still loading, typed questions use a built-in matcher. It groups words with the same meaning (for example *mobile* and *texting* both mean *phone*), gives rare words more weight, and favours case questions over small talk. In our tests (`node tools/test_matcher.mjs`) it matched 118 of 118 reworded questions, gave no answer to 40 off-topic ones, and still matched all 466 built-in phrasings. Every question is also a numbered button. The game can always be finished.
+- **Fallbacks:** if the models are missing or still loading, typed questions use a built-in matcher. It groups words with the same meaning (for example *mobile* and *texting* both mean *phone*), gives rare words more weight, and favours case questions over small talk. It also expands contractions and chat-speak ("how old r u"), ignores polite padding ("if you don't mind me asking"), tolerates small typos and reads common phrases by meaning ("see you" is goodbye, "what should I call you" asks a name). In our tests (`node tools/test_matcher.mjs`) it matched 118 of 118 reworded questions, gave no answer to 40 off-topic ones, and still matched all 466 built-in phrasings. `node tools/test_personal.mjs` and `tools/test_personal_ai.py` check personal questions on both matchers. Every question is also a numbered button. The game can always be finished.
 - **AI panel** (top right): device picker, model names, live latency of the last transcription and match, and a benchmark across every OpenVINO device. Results are saved to `results/`.
 
 ### Intel CPU, GPU and NPU
@@ -287,6 +287,9 @@ SoundOfCrime/
 tools/
 ├── validate_cases.mjs     Proves every case and every possible thief can be solved
 ├── test_matcher.mjs       Question-matcher test: held-out wordings, off-topic and built-in phrasings
+├── test_personal.mjs      Personal-question test for the built-in matcher (three question sets, case questions, off-topic)
+├── test_personal_ai.py    The same test for the OpenVINO matcher (run with the .venv Python)
+├── personal_questions.json The wordings both personal-question tests use
 └── test_moods.mjs         Fairness test: the thief's face never differs from an innocent person's for the same kind of question
 ```
 
@@ -302,6 +305,8 @@ Check every case with Node (no install needed):
 node tools/validate_cases.mjs   # every case and every possible thief is solvable, with exactly one answer
 node tools/test_matcher.mjs     # 118/118 held-out wordings, 40/40 off-topic, 466/466 built-in phrasings
 node tools/test_moods.mjs       # faces never give the thief away
+node tools/test_personal.mjs    # personal questions reach the right pre-written answer
+.venv\Scripts\python tools\test_personal_ai.py   # the same, with the OpenVINO matcher
 ```
 
 ### Adding a new case

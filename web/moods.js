@@ -48,7 +48,9 @@ const TOPIC = {
   home: 'calm', food: 'amused', hobby: 'amused', music: 'amused', film: 'amused', cricket: 'amused', wedding: 'calm',
   ajji: 'calm', house: 'calm', rain: 'calm', childhood: 'amused', dream: 'thinking', fear: 'thinking', secret: 'thinking',
   guilty: 'hurt', who: 'thinking', tea: 'amused', joke: 'amused', thanks: 'calm', bye: 'calm', compliment: 'amused',
-  sleep: 'calm', education: 'calm', rich: 'thinking', colour: 'amused', festival: 'amused', pet: 'amused', language: 'calm', friends: 'calm'
+  sleep: 'calm', education: 'calm', rich: 'thinking', colour: 'amused', festival: 'amused', pet: 'amused', language: 'calm', friends: 'calm',
+  faith: 'calm', health: 'calm', travel: 'amused', books: 'calm', habits: 'amused', happy: 'calm', regret: 'thinking', plans: 'calm',
+  trustme: 'thinking', anger: 'thinking', day: 'calm'
 };
 const SMALL = ['neutral', 'calm', 'amused'];
 function topicMood(topic) {

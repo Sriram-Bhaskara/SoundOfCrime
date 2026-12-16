@@ -449,7 +449,18 @@
     "festival": "Dasara. All of Mysuru glows, and for nine nights there is music in every street. Nothing is more beautiful.",
     "pet": "A neighbourhood cat visits me every morning during practice. She only comes for the high notes. A true critic.",
     "language": "Kannada at home, Tamil from my guru, Sanskrit for the songs, and enough English to argue with my son.",
-    "friends": "Most of my friends are in old photographs now. Kamala is the oldest one left. And my students, of course."
+    "friends": "Most of my friends are in old photographs now. Kamala is the oldest one left. And my students, of course.",
+    "faith": "Music is my prayer. Every morning I sing to Chamundeshwari before I sing to anyone else.",
+    "health": "Sugar, blood pressure and two bad knees. But my voice is fine, and that is the only part that matters.",
+    "travel": "I once sang in Chennai, in the December music season. The finest week of my life. Otherwise, Mysuru is enough for me.",
+    "books": "Old music books, and the newspaper every morning. My eyes are slower now, so the crossword takes longer.",
+    "habits": "Paan, once in a while, after a good concert. My doctor and my son both pretend not to know.",
+    "happy": "Happy enough. I have music, students, and an old friend in Kamala. Ask me again when the veena is back.",
+    "regret": "I never recorded Saroja singing. Not once. Now I can only hear her in my memory.",
+    "plans": "Tomorrow I sleep till six. Then a lesson at ten. Music does not take holidays.",
+    "trustme": "You listen carefully, detective. That is rare. I trust people who listen.",
+    "anger": "Out-of-tune singers who blame the instrument. And people who talk during a concert.",
+    "day": "I woke at four and practised, as always. Then I came here for the wedding. A long day for old bones."
    },
    "deflect": [
     "Hmm. That question is beyond an old music teacher. Ask me about tonight, or about myself.",
@@ -648,7 +659,18 @@
     "festival": "Diwali. Lights, sweets, card parties. Well. Card parties used to be fun.",
     "pet": "Pets? No time. My bike is my pet. It eats petrol instead of biscuits.",
     "language": "English, Kannada, Hindi, and the language of business, detective. Smiling.",
-    "friends": "Lots of friends. Hundreds. They all want to borrow my bike, though. Funny how that works."
+    "friends": "Lots of friends. Hundreds. They all want to borrow my bike, though. Funny how that works.",
+    "faith": "I pray before every big deal. God and I have an understanding. He doesn't answer, and I keep asking.",
+    "health": "Perfect. I go to the gym. Well, I have a gym membership. Same thing.",
+    "travel": "Dubai, Singapore, Goa. For business. Mostly Goa. Mostly not for business.",
+    "books": "Business books. Well, the first chapter of many business books.",
+    "habits": "A drink at parties. Cards with friends. Everybody needs a hobby, detective.",
+    "happy": "Of course I'm happy. Look at me. Party, family, good food. Life is great. Mostly.",
+    "regret": "Leaving my MBA, maybe. And a few business choices. Let's call them learning experiences.",
+    "plans": "Back to Bengaluru. Meetings, investors, big things. If Ajji lets me leave.",
+    "trustme": "You? Sure, you seem fine. A few too many questions, but fine.",
+    "anger": "People who ask too many questions about money. No offence.",
+    "day": "Slept late, ate well, met half my cousins. Then the party. Busy day."
    },
    "deflect": [
     "What? Ask me something that makes sense, detective.",
@@ -842,7 +864,18 @@
     "festival": "Sankranti. I make ellu bella for the whole street, and my children help. Well, they eat.",
     "pet": "We have a street dog who sleeps at our door. My son named him Kohli. He eats better than we do.",
     "language": "Kannada, of course. A little Tamil from the market, and a little English from my daughter.",
-    "friends": "The other kitchen women are my friends. We laugh while we chop. Two hundred onions go faster that way."
+    "friends": "The other kitchen women are my friends. We laugh while we chop. Two hundred onions go faster that way.",
+    "faith": "Every morning I light a lamp in the kitchen before I light the stove. Annapurna feeds this house, not me.",
+    "health": "My back aches from bending over the stove. But who has time to be sick in a wedding week?",
+    "travel": "Mysuru, Hassan, and once to Tirupati with my family. Travelling is for people who have no kitchen waiting.",
+    "books": "My recipe notebook, and my daughter's nursing books. She tests me on the bones of the hand.",
+    "habits": "Too much tea, and tasting everything I cook. That is the only bad habit a cook is allowed.",
+    "happy": "When my children are fed and my kitchen is full, yes. Tonight, I am only worried.",
+    "regret": "I could not finish school. That is why I push my daughter so hard.",
+    "plans": "Tomorrow there is breakfast for sixty guests. My plans are idli, vada and sambar.",
+    "trustme": "You have kind eyes, detective. Please find the truth quickly.",
+    "anger": "People who walk into my kitchen with dirty feet. And wasting food. Never waste food.",
+    "day": "Up at four. Batter, chutney, lunch for eighty, dinner for two hundred. A normal wedding day."
    },
    "deflect": [
     "Sorry, detective, I don't understand. Ask me about tonight, or about me.",
@@ -927,7 +960,13 @@
     "namaskara",
     "good evening",
     "nice to meet you",
-    "hey"
+    "hey",
+    "good afternoon",
+    "hello there",
+    "namaste sir",
+    "namaskar",
+    "vanakkam",
+    "greetings"
    ]
   },
   {
@@ -939,7 +978,13 @@
     "how is your night going",
     "are you nervous",
     "are you alright",
-    "how do you feel right now"
+    "how do you feel right now",
+    "how are things",
+    "how are you keeping",
+    "are you doing ok",
+    "are you all right",
+    "how have you been",
+    "you okay"
    ]
   },
   {
@@ -950,7 +995,14 @@
     "introduce yourself",
     "tell me about yourself",
     "what should i call you",
-    "what is your full name"
+    "what is your full name",
+    "may i have your name",
+    "who might you be",
+    "tell me who you are",
+    "what are you called",
+    "your name please",
+    "and you are",
+    "and who are you"
    ]
   },
   {
@@ -960,7 +1012,12 @@
     "what is your age",
     "when were you born",
     "when is your birthday",
-    "are you young or old"
+    "are you young or old",
+    "what age are you",
+    "how many years old are you",
+    "what is your date of birth",
+    "are you older than ajji",
+    "are you younger than me"
    ]
   },
   {
@@ -971,7 +1028,16 @@
     "what do you do for a living",
     "what is your profession",
     "what is your occupation",
-    "what kind of work do you do"
+    "what kind of work do you do",
+    "what is your work",
+    "what do you do here",
+    "what are you employed as",
+    "what is your trade",
+    "how do you make a living",
+    "do you like your job",
+    "how long have you worked here",
+    "how many years have you done this work",
+    "do you enjoy your job"
    ]
   },
   {
@@ -982,7 +1048,13 @@
     "who is in your family",
     "are your parents alive",
     "do you have brothers or sisters",
-    "do you have any siblings"
+    "do you have any siblings",
+    "tell me about your father",
+    "tell me about your mother",
+    "what do your parents do",
+    "do you have a brother",
+    "how many people are in your family",
+    "who are your relatives"
    ]
   },
   {
@@ -1001,7 +1073,17 @@
     "who is your wife",
     "who is your husband",
     "what is your wife like",
-    "what is your husband like"
+    "what is your husband like",
+    "do you have a partner",
+    "are you dating anyone",
+    "is there anyone in your life",
+    "are you engaged",
+    "do you have a spouse",
+    "when did you get married",
+    "do you have a lover",
+    "is your wife here",
+    "did your husband come with you",
+    "where is your wife tonight"
    ]
   },
   {
@@ -1011,7 +1093,16 @@
     "do you have kids",
     "how many children do you have",
     "do you have a son or a daughter",
-    "tell me about your children"
+    "tell me about your children",
+    "are you a father",
+    "are you a mother",
+    "do you have a son",
+    "any children",
+    "tell me about your kids",
+    "how old are your children",
+    "are you a dad",
+    "are you a mom",
+    "are you a parent yourself"
    ]
   },
   {
@@ -1022,7 +1113,16 @@
     "where is your home",
     "which city are you from",
     "where did you grow up",
-    "what is your hometown"
+    "what is your hometown",
+    "which place are you from",
+    "where is your native place",
+    "where do you live now",
+    "where is your home town",
+    "where were you raised",
+    "where is your birthplace",
+    "where is your house located",
+    "where were you born and raised",
+    "where were you born"
    ]
   },
   {
@@ -1034,7 +1134,15 @@
     "what did you eat tonight",
     "do you like sweets",
     "what is your favourite dish",
-    "are you hungry"
+    "are you hungry",
+    "what do you like to cook",
+    "can you cook",
+    "what did you eat for dinner",
+    "favourite sweet",
+    "do you like spicy things",
+    "what is your favourite meal",
+    "what do you normally eat",
+    "what do you usually have for lunch"
    ]
   },
   {
@@ -1044,7 +1152,17 @@
     "what do you do for fun",
     "what do you do in your free time",
     "what do you enjoy doing",
-    "do you have any hobbies"
+    "do you have any hobbies",
+    "what do you do on holidays",
+    "what do you do on sundays",
+    "how do you relax",
+    "what do you do after work",
+    "what are your interests",
+    "what do you like to do",
+    "what do you do in your spare time",
+    "what do you do at weekends",
+    "what do you do when you are not busy",
+    "what do you do outside of work"
    ]
   },
   {
@@ -1055,7 +1173,13 @@
     "can you sing",
     "do you play an instrument",
     "who is your favourite singer",
-    "what songs do you like"
+    "what songs do you like",
+    "what kind of music do you like",
+    "do you enjoy music",
+    "favourite song",
+    "do you sing",
+    "who do you listen to",
+    "do you like old songs"
    ]
   },
   {
@@ -1065,7 +1189,13 @@
     "do you watch films",
     "who is your favourite actor",
     "do you like movies",
-    "what films do you like"
+    "what films do you like",
+    "do you go to movies",
+    "who is your favourite hero",
+    "favourite film",
+    "do you watch cinema",
+    "seen any good films",
+    "do you like kannada films"
    ]
   },
   {
@@ -1075,7 +1205,14 @@
     "do you play any sports",
     "who is your favourite cricketer",
     "do you watch cricket",
-    "which team do you support"
+    "which team do you support",
+    "do you play cricket",
+    "do you play kabaddi",
+    "favourite sport",
+    "who is your favourite sportsman",
+    "do you watch football",
+    "do you play any games",
+    "do you like sport"
    ]
   },
   {
@@ -1086,7 +1223,11 @@
     "who is getting married",
     "tell me about the bride",
     "how do you know the bride",
-    "tell me about meera"
+    "tell me about meera",
+    "how do you like the wedding",
+    "were you at the wedding",
+    "how was the wedding",
+    "do you know the bride"
    ]
   },
   {
@@ -1097,7 +1238,16 @@
     "do you like ajji",
     "how long have you known ajji",
     "tell me about kamala rao",
-    "what is ajji like"
+    "what is ajji like",
+    "how do you know this family",
+    "what is your connection to the family",
+    "how long have you known the raos",
+    "how do you know ajji",
+    "what do you think of the grandmother",
+    "how are you related to the family",
+    "tell me about the old lady",
+    "why are you here tonight",
+    "what do you think of kamala rao"
    ]
   },
   {
@@ -1106,7 +1256,11 @@
     "what do you think of this house",
     "tell me about the haveli",
     "do you like this house",
-    "how long have you been coming to this house"
+    "how long have you been coming to this house",
+    "how old is the haveli",
+    "is this an old house",
+    "have you been here before",
+    "do you come here often"
    ]
   },
   {
@@ -1116,7 +1270,11 @@
     "what do you think of the weather",
     "is it still raining",
     "how is the weather",
-    "do you like the monsoon"
+    "do you like the monsoon",
+    "what is the weather like",
+    "is it raining",
+    "do you like this weather",
+    "is it cold outside"
    ]
   },
   {
@@ -1126,7 +1284,15 @@
     "what was your childhood like",
     "what is your best memory",
     "what was it like growing up",
-    "what is your happiest memory"
+    "what is your happiest memory",
+    "what were you like as a kid",
+    "tell me about your youth",
+    "were you a naughty child",
+    "what do you remember from childhood",
+    "what were you like when you were little",
+    "what were you like when you were young",
+    "were you a happy child",
+    "tell me about your younger days"
    ]
   },
   {
@@ -1136,7 +1302,12 @@
     "what do you want in life",
     "what are your plans for the future",
     "what makes you happy",
-    "what is your goal in life"
+    "what is your goal in life",
+    "what is your ambition",
+    "what do you hope to achieve",
+    "what is your wish",
+    "what do you want to become",
+    "what do you want most"
    ]
   },
   {
@@ -1146,7 +1317,14 @@
     "what scares you",
     "what is your biggest fear",
     "are you scared",
-    "what worries you"
+    "what worries you",
+    "what frightens you most",
+    "are you afraid of anything",
+    "what gives you nightmares",
+    "what makes you anxious",
+    "what keeps you awake",
+    "what keeps you up worrying",
+    "what keeps you awake at night"
    ]
   },
   {
@@ -1155,7 +1333,12 @@
     "tell me a secret",
     "do you have any secrets",
     "what is something nobody knows about you",
-    "tell me something personal"
+    "tell me something personal",
+    "are you hiding something",
+    "what are you not telling me",
+    "do you have something to hide",
+    "tell me something no one knows",
+    "what are you keeping from me"
    ]
   },
   {
@@ -1168,7 +1351,19 @@
     "are you guilty",
     "are you lying to me",
     "why should i trust you",
-    "did you take the veena"
+    "did you take the veena",
+    "was it you who took it",
+    "did you do this",
+    "are you the culprit",
+    "are you being honest",
+    "are you telling me the truth",
+    "did you have a part in this",
+    "i think you did it",
+    "you took it didn't you",
+    "are you involved",
+    "are you innocent or guilty",
+    "did you have anything to do with the theft",
+    "were you involved in this"
    ]
   },
   {
@@ -1179,7 +1374,21 @@
     "who stole it",
     "do you suspect anyone",
     "who do you think did it",
-    "who should i suspect"
+    "who should i suspect",
+    "who did this",
+    "who is guilty",
+    "who do you think is responsible",
+    "do you know who took it",
+    "who could have done it",
+    "any idea who did it",
+    "who is the culprit",
+    "who would do this",
+    "who would do such a thing",
+    "who would do something like that",
+    "who do you think is the culprit",
+    "in your opinion who did it",
+    "who took it in your view",
+    "who do you think took it"
    ]
   },
   {
@@ -1189,7 +1398,13 @@
     "would you like some tea",
     "do you like coffee",
     "what do you like to drink",
-    "tea or coffee"
+    "tea or coffee",
+    "can i get you something to drink",
+    "do you want tea",
+    "coffee or tea",
+    "do you like filter coffee",
+    "favourite drink",
+    "what do you usually drink"
    ]
   },
   {
@@ -1198,7 +1413,10 @@
     "tell me a joke",
     "make me laugh",
     "say something funny",
-    "do you know any jokes"
+    "do you know any jokes",
+    "say something to make me laugh",
+    "do you have a joke",
+    "be funny"
    ]
   },
   {
@@ -1207,7 +1425,11 @@
     "thank you",
     "thanks for your help",
     "thank you for your time",
-    "thanks a lot"
+    "thanks a lot",
+    "thank you very much",
+    "thanks for your time",
+    "much appreciated",
+    "thanks for helping"
    ]
   },
   {
@@ -1217,7 +1439,13 @@
     "bye",
     "see you later",
     "that is all for now",
-    "i am done for now"
+    "i am done for now",
+    "see you around",
+    "that is all",
+    "talk later",
+    "goodbye now",
+    "we are finished",
+    "i have to go"
    ]
   },
   {
@@ -1227,7 +1455,15 @@
     "i like your clothes",
     "you are a good person",
     "you seem kind",
-    "nice outfit"
+    "nice outfit",
+    "you look nice tonight",
+    "you look good",
+    "you are very kind",
+    "you seem nice",
+    "you look smart",
+    "you are a good man",
+    "you are a kind woman",
+    "you are a nice person"
    ]
   },
   {
@@ -1237,7 +1473,12 @@
     "did you sleep well",
     "when do you go to bed",
     "are you sleepy",
-    "what time do you wake up"
+    "what time do you wake up",
+    "did you sleep enough",
+    "you look tired",
+    "when do you sleep",
+    "do you sleep early",
+    "are you sleeping well"
    ]
   },
   {
@@ -1247,7 +1488,12 @@
     "where did you study",
     "what did you study",
     "are you educated",
-    "which college did you go to"
+    "which college did you go to",
+    "what is your qualification",
+    "how far did you study",
+    "did you finish school",
+    "do you have a degree",
+    "what did you study at college"
    ]
   },
   {
@@ -1266,7 +1512,11 @@
     "what is your favourite colour",
     "which colour do you like",
     "what colour do you like best",
-    "favourite colour"
+    "favourite colour",
+    "favourite color",
+    "what color do you like",
+    "do you like blue",
+    "which colour suits you"
    ]
   },
   {
@@ -1276,7 +1526,14 @@
     "do you celebrate diwali",
     "which festival do you like",
     "how do you celebrate festivals",
-    "do you like dasara"
+    "do you like dasara",
+    "favourite holiday",
+    "do you like ugadi",
+    "do you celebrate christmas",
+    "do you like sankranti",
+    "which festival is your favourite",
+    "do you like onam",
+    "do you celebrate ganesh chaturthi"
    ]
   },
   {
@@ -1286,7 +1543,11 @@
     "do you like animals",
     "do you have a dog",
     "do you have a cat",
-    "what is your favourite animal"
+    "what is your favourite animal",
+    "do you keep any pets",
+    "do you like cats",
+    "are you a dog person",
+    "any pets at home"
    ]
   },
   {
@@ -1296,7 +1557,15 @@
     "do you speak kannada",
     "do you speak english",
     "which language do you speak at home",
-    "do you speak hindi"
+    "do you speak hindi",
+    "how many languages can you speak",
+    "what is your native language",
+    "which is your mother tongue",
+    "can you speak malayalam",
+    "do you speak tulu",
+    "do you speak tamil",
+    "do you know kannada",
+    "which languages do you know"
    ]
   },
   {
@@ -1305,7 +1574,155 @@
     "do you have friends",
     "who is your best friend",
     "do you have many friends",
-    "who are your friends here"
+    "who are your friends here",
+    "do you have many friends here",
+    "who is your closest friend",
+    "are you lonely"
+   ]
+  },
+  {
+   "id": "faith",
+   "q": [
+    "are you a believer",
+    "is god real to you",
+    "are you a religious person",
+    "do you visit temples",
+    "do you go to church",
+    "do you pray every day",
+    "what is your religion",
+    "are you spiritual",
+    "who is your favourite god"
+   ]
+  },
+  {
+   "id": "health",
+   "q": [
+    "how is your health these days",
+    "are you in good health",
+    "are you feeling sick",
+    "do you have any illness",
+    "do you go to the gym",
+    "do you take any medicine",
+    "do you see a doctor",
+    "do you keep fit"
+   ]
+  },
+  {
+   "id": "travel",
+   "q": [
+    "do you enjoy travelling",
+    "have you ever left india",
+    "where would you like to go",
+    "which places have you visited",
+    "do you go on trips",
+    "have you been to another country",
+    "what is the best place you have visited",
+    "have you been to mumbai",
+    "what is your favourite place in the world",
+    "have you been to bengaluru",
+    "have you visited delhi"
+   ]
+  },
+  {
+   "id": "books",
+   "q": [
+    "do you enjoy reading",
+    "what books do you like",
+    "what are you reading these days",
+    "who is your favourite writer",
+    "do you read novels",
+    "do you read the papers",
+    "do you like books"
+   ]
+  },
+  {
+   "id": "habits",
+   "q": [
+    "do you take alcohol",
+    "are you a smoker",
+    "do you drink liquor",
+    "any bad habits",
+    "do you chew tobacco",
+    "do you like a drink in the evening",
+    "what is your worst habit"
+   ]
+  },
+  {
+   "id": "happy",
+   "q": [
+    "are you a happy man",
+    "are you a happy woman",
+    "are you content",
+    "is your life good",
+    "are you satisfied with your life",
+    "do you like your life",
+    "are you happy these days"
+   ]
+  },
+  {
+   "id": "regret",
+   "q": [
+    "do you regret anything",
+    "any regrets in life",
+    "what do you regret most",
+    "what was your worst mistake",
+    "is there anything you wish you had done differently",
+    "would you change anything about your past",
+    "what would you do differently"
+   ]
+  },
+  {
+   "id": "plans",
+   "q": [
+    "what will you do tomorrow",
+    "what are you doing after tonight",
+    "any plans for the weekend",
+    "what is next for you",
+    "what will you do after the party",
+    "what are your plans now",
+    "what will you do once the wedding is over",
+    "after the wedding what next"
+   ]
+  },
+  {
+   "id": "trustme",
+   "q": [
+    "can you trust me",
+    "do you like talking to me",
+    "what is your opinion of me",
+    "am i doing a good job",
+    "are you scared of me",
+    "do i make you nervous",
+    "what do you think of detectives",
+    "do you think i will solve this",
+    "do you think i can find the thief"
+   ]
+  },
+  {
+   "id": "anger",
+   "q": [
+    "do you get angry",
+    "what makes you mad",
+    "what irritates you",
+    "are you cross with me",
+    "do you lose your temper",
+    "what upsets you",
+    "are you upset",
+    "are you angry with me"
+   ]
+  },
+  {
+   "id": "day",
+   "q": [
+    "how has your day been",
+    "what did you do all day",
+    "tell me about your day",
+    "what is a normal day like for you",
+    "when do you start work in the morning",
+    "was it a busy day",
+    "what do you do every morning",
+    "how do you spend your mornings",
+    "what did you do earlier today"
    ]
   }
  ],
