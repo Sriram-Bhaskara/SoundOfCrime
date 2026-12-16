@@ -361,6 +361,15 @@ body.nocap #caption .ctext { visibility: hidden; }
 .tcard b { color: var(--brass); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
 .tcard ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
 .tcard li.flag { color: #FDA4AF; }
+.recall .rbar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.recall .rcount { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.recall ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 52vh; overflow-y: auto; }
+.rline { width: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: var(--text); padding: 12px 14px; cursor: pointer; font: 400 15px/1.45 var(--font-ui); }
+.rline:hover, .rline:focus-visible { border-color: var(--accent); outline: none; background: rgba(249, 115, 22, 0.08); }
+.rline .kbd { grid-row: span 2; align-self: start; }
+.rline .rwho { color: var(--brass); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.rline .rwho i { color: var(--muted); font-style: normal; text-transform: none; letter-spacing: 0; }
+.rline mark { background: rgba(253, 186, 33, 0.28); color: inherit; border-radius: 4px; padding: 0 2px; }
 .subtabs { display: flex; gap: 8px; }
 .blist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .blist li { border-radius: 16px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 15.5px; line-height: 1.45; }
@@ -792,7 +801,7 @@ body.walking input, body.walking textarea { -webkit-user-select: text; user-sele
 <div class="overlay" id="ov-coach"><div class="coach card-glass" role="dialog" aria-modal="true" aria-labelledby="coachTitle"><div class="cstep" id="coachStep"></div><div class="cico" id="coachIco"></div><h3 id="coachTitle"></h3><p id="coachText"></p><div class="ckeys" id="coachKeys"></div><div class="cdots" id="coachDots"></div><div style="display:flex;gap:10px"><button class="btn sm ghost" id="coachSkip">Skip tour</button><button class="btn primary" id="coachNext">Next <span class="kbd">Enter</span></button></div></div></div>
 <div class="overlay" id="ov-map"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-map"/></svg><h2>Rooms of the mansion</h2><div class="spacer"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="grid-cards" id="mapGrid"></div></div></div>
 <div class="overlay" id="ov-suspects"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-users"/></svg><h2>Question someone</h2><div class="spacer"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="grid-cards" id="suspGrid"></div></div></div>
-<div class="overlay" id="ov-notebook"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-book"/></svg><h2>Detective's notebook</h2><div class="spacer"></div><div class="subtabs"><button class="btn sm" id="nbClues">Clues</button><button class="btn sm ghost" id="nbTest">Testimony</button></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="nbBody"></div></div></div>
+<div class="overlay" id="ov-notebook"><div class="panel card-glass"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-book"/></svg><h2>Detective's notebook</h2><div class="spacer"></div><div class="subtabs"><button class="btn sm" id="nbClues">Clues</button><button class="btn sm ghost" id="nbTest">Testimony</button><button class="btn sm ghost" id="nbRecall">Recall <span class="kbd">L</span></button></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="nbBody"></div></div></div>
 <div class="overlay" id="ov-board"><div class="panel card-glass" role="dialog" aria-modal="true" aria-labelledby="boardTitle"><div class="panel-head"><svg class="i" style="font-size:28px;color:var(--marigold)"><use href="#i-search"/></svg><h2 id="boardTitle">Case board</h2><div class="spacer"></div><div class="subtabs" id="boardTabs" role="tablist"></div><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="boardBody" aria-live="polite"></div></div></div>
 <div class="overlay" id="ov-talk"><div class="talk card-glass" id="talkBox">
   <div class="talk-left" id="talkLeft"></div>
@@ -1823,7 +1832,11 @@ function openSuspects() {
 let nbTab = 'clues';
 function openNotebook(tab) {
   nbTab = tab || nbTab;
-  $('#nbClues').classList.toggle('ghost', nbTab !== 'clues'); $('#nbTest').classList.toggle('ghost', nbTab !== 'test');
+  $('#nbClues').classList.toggle('ghost', nbTab !== 'clues'); $('#nbTest').classList.toggle('ghost', nbTab !== 'test'); $('#nbRecall').classList.toggle('ghost', nbTab !== 'recall');
+  if (nbTab === 'recall') {
+    if (!$('#ov-notebook').classList.contains('open')) openOverlay('notebook');
+    return openRecall();
+  }
   if (nbTab === 'clues') {
     $('#nbBody').innerHTML = `<div class="cork"><div class="board">${Object.entries(CASE.clues).map(([id, c], i) => S.save.found.includes(id)
       ? `<div class="clue" style="--i:${i};--rot:${((i * 37) % 7) - 3}deg"><div class="cid">CLUE ${id.slice(1)} · ${esc(CASE.rooms.find(r => r.id === c.room).name)}</div><h4>${esc(c.name)}</h4><p>${esc(c.text)}</p></div>`
@@ -1843,6 +1856,71 @@ function openNotebook(tab) {
 }
 $('#nbClues').onclick = () => openNotebook('clues');
 $('#nbTest').onclick = () => openNotebook('test');
+$('#nbRecall').onclick = () => openNotebook('recall');
+
+const RC = { hits: [], q: '' };
+function recallLines() {
+  const out = [], seen = new Set(), people = TALKERS();
+  const add = (who, about, text) => { if (!text || seen.has(who + text)) return; seen.add(who + text); out.push({ who, about, text, toks: new Set(SOCMatch.ctoks(nameFor(who) + ' ' + about + ' ' + text)), low: (nameFor(who) + ' ' + about + ' ' + text).toLowerCase() }); };
+  for (const k of S.save.ev || []) {
+    const [t, a, b, c] = k.split(':');
+    if (t === 'c' && CASE.clues[a]) add('narrator', 'Clue: ' + CASE.clues[a].name, CASE.clues[a].text);
+    else if (t === 'o') { const o = (CASE.overheard || []).find(x => x.id === a); if (o) o.lines.forEach(([w, l]) => add(w, 'Overheard: ' + o.label, l)); }
+    else {
+      const s = people.find(x => x.id === a);
+      if (!s) continue;
+      if (t === 'i' || t === 'a') { const it = s.intents.find(x => x.id === b); const ln = it && (t === 'a' ? (it.alt || [])[+c] : it); if (ln) add(s.id, it.label, ln.a); }
+      else if (t === 'p' && s.present && s.present[b] && CASE.clues[b]) { const r = s.present[b]; add(s.id, 'Shown: ' + CASE.clues[b].name, typeof r === 'string' ? r : r.a); }
+    }
+  }
+  return out;
+}
+function recallFind(q) {
+  const all = recallLines(), qt = SOCMatch.ctoks(q), raw = q.trim().toLowerCase();
+  if (!raw) return all;
+  const every = all.filter(l => qt.length ? qt.every(t => l.toks.has(t)) : l.low.includes(raw));
+  if (every.length) return every;
+  const words = raw.split(/\s+/).filter(w => w.length > 2);
+  return all.map(l => [l, qt.filter(t => l.toks.has(t)).length + words.filter(w => l.low.includes(w)).length]).filter(x => x[1]).sort((x, y) => y[1] - x[1]).map(x => x[0]);
+}
+function openRecall() {
+  $('#nbBody').innerHTML = `<div class="recall"><div class="rbar"><input class="qinput" id="rcq" type="search" autocomplete="off" placeholder="Search everything you have heard: a name, a place, a thing…" aria-label="Search everything you have heard"><button class="btn" id="rcgo">Search</button></div><p class="rcount" id="rcount" aria-live="polite"></p><ol id="rclist"></ol></div>`;
+  const inp = $('#rcq');
+  inp.value = RC.q;
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); recallSearch(inp.value, true); } if (e.key === 'Escape') { e.preventDefault(); inp.blur(); } });
+  $('#rcgo').onclick = () => recallSearch(inp.value, true);
+  const n = recallLines().length;
+  recallSearch(RC.q, false);
+  say('narrator', n ? `Recall. ${n} thing${n > 1 ? 's' : ''} you have heard. Type a word and press Enter to search, or press a number to hear a line again.` : 'Recall is empty. Find clues and question people, and everything they say is kept here.', { noCaption: true });
+  setTimeout(() => inp.focus(), 50);
+}
+function recallSearch(q, speak) {
+  RC.q = q.trim(); RC.hits = recallFind(RC.q);
+  const words = RC.q.toLowerCase().split(/\s+/).filter(w => w.length > 2).map(w => w.replace(/[^a-z0-9]/g, '')).filter(Boolean);
+  const mark = t => { let h = esc(t); words.forEach(w => (h = h.replace(new RegExp('\\b(' + w + '\\w*)', 'gi'), '<mark>$1</mark>'))); return h; };
+  $('#rclist').innerHTML = RC.hits.map((l, i) => `<li><button class="rline" data-i="${i}">${i < 9 ? `<span class="kbd">${i + 1}</span>` : '<span></span>'}<span class="rwho">${esc(nameFor(l.who))} <i>· ${esc(l.about)}</i></span><span>${mark(l.text)}</span></button></li>`).join('');
+  $$('#rclist .rline').forEach(b => (b.onclick = () => recallPlay(+b.dataset.i)));
+  const total = recallLines().length;
+  const head = !RC.q ? `${total} line${total === 1 ? '' : 's'} heard so far.` : RC.hits.length ? `${RC.hits.length} line${RC.hits.length === 1 ? '' : 's'} about “${RC.q}”.` : `Nothing you have heard mentions “${RC.q}”.`;
+  $('#rcount').textContent = head;
+  if (!speak) return;
+  $('#rcq').blur();
+  const list = RC.hits.slice(0, 9).map((l, i) => `${i + 1}, ${nameFor(l.who)}, ${l.about.replace(/[.?!]+$/, '')}`).join('. ');
+  say('narrator', head + (list ? ' ' + list + '. Press a number to hear it, or S to search again.' : ' Press S to search again.'), { noCaption: true });
+}
+function recallPlay(i) {
+  const l = RC.hits[i];
+  if (!l) return;
+  S.save.stats.recall = (S.save.stats.recall || 0) + 1; persist();
+  say(l.who, l.text, { noCaption: true });
+}
+function recallKey(e) {
+  if (nbTab !== 'recall' || !$('#rclist')) return false;
+  const k = e.key, num = /^[1-9]$/.test(k) ? +k : 0;
+  if (num) { e.preventDefault(); recallPlay(num - 1); return true; }
+  if (k === 's' || k === 'S' || k === '/') { e.preventDefault(); $('#rcq').focus(); $('#rcq').select(); return true; }
+  return false;
+}
 
 function answerFor(s, it) {
   if (it.alt) for (const alt of it.alt) if (alt.if.some(hasFlag)) return alt;
@@ -2270,12 +2348,14 @@ window.addEventListener('keydown', e => {
     else if (k === 's' || k === 'S' || k === 't' || k === 'T') openSuspects();
     else if (k === 'n' || k === 'N') openNotebook('clues');
     else if (k === 'o' || k === 'O') replayOverheard();
+    else if (k === 'l' || k === 'L') openNotebook('recall');
     else if (k === 'b' || k === 'B') openBoard();
     else if (k === 'h' || k === 'H') hint();
     else if (k === 'a' || k === 'A' || k === 'x' || k === 'X') openAccuse();
     return;
   }
   if (S.ctx === 'board' && boardKey(e)) return;
+  if (S.ctx === 'notebook' && recallKey(e)) return;
   if (S.ctx === 'map' && num && CASE.rooms[num - 1]) { closeOverlays(); enterRoom(CASE.rooms[num - 1].id); return; }
   if (S.ctx === 'suspects' && num && TALKERS()[num - 1]) return openTalk(TALKERS()[num - 1].id);
   if (S.ctx === 'accuse') {
