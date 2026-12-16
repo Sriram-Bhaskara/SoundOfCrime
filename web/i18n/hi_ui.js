@@ -525,6 +525,7 @@ SOCI18n.pats([
 ["Show (.+) the evidence: (.+?)\\.", "$1 को सबूत दिखाइए: $2।"],
 ["Did you mean: (.+)", "क्या आपका मतलब था: $1"],
 ["Nothing you have heard mentions \"(.+)\"\\.", "आपने जो सुना है, उसमें \"$1\" का ज़िक्र नहीं है।"],
+["1 line about \"(.+)\"\\.", "\"$1\" के बारे में 1 पंक्ति।"],
 ["(\\d+) lines? about \"(.+)\"\\.", "\"$2\" के बारे में $1 पंक्तियाँ।"],
 ["(\\d+) things you have heard\\.", "आपने $1 बातें सुनी हैं।"],
 ["(\\d+) lines heard so far\\.", "अब तक $1 पंक्तियाँ सुनीं।"],
@@ -626,4 +627,32 @@ SOCI18n.fix([
 ["आँगन का मंच में", "आँगन के मंच पर"],
 ["छत में", "छत पर"],
 ["रात (\\d+:\\d\\d) बजे", "रात $1 बजे"]
+]);
+SOCI18n.add({
+"Press T and pick a suspect.": "T दबाइए और एक संदिग्ध चुनिए।",
+"You overheard something useful.": "आपने कुछ काम की बात सुनी।",
+"It is on your case board now, and you can use it as evidence.": "यह अब आपके केस बोर्ड पर है, और आप इसे सबूत की तरह इस्तेमाल कर सकते हैं।",
+"Press O to hear it again.": "इसे फिर से सुनने के लिए O दबाइए।",
+"You have not overheard anything yet.": "आपने अभी तक कुछ नहीं सुना है।",
+"Keep searching, and keep your ears open.": "खोजते रहिए, और कान खुले रखिए।",
+"Nothing close enough.": "पास में कुछ नहीं है।",
+"Walk up to something, or click it.": "किसी चीज़ के पास जाइए, या उस पर क्लिक कीजिए।",
+"Perfect case.": "बेदाग़ केस।",
+"the clues move, and the thief may be someone else.": "सुराग बदल जाते हैं, और चोर कोई और हो सकता है।",
+"While questioning, press E and show a clue that breaks their story.": "पूछताछ के दौरान E दबाइए और ऐसा सुराग दिखाइए जो उनकी कहानी तोड़ दे।",
+"Too much noise": "बहुत ज़्यादा शोर",
+"Pick only the evidence that proves it.": "सिर्फ़ वही सबूत चुनिए जो इसे साबित करे।",
+"On a hard case, the proof must be tight.": "कठिन केस में सबूत कसा हुआ होना चाहिए।",
+"Choose again.": "फिर से चुनिए।",
+"In hard mode, each hint costs a star at the end.": "कठिन मोड में हर संकेत के लिए आख़िर में एक सितारा कटता है।",
+"Press H again if you still want one.": "अगर फिर भी संकेत चाहिए तो H फिर से दबाइए।",
+"Hard mode opens after you solve your first case.": "पहला केस सुलझाने के बाद कठिन मोड खुलता है।",
+"terrace stairs": "छत की सीढ़ियों"
+});
+SOCI18n.pats([
+["Case (\\d+)\\.", "केस $1।"],
+["You hear voices from the (.+?)\\.", "आपको $1 से आवाज़ें सुनाई देती हैं।"],
+["You remember the voices behind the (.+?)\\.", "आपको $1 के पीछे की आवाज़ें याद आती हैं।"],
+["You remember the voices from the (.+?)\\.", "आपको $1 से आई आवाज़ें याद आती हैं।"],
+["Detective, you have shown me (\\d+) things, but only (\\d+) of them prove anything\\.", "डिटेक्टिव, आपने मुझे $1 चीज़ें दिखाईं, पर उनमें से सिर्फ़ $2 कुछ साबित करती हैं।"]
 ]);

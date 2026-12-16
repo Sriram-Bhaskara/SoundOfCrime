@@ -22,7 +22,7 @@
 
 <a href="https://sound-of-the-crime.vercel.app"><img src="https://img.shields.io/badge/▶_Play_the_web_demo-sound--of--the--crime.vercel.app-f97316?style=for-the-badge" alt="Play the web demo"></a>
 
-[Demo video](#-demo-video) · [Why it exists](#-why-this-game-exists) · [How to run](#-how-to-run) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
+[Try it in 3 minutes](#-try-it-in-3-minutes) · [Demo video](#-demo-video) · [Why it exists](#-why-this-game-exists) · [How to run](#-how-to-run) · [How to play](#-how-to-play) · [The cases](#-three-cases) · [Screenshots](#-screenshots) · [On-device AI](#-on-device-ai-intel-openvino-genai) · [Accessibility](#-accessibility)
 
 </div>
 
@@ -38,12 +38,26 @@ You explore four rooms through **3D sound**, collect **eight clues**, interrogat
 - **Also built for players who cannot hear.** Every line is captioned, and every sound shows a visual pulse on the sound radar.
 - **Ask anything.** Hold <kbd>Space</kbd> and ask a question in your own words. Whisper and BGE on Intel OpenVINO run on your own PC and pick the right answer.
 - **Suspects stay in character.** Ask about their family, food, faith, health, travels, regrets or plans, and they answer as themselves (48 personal topics each, every answer pre-written). Personal questions are matched as carefully as case questions: across three sets of 445 test wordings, every one reaches the right answer for all nine suspects, with the AI and without it.
-- **Play in Hindi.** Press <kbd>L</kbd> on the title screen and every menu, story line, answer, caption and narrated sentence is in Hindi.
+- **Play in Hindi.** Press <kbd>L</kbd> on the title screen and every menu, story line, answer, caption and narrated sentence is in Hindi. You can type your questions in Hindi too.
 - **Recall what you heard.** Search everything you have heard by a word (a name, a place, a thing) and hear any line again in that person's voice, so nobody has to remember every answer.
+- **Worth replaying.** Every case has three possible thieves, so there are nine to catch. A casebook tracks who you have caught and 11 badges, Hard mode tightens the rules (still no timers), and mid-case you may overhear a whispered conversation that becomes evidence.
 
 <div align="center">
 <img src="docs/screenshots/veena-music.png" alt="The Music Room in The Missing Veena: a 3D haveli room with a grandfather clock, an empty veena stand and a rattling window, with the goal panel and narrator caption" width="90%">
 </div>
+
+## ⚡ Try it in 3 minutes
+
+No install: open **https://sound-of-the-crime.vercel.app** in Chrome or Edge, with headphones if you have them.
+
+1. Press <kbd>Enter</kbd> through the title and pick a detective. Choose **Case 3, The Dasara Sword**.
+2. Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or click an object. Press <kbd>Enter</kbd> next to it and follow the chime to find a clue.
+3. Press <kbd>T</kbd>, pick **Manoj Pillai** and type *where were you at ten*. Then press <kbd>E</kbd> and show him a clue.
+4. Press <kbd>N</kbd> then <kbd>L</kbd> for **Recall**, and search *sword*.
+5. Press <kbd>B</kbd> for the case board, then <kbd>X</kbd> to accuse with your evidence.
+6. Reload the page and press <kbd>L</kbd> on the title screen to play **in Hindi**. Ask Manoj *दस बजे आप कहाँ थे*.
+
+To feel the accessibility, close your eyes for a room: the narrator and 3D sound carry everything. Voice questions need the full offline version below, because they run on OpenVINO on your PC.
 
 ## 🎬 Demo video
 
@@ -111,7 +125,7 @@ Pick a detective, then open a case file. Each case has its own story, three susp
 
 | Criterion | How Sound of the Crime meets it |
 |---|---|
-| **Creativity and gameplay innovation** (3) | A detective game played **by ear**. You find clues by turning toward 3D sounds, and you question suspects **out loud** in your own words. Three cases, each with its own dressed haveli, lie to catch and culprit |
+| **Creativity and gameplay innovation** (3) | A detective game played **by ear**. You find clues by turning toward 3D sounds, and you question suspects **out loud** in your own words. Three cases with three possible thieves each (nine mysteries), overheard conversations that become evidence, a casebook with badges and a Hard mode |
 | **Real-world relevance and impact** (2) | Most mystery and adventure games are unplayable for blind players. This one can be finished with the eyes closed, and also with the sound off (captions and sound radar). It is set in Mysuru, with Indian festivals and characters, and the whole game can be played in Hindi |
 | **Meaningful Intel technology integration** (3) | **OpenVINO™ GenAI** runs Whisper (speech → text) and BGE embeddings (question understanding) **on the device**, with live CPU / GPU / NPU switching and a built-in benchmark. It works offline, and no voice data leaves the PC. Without this AI, voice interrogation for blind players wouldn't work |
 | **Technical execution and measurable demonstration** (2) | Live latency in the AI panel, a benchmark saved to `results/`, and stats for each case (clues, voice vs typed questions, hints, wrong accusations, time, stars). Fallbacks mean the game can always be finished |
@@ -156,7 +170,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Walking view | <kbd>V</kbd> | Switch between seeing your detective (third person) and looking through their eyes (first person). The choice is remembered. Settings has **Simple view** for slow computers: first person only, no character |
 | Guided mode | <kbd>G</kbd> | For screen readers: the arrow keys jump between the sounds in the room and Enter steps up to one. <kbd>G</kbd> again to walk |
 | Overheard | <kbd>O</kbd> | After a few clues, you may overhear two people whispering behind a door. What you hear becomes evidence on your case board. <kbd>O</kbd> plays it again |
-| Recall | <kbd>L</kbd> | Everything you have heard, kept in order: clues, every answer, what suspects said when shown evidence, and overheard whispers. Type a word (a name, a place, a thing) and press Enter; the narrator reads how many lines match and who said them. Press a number to hear a line again in that person's voice, or <kbd>S</kbd> to search again. In the full version you can also hold <kbd>Space</kbd> and say the word. Words with the same meaning match, so *mobile* finds what Vikram said about his phone. It is also a tab in the notebook |
+| Recall | <kbd>L</kbd> | Everything you have heard, kept in order: clues, every answer, what suspects said when shown evidence, and overheard whispers. Type a word (a name, a place, a thing) and press Enter; the narrator reads how many lines match and who said them. Press a number to hear a line again in that person's voice, or <kbd>S</kbd> to search again. Hindi words work too, in any form (*बगीचा* finds *बगीचे*). In the full version you can also hold <kbd>Space</kbd> and say the word. Words with the same meaning match, so *mobile* finds what Vikram said about his phone. It is also a tab in the notebook, and <kbd>L</kbd> inside the notebook jumps to it |
 | Casebook | <kbd>C</kbd> on the case screen | Each case has 3 possible thieves, so there are 9 to catch. The casebook shows who you have caught, your stars, and 11 badges (No help needed, Lie catcher, Sharp ears, Eavesdropper, Hard-boiled, Grand master and more). A replay prefers a thief you have not caught yet |
 | Hard mode | <kbd>D</kbd> on the case screen | Opens after your first solved case. The chime says only near or far (no left or right), each hint costs a star, and an accusation padded with extra evidence is turned down. Still no timers and no game over |
 | Case board | <kbd>1</kbd>–<kbd>4</kbd> | People (who is ruled out, who lied), Facts, Timeline, Notes. Read aloud as a list |
@@ -164,7 +178,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Interrogation | type, or <kbd>1</kbd>–<kbd>8</kbd> | Type a question, or pick a listed one |
 | Interrogation | <kbd>E</kbd> then a number | Show a clue to the suspect |
 | Case Files | <kbd>1</kbd>–<kbd>3</kbd>, <kbd>Enter</kbd> | Pick a case and open it |
-| Language | <kbd>L</kbd> on the title screen, or Settings → Language | Play in Hindi (हिन्दी) or English. In Hindi, every menu, story line, answer, caption and narrated sentence is in Hindi and read by the computer's Hindi voice. In the full version, Hindi questions spoken out loud are translated to English by Whisper on the PC before matching (not yet tested with many speakers); typed questions stay in English |
+| Language | <kbd>L</kbd> on the title screen, or Settings → Language | Play in Hindi (हिन्दी) or English. In Hindi, every menu, story line, answer, caption and narrated sentence is in Hindi and read by the computer's Hindi voice. Questions can be typed in Hindi (*दस बजे आप कहाँ थे*) or English; Hindi ones are matched against the Hindi wording of each question, on the web demo too. In the full version, Hindi questions spoken out loud are translated to English by Whisper on the PC before matching (not yet tested with many speakers) |
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
 
@@ -190,6 +204,9 @@ To accuse, you pick the suspect and then **all the evidence that proves it**: cl
 
 - **A different thief every replay.** Each case has three complete mysteries, one for each suspect as the thief. The clues, the lies, the evidence reactions, the hints and the ending are all rewritten for each one. Your first playthrough uses the original thief. Every replay picks a different thief from your last game, so you can't solve it from memory. The variants live in `web/variants_<case>.json` as changes on top of each case file.
 - **The clues move.** Your first playthrough of a case uses the designed layout. Every replay of a solved case shuffles where each sound sits (left, straight ahead or right) in all four rooms. The 3D props, the 3D sound and the narration all follow the new layout, so you have to listen again instead of replaying from memory.
+- **Catch all nine.** The casebook (<kbd>C</kbd>) shows every thief as a silhouette until you catch them, plus 11 badges for how you played: no hints, no wrong accusations, every lie caught, every clue with few empty searches, three voice questions, Hard mode and more. A replay prefers a thief you have not caught yet.
+- **Hard mode** (<kbd>D</kbd>, after your first solved case). The search chime tells you near or far but not left or right, each hint costs a star, and an accusation padded with extra evidence is turned down: show only what proves it. Hard stars are kept separately. There are still no timers and no game over.
+- **Overheard conversations.** After a few clues, two people may talk behind a door or a curtain without knowing you are there. Each of the nine versions has its own scene, and what you hear becomes evidence on your board (and a new way to prove the case). Press <kbd>O</kbd> to hear it again.
 - **Earn all three stars.** At the end you get a rank (Rookie, Sharp or Master Detective). The game tells you exactly what earns the next star: no wrong accusations, 3 hints or fewer, and at least 6 of 8 clues. There are no timers. Your best rank for each case is shown on the case list.
 
 ## 🧠 On-device AI (Intel® OpenVINO™ GenAI)
@@ -208,7 +225,7 @@ flowchart LR
 - **Speech recognition:** `OpenVINO/whisper-base-fp16-ov` through `openvino_genai.WhisperPipeline`.
 - **Question understanding:** `OpenVINO/bge-base-en-v1.5-fp16-ov` through `openvino_genai.TextEmbeddingPipeline`. The player can word a question any way. Cosine similarity matches it to the closest question in that suspect's list, and a confidence threshold decides whether to answer.
 - **Why the answers are pre-written:** the AI only decides *which* answer fits. A suspect can never invent a clue or contradict the mystery, so every case stays fair and the demo never breaks.
-- **Fallbacks:** if the models are missing or still loading, typed questions use a built-in matcher. It groups words with the same meaning (for example *mobile* and *texting* both mean *phone*), gives rare words more weight, and favours case questions over small talk. It also expands contractions and chat-speak ("how old r u"), ignores polite padding ("if you don't mind me asking"), tolerates small typos and reads common phrases by meaning ("see you" is goodbye, "what should I call you" asks a name). In our tests (`node tools/test_matcher.mjs`) it matched 118 of 118 reworded questions, gave no answer to 40 off-topic ones, and still matched all 466 built-in phrasings. `node tools/test_personal.mjs` and `tools/test_personal_ai.py` check personal questions on both matchers. Every question is also a numbered button. The game can always be finished.
+- **Fallbacks:** if the models are missing or still loading, typed questions use a built-in matcher (Hindi typed questions always use a Hindi version of it, matched against the translated question list). It groups words with the same meaning (for example *mobile* and *texting* both mean *phone*), gives rare words more weight, and favours case questions over small talk. It also expands contractions and chat-speak ("how old r u"), ignores polite padding ("if you don't mind me asking"), tolerates small typos and reads common phrases by meaning ("see you" is goodbye, "what should I call you" asks a name). In our tests (`node tools/test_matcher.mjs`) it matched 118 of 118 reworded questions, gave no answer to 40 off-topic ones, and still matched all 466 built-in phrasings. `node tools/test_personal.mjs` and `tools/test_personal_ai.py` check personal questions on both matchers. Every question is also a numbered button. The game can always be finished.
 - **AI panel** (top right): device picker, model names, live latency of the last transcription and match, and a benchmark across every OpenVINO device. Results are saved to `results/`.
 
 ### Intel CPU, GPU and NPU
@@ -243,7 +260,10 @@ The end screen and the saved stats record, for each case:
 - hints used
 - wrong accusations
 - case time
-- a 1–3 star rank
+- a 1–3 star rank (and Hard-mode stars kept separately)
+- lines replayed from Recall and empty searches
+
+Across cases, the casebook records which of the nine thieves you have caught and which of the 11 badges you have earned.
 
 ## 🏗️ How it fits together
 
@@ -277,7 +297,7 @@ SoundOfCrime/
 ├── download_models.py     Downloads the two pre-converted OpenVINO models from Hugging Face
 ├── setup.bat / start.bat  One-click setup and launch
 ├── requirements.txt
-├── docs/                  README banner and screenshots
+├── docs/                  README banner, screenshots, demo videos and design notes (DECISIONS.md)
 └── web/
     ├── index.html         The whole game: UI, procedural 3D audio, narration, portraits
     ├── engine.js          Evidence engine: facts, alibis, descriptions, caught lies, proof verdicts
@@ -290,6 +310,8 @@ SoundOfCrime/
     ├── case.json          Case 1: rooms, sounds, clues, suspects, answers, 37 small-talk topics, solution
     ├── case_necklace.json Case 2 (same format; reuses case 1's detectives and small talk)
     ├── case_sword.json    Case 3
+    ├── variants_*.json    The other two thieves of each case, as changes on top of the case file
+    ├── board.js           Case board, timeline and the accusation screen
     └── vendor/three/      three.js r187 (MIT licence), so the game runs fully offline
 tools/
 ├── validate_cases.mjs     Proves every case and every possible thief can be solved

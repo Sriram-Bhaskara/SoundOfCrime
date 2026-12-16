@@ -30,8 +30,9 @@ function one(k, deep) {
   if (!k) return k;
   const hit = look(k);
   if (hit != null) return hit;
-  if (DEV.test(k) || !/[A-Za-z]{2}/.test(k)) return k;
+  if (!/[A-Za-z]{2}/.test(k)) return k;
   for (const [re, out] of P) { const m = k.match(re); if (m) return FIX.reduce((t, [a, b]) => t.replace(a, b), out.replace(/\$(\d)/g, (_, i) => (m[+i] == null ? '' : tr(m[+i], deep + 1)))); }
+  if (DEV.test(k)) return k;
   const pre = k.match(/^([^:]{1,48}): (.+)$/);
   if (pre && look(pre[1]) != null) return look(pre[1]) + ': ' + tr(pre[2], deep + 1);
   if (deep < 4 && /, | and | or /.test(k)) {
@@ -78,5 +79,5 @@ function start(doc) {
 function setLang(l) { try { root.localStorage.setItem('soc_lang', l); } catch (e) {} }
 const I = { get lang() { return lang; }, force: l => (lang = l), add, pats, fix, tr, start, setLang, misses: () => [...MISS.entries()].sort((a, b) => b[1] - a[1]), size: () => D.size, has: k => look(clean(k)) != null };
 if (typeof module !== 'undefined' && module.exports) module.exports = I; else root.SOCI18n = I;
-if (lang === 'hi' && root.document && root.document.readyState === 'loading') ['hi_ui.js', 'hi_veena.js', 'hi_necklace.js', 'hi_sword.js'].forEach(f => root.document.write(`<script src="i18n/${f}?v=20261218b"><\/script>`));
+if (lang === 'hi' && root.document && root.document.readyState === 'loading') ['hi_ui.js', 'hi_veena.js', 'hi_necklace.js', 'hi_sword.js'].forEach(f => root.document.write(`<script src="i18n/${f}?v=20261219a"><\/script>`));
 })(typeof self !== 'undefined' ? self : this);
