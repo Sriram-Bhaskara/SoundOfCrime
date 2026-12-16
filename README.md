@@ -38,6 +38,8 @@ You explore four rooms through **3D sound**, collect **eight clues**, interrogat
 - **Also built for players who cannot hear.** Every line is captioned, and every sound shows a visual pulse on the sound radar.
 - **Ask anything.** Hold <kbd>Space</kbd> and ask a question in your own words. Whisper and BGE on Intel OpenVINO run on your own PC and pick the right answer.
 - **Suspects stay in character.** Ask about their family, food, faith, health, travels, regrets or plans, and they answer as themselves (48 personal topics each, every answer pre-written). Personal questions are matched as carefully as case questions: across three sets of 445 test wordings, every one reaches the right answer for all nine suspects, with the AI and without it.
+- **Play in Hindi.** Press <kbd>L</kbd> on the title screen and every menu, story line, answer, caption and narrated sentence is in Hindi.
+- **Recall what you heard.** Search everything you have heard by a word (a name, a place, a thing) and hear any line again in that person's voice, so nobody has to remember every answer.
 
 <div align="center">
 <img src="docs/screenshots/veena-music.png" alt="The Music Room in The Missing Veena: a 3D haveli room with a grandfather clock, an empty veena stand and a rattling window, with the goal panel and narrator caption" width="90%">
@@ -110,7 +112,7 @@ Pick a detective, then open a case file. Each case has its own story, three susp
 | Criterion | How Sound of the Crime meets it |
 |---|---|
 | **Creativity and gameplay innovation** (3) | A detective game played **by ear**. You find clues by turning toward 3D sounds, and you question suspects **out loud** in your own words. Three cases, each with its own dressed haveli, lie to catch and culprit |
-| **Real-world relevance and impact** (2) | Most mystery and adventure games are unplayable for blind players. This one can be finished with the eyes closed, and also with the sound off (captions and sound radar). It is set in Mysuru, with Indian festivals and characters |
+| **Real-world relevance and impact** (2) | Most mystery and adventure games are unplayable for blind players. This one can be finished with the eyes closed, and also with the sound off (captions and sound radar). It is set in Mysuru, with Indian festivals and characters, and the whole game can be played in Hindi |
 | **Meaningful Intel technology integration** (3) | **OpenVINO™ GenAI** runs Whisper (speech → text) and BGE embeddings (question understanding) **on the device**, with live CPU / GPU / NPU switching and a built-in benchmark. It works offline, and no voice data leaves the PC. Without this AI, voice interrogation for blind players wouldn't work |
 | **Technical execution and measurable demonstration** (2) | Live latency in the AI panel, a benchmark saved to `results/`, and stats for each case (clues, voice vs typed questions, hints, wrong accusations, time, stars). Fallbacks mean the game can always be finished |
 
@@ -162,7 +164,7 @@ The live demo redeploys automatically from `main` on every push. To host your ow
 | Interrogation | type, or <kbd>1</kbd>–<kbd>8</kbd> | Type a question, or pick a listed one |
 | Interrogation | <kbd>E</kbd> then a number | Show a clue to the suspect |
 | Case Files | <kbd>1</kbd>–<kbd>3</kbd>, <kbd>Enter</kbd> | Pick a case and open it |
-| Language | <kbd>L</kbd> on the title screen, or Settings → Language | Play in Hindi (हिन्दी) or English. In Hindi, every menu, story line, answer, caption and narrated sentence is in Hindi and read by the computer's Hindi voice. Hindi questions spoken out loud are understood too (Whisper translates them on the PC); typed questions stay in English |
+| Language | <kbd>L</kbd> on the title screen, or Settings → Language | Play in Hindi (हिन्दी) or English. In Hindi, every menu, story line, answer, caption and narrated sentence is in Hindi and read by the computer's Hindi voice. In the full version, Hindi questions spoken out loud are translated to English by Whisper on the PC before matching (not yet tested with many speakers); typed questions stay in English |
 
 The narrator reads every room, menu and choice aloud with its number, so a blind player never needs the screen.
 
