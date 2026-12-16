@@ -80,9 +80,13 @@ function canon(w) {
   if (st !== w && st.length > 3 && st[st.length - 1] === st[st.length - 2] && !/[aeiou]/.test(st[st.length - 1])) st = st.slice(0, -1);
   return SYN[st] || st;
 }
-function norm(t) {
+function chat(t) {
   return String(t).toLowerCase().replace(/[‘’`]/g, "'")
     .replace(/\br u\b/g, 'are you').replace(/\bu\b/g, 'you').replace(/\bur\b/g, 'your')
+    .replace(/\b(tonite|2nite|tonyt)\b/g, 'tonight').replace(/\b(wat|wht|wut|wot)\b/g, 'what').replace(/\b(whr|whre|wher|were abouts)\b/g, 'where').replace(/\bwen\b/g, 'when').replace(/\babt\b/g, 'about').replace(/\b(pls|plz|plez)\b/g, 'please').replace(/\b(thx|thnx|thnks|tq|ty)\b/g, 'thanks').replace(/\b(coz|cuz|bcoz|bcz)\b/g, 'because').replace(/\bgud\b/g, 'good').replace(/\bluv\b/g, 'love').replace(/\bwud\b/g, 'would').replace(/\b(cud|cld)\b/g, 'could').replace(/\b(hw)\b/g, 'how').replace(/\b(knw|kno)\b/g, 'know').replace(/\b(yr|yur|yor)\b/g, 'your');
+}
+function norm(t) {
+  return chat(t)
     .replace(/\b(children|kids|sons?|daughters?)'?s? names?\b/g, 'kid')
     .replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'can not').replace(/n't\b/g, ' not')
     .replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would')
@@ -108,6 +112,7 @@ function norm(t) {
     .replace(/\b(not|off) (working|at work|busy)\b|\boff work\b|\bdays? off\b/g, 'free')
     .replace(/\bare you an? (parent|father|mother|dad|mom|mum)\b/g, 'kid')
     .replace(/\b(have|had) (anything|something) to do with\b/g, 'involved')
+    .replace(/\b(look|looks|looked|looking) like\b/g, ' describe ')
     .replace(/\byou (look|looking|seem|seeming)\b/g, 'you appear')
     .replace(/\b(should|do|can|to|people|they|i|we) call (you|yourself)\b/g, 'name').replace(/\b(are|were) you called\b/g, 'name')
     .replace(/^(see|catch|talk to) you( later| soon| around| tomorrow| again)?\b/, 'bye')
@@ -131,7 +136,8 @@ function norm(t) {
     .replace(/\b(seeing|dating) (anyone|someone|somebody)\b/g, 'partner')
     .replace(/^(was it you|it was you|it is you)\b/, 'guilty')
     .replace(/\b(of|about|trust|like|believe|fear|afraid of|scared of|frightened of) me\b/g, '$1 detective')
-    .replace(/\ba (little|bit)\b/g, '');
+    .replace(/\ba (little|bit)\b/g, '')
+    .replace(/(?<!\b(you|are|is|feel|feeling|all|everything|it|that|be|things|alright))[ ,]+(ok|okay|please|then|now|na|yaar)\s*[?.!]*\s*$/, '');
 }
 const ctoks = t => [...new Set(norm(t).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(w => w && !STOP2.has(w)).map(canon).filter(w => w && !STOP2.has(w)))];
 const QWORDS = new Set(['who', 'what', 'how', 'why', 'when', 'which', 'much', 'many']);
@@ -146,7 +152,21 @@ function buildBank(s, smalltalk) {
   const owners = {};
   entries.forEach(e => e.exact.forEach(k => (owners[k] = (owners[k] || 0) + 1)));
   entries.forEach(e => e.exact.forEach(k => { if (owners[k] > 1) e.exact.delete(k); }));
-  return { entries, idf, vocab: Object.keys(idf) };
+  const rawv = new Set([...STOP2, ...Object.keys(SYN)]);
+  s.intents.forEach(it => [it.label, ...it.q].forEach(p => words(p).forEach(w => rawv.add(w))));
+  (smalltalk || []).forEach(t => t.q.forEach(p => words(p).forEach(w => rawv.add(w))));
+  return { entries, idf, vocab: Object.keys(idf), rawv: [...rawv], rawset: rawv };
+}
+const words = t => String(t).toLowerCase().replace(/[‘’`]/g, "'").split(/[^a-z']+/).filter(Boolean);
+function fixWords(text, bank) {
+  if (!bank.rawset) return text;
+  return String(text).replace(/[A-Za-z]+/g, m => {
+    const w = m.toLowerCase();
+    if (w.length < 3 || bank.rawset.has(w) || bank.idf[canon(w)] || NOSTEM.has(w) || norm(w).trim() !== w) return m;
+    if (w.length <= 4) { let best = null; for (const v of STOP2) if (v[0] === w[0] && Math.abs(v.length - w.length) <= 1 && v.length >= 3 && edits(w, v, 2) === 1) { if (best) return m; best = v; } return best || m; }
+    const v = near(w, bank.rawv);
+    return v && (v.length !== w.length || [...v].sort().join() === [...w].sort().join()) ? v : m;
+  });
 }
 function near(w, vocab) {
   if (w.length < 5) return null;
@@ -172,7 +192,8 @@ function edits(a, b, cap) {
 const UNK = 1.1;
 function match(bank, text) {
   const { entries, idf } = bank;
-  const raw = ctoks(text);
+  const fixed = fixWords(text, bank), raw = ctoks(fixed), nt = norm(fixed);
+  const pf = /\b(you|your|yours|yourself)\b/.test(nt) || !/\b(person|people|they|them|their|he|she|him|his|her|someone|somebody|anyone|anybody|man|woman|men|women|thief|stranger|whoever)\b/.test(nt) ? 0.97 : 0.8;
   const q = [...new Set(raw.map(t => idf[t] ? t : (near(t, bank.vocab || Object.keys(idf)) || t)))], qs = q.join(' ');
   const known = q.filter(t => idf[t]);
   const total = known.reduce((a, t) => a + idf[t], 0) + UNK * (q.length - known.length);
@@ -183,7 +204,7 @@ function match(bank, text) {
     let ph = 0;
     e.ph.forEach((p, i) => { const h = known.filter(t => p.includes(t)).reduce((a, t) => a + idf[t], 0); if (h) ph = Math.max(ph, h / Math.sqrt(total * e.phw[i])); });
     const bag = total ? (0.9 * hit + 0.1 * lb) / total : 0;
-    return [e.id, (0.5 * bag + 0.5 * ph) * (e.id.startsWith('p:') ? 0.97 : 1), hit];
+    return [e.id, (0.5 * bag + 0.5 * ph) * (e.id.startsWith('p:') ? pf : 1), hit];
   }).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
   if (scores[0] && scores[0][0].startsWith('p:') && scores[0][2] !== 9) {
     const pb = entries.find(e => e.id === scores[0][0]).bag;
@@ -194,6 +215,7 @@ function match(bank, text) {
   const ok = top && (top[1] === 1 && top[2] === 9 || (top[1] >= 0.42 && top[2] >= 1.2 && (!rival || top[1] - rival[1] >= 0.03 || top[2] > rival[2])));
   return { intent: ok ? top[0] : null, ranked: scores.map(r => [r[0], r[1] * 0.6 + 0.3]) };
 }
-const M = { SYN, canon, ctoks, buildBank, match };
+function spell(bank, text) { return chat(fixWords(text, bank)).replace(/\s+/g, ' ').trim(); }
+const M = { SYN, canon, ctoks, buildBank, match, spell };
 if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.SOCMatch = M;
 })(typeof self !== 'undefined' ? self : this);

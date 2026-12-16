@@ -1296,7 +1296,7 @@ function go(name, at) {
   sync3D();
 }
 function openOverlay(id) { endSearch(); closeOverlays(true); $('#ov-' + id).classList.add('open'); S.ctx = id; SFX.whoosh(); }
-function closeOverlays(silent) { if (S.ctx === 'talk' || S.ctx === 'accuse') setTension(0); const was = $$('.overlay.open').length; $$('.overlay').forEach(o => o.classList.remove('open')); if (S.ctx === 'talk') stopRec(true); S.ctx = S.screen; $('#evtray').classList.remove('open'); if (was && !silent && S.screen === 'game') { document.activeElement && document.activeElement.blur(); setTimeout(checkOverheard, 300); } }
+function closeOverlays(silent) { if (S.ctx === 'talk' || S.ctx === 'accuse') setTension(0); const was = $$('.overlay.open').length; $$('.overlay').forEach(o => o.classList.remove('open')); if (S.ctx === 'talk' || S.ctx === 'notebook') stopRec(true); S.ctx = S.screen; $('#evtray').classList.remove('open'); if (was && !silent && S.screen === 'game') { document.activeElement && document.activeElement.blur(); setTimeout(checkOverheard, 300); } }
 $$('[data-close]').forEach(b => b.addEventListener('click', () => closeOverlays()));
 $$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOverlays(); }));
 
@@ -1807,6 +1807,7 @@ function renderCoach() {
   $('#coachIco').innerHTML = icon(c.ico); $('#coachTitle').textContent = c.t; $('#coachText').textContent = c.p; $('#coachKeys').innerHTML = c.k;
   $('#coachDots').innerHTML = COACH.map((_, i) => `<span class="${i === coachI ? 'on' : ''}"></span>`).join('');
   $('#coachNext').innerHTML = (coachI === COACH.length - 1 ? 'Start investigating' : 'Next') + ' <span class="kbd">Enter</span>';
+  say('narrator', `How to play, ${coachI + 1} of ${COACH.length}. ${c.t}. ${c.p} ` + (coachI === COACH.length - 1 ? 'Press Enter to start investigating.' : 'Press Enter for the next tip, or Escape to skip.'), { noCaption: true });
 }
 function coachNext() { if (coachI < COACH.length - 1) { coachI++; renderCoach(); SFX.hover(); } else coachDone(); }
 function coachDone() { S.save.tut = 1; persist(); closeOverlays(); }
@@ -1847,6 +1848,8 @@ function openNotebook(tab) {
       const items = asked.map(id => { const it = s.intents.find(x => x.id === id); return it ? `<li class="${contradicted(it) ? 'flag' : ''}">${esc(answerFor(s, it).a)}</li>` : ''; }).join('');
       return `<div class="tcard"><b>${esc(s.name)}</b>${items ? `<ul>${items}</ul>` : '<div class="muted" style="margin-top:6px">Not questioned yet.</div>'}</div>`;
     }).join('')}</div>`;
+    const parts = TALKERS().map(s => { const a = (S.save.asked[s.id] || []).map(id => s.intents.find(x => x.id === id)).filter(Boolean); const f = a.filter(contradicted).length; return a.length ? `${s.name}, ${a.length} answer${a.length > 1 ? 's' : ''}${f ? `, ${f} that ${f > 1 ? 'do' : 'does'} not add up` : ''}` : `${s.name}, not questioned yet`; });
+    say('narrator', `Testimony. ${parts.join('. ')}. Press L for Recall to hear any answer again.`, { noCaption: true });
   }
   if (!$('#ov-notebook').classList.contains('open')) openOverlay('notebook');
   if (nbTab === 'clues') {
@@ -1887,11 +1890,11 @@ function openRecall() {
   $('#nbBody').innerHTML = `<div class="recall"><div class="rbar"><input class="qinput" id="rcq" type="search" autocomplete="off" placeholder="Search everything you have heard: a name, a place, a thing…" aria-label="Search everything you have heard"><button class="btn" id="rcgo">Search</button></div><p class="rcount" id="rcount" aria-live="polite"></p><ol id="rclist"></ol></div>`;
   const inp = $('#rcq');
   inp.value = RC.q;
-  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); recallSearch(inp.value, true); } if (e.key === 'Escape') { e.preventDefault(); inp.blur(); } });
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === ' ' && !inp.value.trim()) { inp.blur(); recallKey(e); return; } if (e.key === 'Enter') { e.preventDefault(); recallSearch(inp.value, true); } if (e.key === 'Escape') { e.preventDefault(); inp.blur(); closeOverlays(); } });
   $('#rcgo').onclick = () => recallSearch(inp.value, true);
   const n = recallLines().length;
   recallSearch(RC.q, false);
-  say('narrator', n ? `Recall. ${n} thing${n > 1 ? 's' : ''} you have heard. Type a word and press Enter to search, or press a number to hear a line again.` : 'Recall is empty. Find clues and question people, and everything they say is kept here.', { noCaption: true });
+  say('narrator', n ? `Recall. ${n} thing${n > 1 ? 's' : ''} you have heard. Type a word and press Enter to search, or press a number to hear a line again.${aiReady() ? ' Or hold Space and say a word.' : ''}` : 'Recall is empty. Find clues and question people, and everything they say is kept here.', { noCaption: true });
   setTimeout(() => inp.focus(), 50);
 }
 function recallSearch(q, speak) {
@@ -1906,7 +1909,7 @@ function recallSearch(q, speak) {
   if (!speak) return;
   $('#rcq').blur();
   const list = RC.hits.slice(0, 9).map((l, i) => `${i + 1}, ${nameFor(l.who)}, ${l.about.replace(/[.?!]+$/, '')}`).join('. ');
-  say('narrator', head + (list ? ' ' + list + '. Press a number to hear it, or S to search again.' : ' Press S to search again.'), { noCaption: true });
+  say('narrator', head + (list ? ' ' + list + '. Press a number to hear it, or S to search again.' : ' Press S to search again.') + (aiReady() ? ' Or hold Space and say a word.' : ''), { noCaption: true });
 }
 function recallPlay(i) {
   const l = RC.hits[i];
@@ -1919,6 +1922,12 @@ function recallKey(e) {
   const k = e.key, num = /^[1-9]$/.test(k) ? +k : 0;
   if (num) { e.preventDefault(); recallPlay(num - 1); return true; }
   if (k === 's' || k === 'S' || k === '/') { e.preventDefault(); $('#rcq').focus(); $('#rcq').select(); return true; }
+  if (k === ' ') {
+    e.preventDefault();
+    if (e.repeat) return true;
+    if (!aiReady()) { say('narrator', 'Speaking a search needs the full version with the on-device AI. Press S and type a word instead.', { noCaption: true }); return true; }
+    REC.auto = false; startRec('recall'); return true;
+  }
   return false;
 }
 
@@ -2000,13 +2009,13 @@ async function askText(text, via, aiInfo) {
   let intent = null, ranked = [];
   if (S.ai.state === 'ready') {
     try {
-      const m = await (await fetch('/api/match', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ suspect: s.id, text }) })).json();
+      const m = await (await fetch('/api/match', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ suspect: s.id, text: SOCMatch.spell(bankFor(s), text) }) })).json();
       if (m.ok) { intent = m.intent; ranked = m.ranked || []; showAI(aiInfo, m); }
     } catch (e) {}
   } else { const m = localMatch(s, text); intent = m.intent; ranked = m.ranked; showAI(aiInfo, null); }
   if (via === 'voice') S.save.stats.voice++; else S.save.stats.typed++;
   if (intent) return askIntent(intent, text, via);
-  const sugg = ranked.filter(r => r[1] > 0.5).slice(0, 2).map(r => s.intents.find(x => x.id === r[0])).filter(Boolean);
+  const sugg = ranked.filter(r => r[1] > 0.5).map(r => String(r[0]).startsWith('p:') ? (s.personal && s.personal[r[0].slice(2)] && PLABEL[r[0].slice(2)] ? { id: r[0], label: PLABEL[r[0].slice(2)] } : null) : s.intents.find(x => x.id === r[0])).filter(Boolean).slice(0, 2);
   const dl = deflectLine(s), dm = SOCMoods.lineMood({ kind: 'deflect', index: DEFLECT[s.id], mood: (s.deflectMood || [])[DEFLECT[s.id]] }, peopleIds());
   logBub('them', dl, '', moodDesc(s.id, dm.mood));
   await say(s.id, dl, { noCaption: true, mood: dm.mood });
@@ -2019,6 +2028,7 @@ async function askText(text, via, aiInfo) {
     say('detective', 'Did you mean: ' + sugg.map(x => x.label).join(', or ') , { noCaption: true });
   }
 }
+const PLABEL = { greet: 'Say hello', how: 'How are you?', name: 'What is your name?', age: 'How old are you?', job: 'What do you do?', family: 'Tell me about your family', married: 'Are you married?', kids: 'Do you have children?', home: 'Where do you live?', food: 'What is your favourite food?', hobby: 'What are your hobbies?', music: 'What music do you like?', film: 'What is your favourite film?', cricket: 'Do you like cricket?', wedding: 'Are you enjoying the wedding?', ajji: 'What do you think of Ajji?', house: 'What do you think of this house?', rain: 'Do you like the rain?', childhood: 'Tell me about your childhood', dream: 'What is your dream?', fear: 'What are you afraid of?', secret: 'Tell me a secret', guilty: 'Did you do it?', who: 'Who do you think did it?', tea: 'Tea or coffee?', joke: 'Tell me a joke', thanks: 'Thank you', bye: 'Goodbye', compliment: 'Pay a compliment', sleep: 'Are you tired?', education: 'Did you go to school?', rich: 'Are you rich?', colour: 'What is your favourite colour?', festival: 'What is your favourite festival?', pet: 'Do you have a pet?', language: 'What languages do you speak?', friends: 'Do you have friends?', faith: 'Are you religious?', health: 'How is your health?', travel: 'Do you like to travel?', books: 'Do you like reading?', habits: 'Do you drink or smoke?', happy: 'Are you happy?', regret: 'Do you regret anything?', plans: 'What are your plans tomorrow?', trustme: 'Do you trust me?', anger: 'Do you get angry?', day: 'How was your day?' };
 function showAI(stt, m) {
   const parts = [];
   if (stt) parts.push(`<span>Whisper · ${stt.ms} ms</span>`);
@@ -2068,7 +2078,8 @@ function updateMicState() {
   const m = $('#mic'); m.disabled = !aiReady() && !REC.on;
   $('#micHelp').innerHTML = aiReady() ? 'Hold <span class="kbd">Space</span> (or click the mic) and ask out loud, type any question, or pick one with <span class="kbd">1</span>–<span class="kbd">8</span>.' : (S.ai.state === 'loading' ? 'Voice AI is loading… meanwhile type a question or pick one with <span class="kbd">1</span>–<span class="kbd">8</span>.' : (S.ai.reason === 'web' ? 'Web demo: voice questions use Intel OpenVINO AI, which runs in the full version on your own PC (see the AI panel).' : S.ai.reason === 'offline' ? 'Voice is off: the game server is not running. Start it again with <b>start.bat</b>; voice comes back by itself.' : S.ai.state === 'error' ? 'Voice is off: the speech model failed to load (' + esc(S.ai.error || 'unknown error') + '). Open the AI panel to try another device.' : 'Voice is off because the server was started without AI. Restart with <b>start.bat</b>.') + ' You can still type, or pick a question with <span class="kbd">1</span>–<span class="kbd">8</span>.');
 }
-async function startRec() {
+async function startRec(target) {
+  REC.target = target || 'talk';
   if (REC.on || REC.busy || !aiReady()) return;
   skipLine();
   try {
@@ -2108,7 +2119,8 @@ async function stopRec(cancel) {
   REC.busy = true; $('#mic').classList.add('busy'); $('#aistrip').innerHTML = '<span>Whisper is transcribing on OpenVINO…</span>';
   try {
     const r = await (await fetch('/api/stt', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: out.buffer })).json();
-    if (r.ok && r.text) askText(r.text, 'voice', r);
+    if (r.ok && r.text && REC.target === 'recall') { if ($('#rcq')) { $('#rcq').value = r.text; recallSearch(r.text, true); } }
+    else if (r.ok && r.text) askText(r.text, 'voice', r);
     else { $('#aistrip').innerHTML = `<span>I didn't catch that${r.reason ? ' (' + r.reason + ')' : ''}. Try again a little louder.</span>`; say('detective', "Sorry, I didn't catch that.", { noCaption: true }); }
   } catch (e) { toast('Could not reach the speech engine.'); }
   finally { REC.busy = false; $('#mic').classList.remove('busy'); }
@@ -2377,7 +2389,7 @@ window.addEventListener('keydown', e => {
     if (k === 't' || k === 'T') { e.preventDefault(); return $('#qinput').focus(); }
   }
 });
-window.addEventListener('keyup', e => { if (e.key === ' ' && S.ctx === 'talk' && REC.on && !REC.auto) { e.preventDefault(); stopRec(); } });
+window.addEventListener('keyup', e => { if (e.key === ' ' && (S.ctx === 'talk' || S.ctx === 'notebook') && REC.on && !REC.auto) { e.preventDefault(); stopRec(); } });
 
 const cv = $('#bg'), cx = cv.getContext('2d');
 let BGPAL = ['#1A1030', '#3A1E40'], DROPS = [];

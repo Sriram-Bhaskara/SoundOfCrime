@@ -450,6 +450,24 @@
    ["do you have a temper", "anger"],
    ["how did your day go", "day"],
    ["what time did you get up this morning", "day|sleep"]
+  ],
+  "typos": [
+   ["tell me abut yur famly ok", "family"],
+   ["whats ur favrite food", "food"],
+   ["how is yur helth", "health"],
+   ["do u pray", "faith"],
+   ["r u maried", "married"],
+   ["hw old r u", "age"],
+   ["wat r ur hobbies", "hobby"],
+   ["do u hav kids", "kids"],
+   ["wher do u live", "home"],
+   ["thx", "thanks"],
+   ["tell me a joke pls", "joke"],
+   ["what do u do for a livng", "job"],
+   ["do u liek cricket", "cricket"],
+   ["r u scared of anything", "fear"],
+   ["hw was ur day", "day"],
+   ["do u trust me ok", "trustme"]
   ]
  },
  "case": [

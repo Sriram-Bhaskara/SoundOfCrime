@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -18,6 +19,10 @@ def main():
     q = json.loads((ROOT / "tools" / "personal_questions.json").read_text(encoding="utf-8"))
     verbose = "-v" in sys.argv
     cases = eng.load_cases()
+    want = [[c["id"], s["id"], t] for c in cases for s in c["suspects"] for rows in q["sets"].values() for t, _ in rows]
+    want += [[cid, sid, t] for cid, sid, t, _ in q["case"]] + [[c["id"], s["id"], t] for c in cases for s in c["suspects"] for t in q["offTopic"]]
+    out = subprocess.run(["node", str(ROOT / "tools" / "spell.mjs")], input=json.dumps(want), capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    fixed = {(a, b, t): f for (a, b, t), f in zip(want, json.loads(out))}
     all_ok = True
     for name, rows in q["sets"].items():
         n = ok = 0
@@ -31,7 +36,7 @@ def main():
                         gaps.add(want)
                         continue
                     n += 1
-                    r = eng.match(s["id"], text)
+                    r = eng.match(s["id"], fixed[(case["id"], s["id"], text)])
                     if r.get("intent") in ["p:" + w for w in wants] + wants:
                         ok += 1
                     else:
@@ -45,7 +50,7 @@ def main():
     cn = cok = 0
     for cid, sid, text, want in q["case"]:
         cn += 1
-        r = eng.match(sid, text)
+        r = eng.match(sid, fixed[(cid, sid, text)])
         if r.get("intent") == want:
             cok += 1
         else:
@@ -57,7 +62,7 @@ def main():
         for s in case["suspects"]:
             for text in q["offTopic"]:
                 on += 1
-                r = eng.match(s["id"], text)
+                r = eng.match(s["id"], fixed[(case["id"], s["id"], text)])
                 if not r.get("intent"):
                     ook += 1
                 elif verbose:
