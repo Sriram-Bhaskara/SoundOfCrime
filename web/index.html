@@ -574,7 +574,8 @@ body.walking .orb .tag { display: none; }
 body.walking .kw { display: inline; }
 body.walking .kg { display: none; }
 #walkhelp { display: none; }
-body.walking #walkhelp { display: block; position: fixed; left: 50%; top: 272px; transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 999px; background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 15px; pointer-events: none; white-space: nowrap; }
+body.walking #walkhelp { display: block; position: fixed; left: 50%; bottom: 132px; transform: translateX(-50%); z-index: 5; padding: 8px 14px; border-radius: 999px; background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 15px; pointer-events: none; white-space: nowrap; animation: whfade 1.2s ease 14s forwards; }
+@keyframes whfade { to { opacity: 0; } }
 #walkpad { display: none; }
 body.walking #walkpad { display: flex; position: fixed; right: 24px; bottom: 124px; z-index: 6; gap: 6px; }
 #walkpad button { width: 50px; height: 50px; opacity: 0.85; border-radius: 14px; border: 1px solid rgba(245, 230, 200, 0.35); background: rgba(10, 8, 18, 0.72); color: #f5e6c8; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
@@ -2542,6 +2543,6 @@ const BOOT = (async () => {
 </script>
 <script src="board.js?v=20261216a"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
-<script type="module" src="scene3d.js?v=20261216b"></script>
+<script type="module" src="scene3d.js?v=20261217g"></script>
 </body>
 </html>
