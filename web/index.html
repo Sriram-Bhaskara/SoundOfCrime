@@ -2327,7 +2327,7 @@ function whereAmI() {
   const r = CASE_ROOM();
   if (!walkOn() || !SCENE3D.around) { const sp = r.spots[S.focus]; return say('narrator', `${r.name}. You are listening to the ${sp.name.toLowerCase()}. It is ${side(sp.pos)}. The arrow keys move between sounds.`); }
   const a = SCENE3D.around(), y = Math.abs(a.yaw);
-  const face = y < 0.78 ? 'You face the far side.' : y > 2.36 ? 'You face the way you came in.' : a.yaw > 0 ? 'You face the right side.' : 'You face the left side.';
+  const sd = a.yaw > 0 ? 'right' : 'left', face = y < 0.39 ? 'You face the far side.' : y < 1.18 ? `You face the far ${sd} corner.` : y < 1.96 ? `You face the ${sd} side.` : y < 2.75 ? `You face the ${sd} corner by the entrance.` : 'You face the way you came in.';
   say('narrator', `${r.name}. ${face} ${aroundWords(a, true)}${a.near >= 0 ? ` You are at the ${spotName(a.near)}. Press Enter to examine it.` : ''}`);
 }
 window.onWalkNear = i => {
