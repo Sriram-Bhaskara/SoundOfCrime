@@ -990,7 +990,27 @@ if (renderer) {
   const BOUNDS = { music: [4.4, -4.9, 2.1], courtyard: [8.3, -10.8, 2.1], kitchen: [3.9, -3.9, 2.1], garden: [9, -11.4, 3] };
   const walk = { on: false, x: 0, z: 1.5, yaw: 0, pitch: 0, keys: new Set(), near: -1, dist: 0, moving: false, drag: null, auto: null, arrive: -1, arriveT: 0, face: null };
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  function walkHome() { walk.x = CAM_HOME.x; walk.z = CAM_HOME.z - (view === 'third' && hero ? 0.6 : 0); walk.yaw = 0; walk.pitch = 0; walk.near = -1; walk.keys.clear(); walk.arrive = -1; walk.face = null; if (hero) hero.yaw = 0; heroSnap = true; }
+  const mot = { sig: '', rest: 0, bump: '', yaw: 0 };
+  function around() {
+    if (!cur) return { props: [], wall: 99, near: -1, yaw: 0, room: '' };
+    const fx = Math.sin(walk.yaw), fz = -Math.cos(walk.yaw), rx = Math.cos(walk.yaw), rz = Math.sin(walk.yaw), b = BOUNDS[cur.id] || [4, -4, 2.1];
+    let wall = 99;
+    if (fx > 1e-3) wall = Math.min(wall, (b[0] - walk.x) / fx); else if (fx < -1e-3) wall = Math.min(wall, (-b[0] - walk.x) / fx);
+    if (fz > 1e-3) wall = Math.min(wall, (b[2] - walk.z) / fz); else if (fz < -1e-3) wall = Math.min(wall, (b[1] - walk.z) / fz);
+    const props = cur.props.map((p, i) => { const dx = p.g.position.x - walk.x, dz = p.g.position.z - walk.z; return { i, d: Math.hypot(dx, dz), ang: Math.atan2(dx * rx + dz * rz, dx * fx + dz * fz) }; });
+    let y = walk.yaw % (2 * Math.PI); if (y > Math.PI) y -= 2 * Math.PI; if (y < -Math.PI) y += 2 * Math.PI;
+    return { props, wall, near: walk.near, yaw: y, room: cur.id };
+  }
+  function motion(dt, f, st, blk) {
+    let dy = walk.yaw - mot.yaw; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI; mot.yaw = walk.yaw;
+    const tr = Math.abs(dy) > dt * 0.35 ? Math.sign(dy) : 0;
+    const sig = f || st || tr ? f + ',' + st + ',' + tr : '';
+    if (sig) { mot.rest = 0; if (sig !== mot.sig) { mot.sig = sig; if (window.onWalkMove) window.onWalkMove({ f, st, turn: tr }); } }
+    else if (mot.sig) { mot.rest += dt; if (mot.rest > 0.45) { mot.sig = ''; if (window.onWalkRest) window.onWalkRest(around()); } }
+    if (blk && blk !== mot.bump) { mot.bump = blk; if (window.onWalkBump) window.onWalkBump(blk[0] === 'p' ? { prop: +blk.slice(1) } : { kind: blk }); }
+    else if (!blk && (f || st)) mot.bump = '';
+  }
+  function walkHome() { mot.sig = ''; mot.bump = ''; mot.rest = 0; walk.x = CAM_HOME.x; walk.z = CAM_HOME.z - (view === 'third' && hero ? 0.6 : 0); walk.yaw = 0; walk.pitch = 0; walk.near = -1; walk.keys.clear(); walk.arrive = -1; walk.face = null; if (hero) hero.yaw = 0; heroSnap = true; mot.yaw = 0; }
   function setWalk(on) {
     if (!!on === walk.on) return walk.on;
     walk.on = !!on; walk.keys.clear(); walk.near = -1; walk.auto = null; walk.arrive = -1; walk.face = null; heroSnap = true;
@@ -1020,6 +1040,7 @@ if (renderer) {
   function walkStep(dt) {
     const K = walk.keys, has = (...a) => a.some(k => K.has(k));
     if (K.size) { walk.auto = null; walk.arrive = -1; walk.face = null; }
+    if (walk.arrive >= 0 || walk.auto) { mot.yaw = walk.yaw; mot.sig = ''; mot.rest = 0; }
     if (walk.arrive >= 0) { walk.arriveT -= dt; if (walk.arriveT <= 0) { const i = walk.arrive; walk.arrive = -1; if (window.onWalkArrive) window.onWalkArrive(i); } return; }
     if (walk.face !== null && !walk.auto) { let df = walk.face - walk.yaw; while (df > Math.PI) df -= 2 * Math.PI; while (df < -Math.PI) df += 2 * Math.PI; walk.yaw += Math.sign(df) * Math.min(Math.abs(df), dt * 3); if (Math.abs(df) < 0.02) walk.face = null; }
     if (walk.auto) {
@@ -1035,14 +1056,16 @@ if (renderer) {
     walk.yaw += ((has('ArrowRight', 'e') ? 1 : 0) - (has('ArrowLeft', 'q') ? 1 : 0)) * dt * 1.7;
     const f = (has('ArrowUp', 'w') ? 1 : 0) - (has('ArrowDown', 's') ? 1 : 0), st = (has('d') ? 1 : 0) - (has('a') ? 1 : 0);
     walk.moving = !!(f || st);
+    let blk = '';
     if (walk.moving && !walk.drag) walk.pitch += (0 - walk.pitch) * Math.min(1, dt * 2);
     if (walk.moving) {
       const sp = 2.1 * dt / Math.hypot(f, st), sn = Math.sin(walk.yaw), cs = Math.cos(walk.yaw);
       let nx = walk.x + (sn * f + cs * st) * sp, nz = walk.z + (-cs * f + sn * st) * sp;
-      const b = BOUNDS[cur.id] || [4, -4, 2.1];
-      nx = Math.max(-b[0], Math.min(b[0], nx)); nz = Math.max(b[1], Math.min(b[2], nz));
-      cur.props.forEach(p => { const dx = nx - p.g.position.x, dz = nz - p.g.position.z, d = Math.hypot(dx, dz), r = 0.7; if (d < r && d > 1e-4) { nx = p.g.position.x + dx / d * r; nz = p.g.position.z + dz / d * r; } });
-      (cur.group.userData.solids || []).forEach(([sx, sz, r]) => { const dx = nx - sx, dz = nz - sz, d = Math.hypot(dx, dz); if (d < r && d > 1e-4) { nx = sx + dx / d * r; nz = sz + dz / d * r; } });
+      const b = BOUNDS[cur.id] || [4, -4, 2.1], want = Math.hypot(nx - walk.x, nz - walk.z);
+      const cx = Math.max(-b[0], Math.min(b[0], nx)), cz = Math.max(b[1], Math.min(b[2], nz)); if (cx !== nx || cz !== nz) blk = 'wall'; nx = cx; nz = cz;
+      cur.props.forEach((p, i) => { const dx = nx - p.g.position.x, dz = nz - p.g.position.z, d = Math.hypot(dx, dz), r = 0.7; if (d < r && d > 1e-4) { nx = p.g.position.x + dx / d * r; nz = p.g.position.z + dz / d * r; blk = 'p' + i; } });
+      (cur.group.userData.solids || []).forEach(([sx, sz, r]) => { const dx = nx - sx, dz = nz - sz, d = Math.hypot(dx, dz); if (d < r && d > 1e-4) { nx = sx + dx / d * r; nz = sz + dz / d * r; if (!blk) blk = 'thing'; } });
+      if (Math.hypot(nx - walk.x, nz - walk.z) > want * 0.35) blk = '';
       walk.dist += Math.hypot(nx - walk.x, nz - walk.z); walk.x = nx; walk.z = nz;
       if (walk.dist > 0.65) { walk.dist = 0; if (window.onWalkStep) window.onWalkStep(); }
     }
@@ -1050,6 +1073,7 @@ if (renderer) {
     const fx = Math.sin(walk.yaw), fz = -Math.cos(walk.yaw);
     cur.props.forEach((p, i) => { const dx = p.g.position.x - walk.x, dz = p.g.position.z - walk.z, d = Math.hypot(dx, dz); if (d < bd && (dx * fx + dz * fz) / (d || 1) > 0.45) { bd = d; best = i; } });
     if (best !== walk.near) { walk.near = best; if (best >= 0) focusI = best; if (window.onWalkNear) window.onWalkNear(best); }
+    motion(dt, f, st, blk);
   }
   window.addEventListener('pointerdown', e => { if (!walk.on || e.button !== 0 || (e.target.closest && e.target.closest('button, input, textarea, a, select, .overlay, [role="dialog"], aside, #dialogue, .dlg'))) return; walk.drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }; });
   window.addEventListener('pointermove', e => { if (!walk.on || !walk.drag) return; walk.auto = null; walk.yaw += (e.clientX - walk.drag.x) * 0.0045; walk.pitch = Math.max(-0.6, Math.min(0.5, walk.pitch - (e.clientY - walk.drag.y) * 0.0035)); walk.drag.x = e.clientX; walk.drag.y = e.clientY; });
@@ -1342,7 +1366,7 @@ if (renderer) {
 
   canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 
-  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, setWalk, walkKey, walkStop, walkTo, setHero, setView, getView: () => view, isWalking: () => walk.on, nearIndex: () => walk.near, ready: true };
+  window.SCENE3D = { setRoom, setStates, setFocus, examine, release, peek, pulse, show, setCalm, setWalk, walkKey, walkStop, walkTo, setHero, setView, around, getView: () => view, isWalking: () => walk.on, nearIndex: () => walk.near, ready: true };
   Object.assign(window, { renderer, scene });
   if (window.sync3D) window.sync3D();
 }

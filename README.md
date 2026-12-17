@@ -244,10 +244,10 @@ Question matching on reworded questions:
 
 | For | What the game does |
 |---|---|
-| 🦯 **Blind and low-vision players** | Narration of every screen · 3D HRTF positional sound · sound names read out on focus · numbered choices everywhere |
-| 🧏 **Deaf and hard-of-hearing players** | Captions for every line · sound radar with pulse rings for every sound · large, high-contrast text |
+| 🦯 **Blind and low-vision players** | Narration of every screen · 3D HRTF positional sound · sound names read out on focus · numbered choices everywhere · **every movement is spoken**: walking, stepping, turning, stopping, bumping into a wall or furniture, reaching and leaving an object · after each stop the narrator says what is ahead and how many steps away · press **I** any time to hear where you are and where every object is |
+| 🧏 **Deaf and hard-of-hearing players** | Captions for every line, including short narrator lines and every movement (shown in a caption strip on every screen) · each sound effect comes with a text banner · sound radar with pulse rings for every sound · large, high-contrast text |
 | 🧩 **Cognitive comfort** | No timers and no game over · a wrong accusation gets a gentle explanation and you carry on · hints that know what you have already found |
-| 🎛️ **Settings** | Narrator voice · captions · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) · describe expressions (says how a face looks, on by default in guided mode) |
+| 🎛️ **Settings** | Narrator voice · captions · describe my movement (on by default) · speech speed · text size up to 130% · calm motion (turns off all animation and also follows the Windows "reduce motion" setting) · describe expressions (says how a face looks, on by default in guided mode) |
 | 🗣️ **Hindi** | The whole game in Hindi: menus, story, every answer, captions and narration, using the Hindi voice built into Windows. If no Hindi voice is installed, the narrator speaks English while the captions stay in Hindi |
 | ⌨️ **Input** | Keyboard only, mouse only, or voice · visible focus rings |
 

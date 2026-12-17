@@ -536,6 +536,12 @@ body.nocap #caption .ctext { visibility: hidden; }
 .toggle.on .sw::after { transform: translateX(22px); }
 
 #toast.corner { left: auto; right: 24px; top: auto; bottom: 24px; transform: none; max-width: min(380px, calc(100vw - 48px)); line-height: 1.45; }
+#actline { position: fixed; left: 50%; bottom: 24px; z-index: 140; transform: translateX(-50%); max-width: min(880px, 86vw); padding: 10px 18px; border-radius: 14px; background: rgba(10, 8, 22, 0.9); border: 1px solid var(--border-2); color: #F8FAFC; font: 600 calc(17px * var(--scale))/1.4 var(--font-ui); text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
+#actline.show { opacity: 1; }
+body.ingame #actline { bottom: auto; top: 222px; }
+body:has(.overlay.open) #actline { top: auto; bottom: 14px; }
+body.nocap #actline { display: none; }
+body.calm #actline { transition: none; }
 #toast { position: fixed; left: 50%; top: 78px; z-index: 95; transform: translateX(-50%); padding: 12px 22px; border-radius: 14px; background: rgba(20, 16, 44, 0.95); border: 1px solid var(--border-2); font-weight: 600; display: none; box-shadow: 0 20px 50px -20px #000; }
 #toast.show { display: block; animation: toastIn 0.5s var(--ease-spring); }
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -16px) scale(0.9); } }
@@ -766,7 +772,7 @@ html[lang="hi"] *{letter-spacing:0!important}
       <button class="btn" data-act="notebook"><svg class="i"><use href="#i-book"/></svg>Notebook <span class="kbd">N</span></button>
       <button class="btn hidden" data-act="board" id="btnBoard"><svg class="i"><use href="#i-search"/></svg>Case board <span class="kbd">B</span></button>
       <div id="walkpad" aria-hidden="true"><button type="button" tabindex="-1" data-k="ArrowLeft">◀</button><button type="button" tabindex="-1" data-k="w">▲</button><button type="button" tabindex="-1" data-k="s">▼</button><button type="button" tabindex="-1" data-k="ArrowRight">▶</button><button type="button" tabindex="-1" data-k="enter" class="go">Examine</button></div>
-      <div id="walkhelp" aria-hidden="true">W A S D walk · drag to look · click an object to examine it · V view · G guided mode</div>
+      <div id="walkhelp" aria-hidden="true">W A S D walk · drag to look · click an object to examine it · I where am I · V view · G guided mode</div>
       <button class="btn" data-act="hint"><svg class="i"><use href="#i-bulb"/></svg>Hint <span class="kbd">H</span></button>
       <button class="btn primary" data-act="accuse"><svg class="i"><use href="#i-gavel"/></svg>Accuse <span class="kbd"><span class="kg">A</span><span class="kw">X</span></span></button>
     </div>
@@ -852,8 +858,9 @@ html[lang="hi"] *{letter-spacing:0!important}
 <div id="banner"><div class="b-in"><span id="bannerTxt"></span><span class="b-sub" id="bannerSub"></span></div></div>
 <div id="toast" role="status"></div>
 <div class="sr" id="live" aria-live="assertive"></div>
+<div id="actline" aria-hidden="true" data-notr></div>
 
-<script src="i18n.js?v=20261219a"></script>
+<script src="i18n.js?v=20261220a"></script>
 <script src="matcher.js?v=20261218b"></script>
 <script src="engine.js?v=20261216a"></script>
 <script src="moods.js?v=20261217a"></script>
@@ -866,7 +873,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const icon = (id, cls = '') => `<svg class="i ${cls}"><use href="#${id}"/></svg>`;
 
 let CASE = null, CASES = [];
-const DEF_SET = { music: true, voice: true, captions: true, calm: false, rate: 1, scale: 1, describe: 'auto', view: 'third', simple: false };
+const DEF_SET = { music: true, voice: true, captions: true, moves: true, calm: false, rate: 1, scale: 1, describe: 'auto', view: 'third', simple: false };
 const S = { user: null, guest: false, set: { ...DEF_SET }, stats: { solved: 0, best: 0 }, save: null, saves: {}, det: null, ctx: 'splash', screen: 'splash', room: null, focus: 1, talkTo: null, ai: { state: 'off' } };
 
 const PEOPLE = {
@@ -1145,6 +1152,7 @@ const SFX = {
   win() { if (!audio()) return; const t = T(); [392, 523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => blip(AU.sfx, { t: t + i * 0.12, type: 'triangle', f, d: 0.9, v: 0.15 })); },
   rec() { if (!audio()) return; blip(AU.sfx, { f: 660, f2: 990, d: 0.1, v: 0.12 }); },
   recEnd() { if (!audio()) return; blip(AU.sfx, { f: 990, f2: 660, d: 0.1, v: 0.12 }); },
+  bump() { if (!audio()) return; blip(AU.sfx, { f: 150, f2: 70, d: 0.14, v: 0.22 }); burst(AU.sfx, { type: 'lowpass', f: 220, d: 0.12, v: 0.28 }); },
   step() { if (!audio()) return; burst(AU.sfx, { type: 'lowpass', f: 380 + Math.random() * 160, d: 0.09, v: 0.16 }); },
   murmur() { if (!audio()) return; const t = T(), s = noise(), f = F('bandpass', 420, 1.4), g = G(0); s.connect(f); f.connect(g); g.connect(AU.sfx); for (let i = 0; i < 14; i++) g.gain.setTargetAtTime(i % 3 === 2 ? 0.01 : 0.05 + Math.random() * 0.09, t + i * 0.13, 0.03); g.gain.setTargetAtTime(0.0001, t + 1.9, 0.08); setTimeout(() => s.stop(), 2400); }
 };
@@ -1251,6 +1259,7 @@ async function say(who, text, opts = {}) {
   const talkOpen = S.ctx === 'talk' && !!$('#talkDet');
   if (talkOpen) { clearTimeout(settleT); if (who === 'detective') faceMood('detective', opts.mood || 'thinking'); else if (opts.mood) { faceMood(who, opts.mood); faceMood('detective', 'listening'); } }
   const desc = talkOpen ? moodDesc(who, opts.mood) : '';
+  if (opts.noCaption || (S.screen !== 'game' && S.screen !== 'story')) showLine((desc ? SOCI18n.tr(desc) + ' ' : '') + (who === 'narrator' ? '' : SOCI18n.tr(nameFor(who)) + ': ') + text);
   live((desc ? SOCI18n.tr(desc) + ' ' : '') + SOCI18n.tr(nameFor(who)) + ': ' + text);
   if (desc && S.set.voice) await speak(sayable(desc), 'narrator');
   if (S.screen === 'game' && !opts.noCaption) {
@@ -1263,6 +1272,16 @@ async function say(who, text, opts = {}) {
   await speak(SOCI18n.lang === 'hi' && !HIVOICE ? en : text, who, ms => { if (S.screen === 'game' && !opts.noCaption) typeInto($('#capText'), text, ms * 0.8); opts.onType && opts.onType(ms); });
   setTalking(who, false);
   MUS.duck = false; musicLevel();
+}
+let lineT = 0, lastNote = '', lastNoteAt = 0, noteTok = -1;
+function showLine(t) { const el = $('#actline'); if (!el) return; el.textContent = t; el.classList.add('show'); clearTimeout(lineT); lineT = setTimeout(() => el.classList.remove('show'), Math.max(3400, t.length * 75)); }
+function note(en, force) {
+  const t = SOCI18n.tr(en), now = performance.now();
+  if (t === lastNote && now - lastNoteAt < 1800) return;
+  lastNote = t; lastNoteAt = now;
+  showLine(t); live(t);
+  if (!S.set.voice || (!force && sayResolve && sayToken !== noteTok)) return;
+  speak(SOCI18n.lang === 'hi' && !HIVOICE ? en : t, 'narrator'); noteTok = sayToken;
 }
 function live(t) { const l = $('#live'); l.textContent = ''; setTimeout(() => (l.textContent = t), 30); }
 function toast(msg, ms = 2600, corner) { const el = $('#toast'); el.textContent = msg; el.classList.toggle('corner', !!corner); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), ms); }
@@ -1296,6 +1315,7 @@ function go(name, at) {
   S.screen = name; S.ctx = name; S.screenAt = performance.now();
   SCREENS.forEach(s => { const el = $(s === 'splash' ? '#splash' : '#scr-' + s); const on = s === name; if (on) { el.style.setProperty('--cx', pt.x + 'px'); el.style.setProperty('--cy', pt.y + 'px'); } el.classList.toggle('active', on); });
   $('#topbar').classList.toggle('hidden', name === 'splash');
+  document.body.classList.toggle('ingame', name === 'game');
   $$('.stagger').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i)));
   closeOverlays();
   if (name === 'end' || name === 'detective' || name === 'auth') setTension(0);
@@ -1349,9 +1369,9 @@ $('#authForm').addEventListener('submit', async e => {
   try {
     const r = await fetch('/api/' + authMode, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: $('#inName').value, username: $('#inUser').value, password: $('#inPass').value }) });
     const j = await r.json();
-    if (!j.ok) { $('#authErr').textContent = j.error || 'Something went wrong.'; SFX.bad(); return; }
+    if (!j.ok) { $('#authErr').textContent = j.error || 'Something went wrong.'; SFX.bad(); say('narrator', j.error || 'Something went wrong.', { noCaption: true }); return; }
     onLoggedIn(j.user, false);
-  } catch (err) { $('#authErr').textContent = 'Cannot reach the game server. Start it with start.bat.'; }
+  } catch (err) { $('#authErr').textContent = 'Cannot reach the game server. Start it with start.bat.'; say('narrator', 'Cannot reach the game server. Start it with start.bat.', { noCaption: true }); }
   finally { btn.disabled = false; }
 });
 $('#guestBtn').onclick = () => onLoggedIn({ name: 'Guest', username: 'guest', data: {} }, true);
@@ -1802,7 +1822,7 @@ function updateObjective() {
   }
 }
 const COACH = [
-  { ico: 'i-foot', t: 'Walk around the room', p: 'You are standing in the room. Walk with W A S D or the arrow keys and drag the mouse to look around. Every object makes a sound from its real direction, so wear headphones. Click an object to walk to it and examine it, or walk up to it and press Enter. Press V to switch between seeing your detective and looking through their eyes.', k: '<span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> walk <span class="kbd">Click</span> examine <span class="kbd">V</span> view' },
+  { ico: 'i-foot', t: 'Walk around the room', p: 'You are standing in the room. Walk with W A S D or the arrow keys and drag the mouse to look around. Every object makes a sound from its real direction, so wear headphones. Click an object to walk to it and examine it, or walk up to it and press Enter. Press V to switch between seeing your detective and looking through their eyes. Press I any time to hear where you are and what is around you. Every step, turn, stop and bump is spoken and shown as text.', k: '<span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> walk <span class="kbd">Click</span> examine <span class="kbd">V</span> view' },
   { ico: 'i-search', t: 'Search for hidden clues', p: 'Clues are hidden around each object: move left and right, and follow the chime. It gets louder and closer as you near the clue. Press Enter to search a place. Rings on the floor show progress: amber means not checked, grey means checked, green means you found a clue.', k: '<span class="kbd">←</span><span class="kbd">→</span> move around <span class="kbd">Enter</span> search <span class="kbd">Esc</span> step back' },
   { ico: 'i-ear', t: 'Prefer guided mode?', p: 'Using a screen reader, or prefer not to steer? Press G any time. In guided mode the arrow keys jump between the sounds in the room, the narrator reads each one, and Enter steps up to it. Press G again to walk freely.', k: '<span class="kbd">G</span> guided mode' },
   { ico: 'i-mic', t: 'Question, then accuse', p: 'Talk to suspects with your own voice. Show them evidence to catch a lie. When you are sure, accuse the thief with evidence as proof. The goal box on the left always shows your next step.', k: '<span class="kbd"><span class="kg">S</span><span class="kw">T</span></span> suspects <span class="kbd">E</span> evidence <span class="kbd">B</span> case board <span class="kbd"><span class="kg">A</span><span class="kw">X</span></span> accuse <span class="kbd">H</span> hint' }
@@ -2275,10 +2295,48 @@ function toggleWalk() {
   updateObjective();
   say('narrator', WALK ? 'Free walking. W or the Up arrow walks forward, S or Down walks back, A and D step sideways, the Left and Right arrows turn. Drag with the mouse to look around, and click any object to walk to it and examine it. Press G for guided mode.' : 'Guided mode. The Left and Right arrows move between places in the room, and Enter steps up to one. Press G to walk freely again.');
 }
+const movesOn = () => S.set.moves !== false && walkOn() && S.ctx === 'game';
+const spotName = i => (CASE_ROOM().spots[i] || { name: 'object' }).name.toLowerCase();
+const stepsAway = d => { const n = Math.max(1, Math.round(d / 0.75)); return n === 1 ? '1 step away' : n + ' steps away'; };
+const dirWord = a => Math.abs(a) < 0.4 ? 'ahead' : Math.abs(a) > 2.4 ? 'behind you' : a > 0 ? (a < 1.15 ? 'ahead on your right' : 'to your right') : (a > -1.15 ? 'ahead on your left' : 'to your left');
+function moveWords(m) {
+  const out = [], side = m.st > 0 ? 'right' : 'left';
+  if (m.f > 0) out.push(m.st ? `Walking forward and to the ${side}.` : 'Walking forward.');
+  else if (m.f < 0) out.push(m.st ? `Walking back and to the ${side}.` : 'Walking back.');
+  else if (m.st) out.push(`Stepping ${side}.`);
+  if (m.turn) out.push(`Turning ${m.turn > 0 ? 'right' : 'left'}.`);
+  return out.join(' ');
+}
+function aroundWords(a, all) {
+  const r = CASE_ROOM(), out = [], ps = a.props.filter(p => r.spots[p.i]).sort((x, y) => x.d - y.d);
+  if (!all && a.near >= 0 && r.spots[a.near]) out.push(`You are at the ${spotName(a.near)}. Press Enter to examine it.`);
+  else (all ? ps : ps.slice(0, 1)).forEach(p => out.push(`The ${spotName(p.i)} is ${dirWord(p.ang)}, ${stepsAway(p.d)}.`));
+  if (a.wall < 0.9) out.push(r.id === 'garden' ? 'You are at the edge of the garden.' : 'A wall is right in front of you.');
+  return out.join(' ');
+}
+window.onWalkMove = m => { if (movesOn()) { const t = moveWords(m); if (t) note(t); } };
+let nearSaidAt = 0;
+window.onWalkRest = a => { if (movesOn()) note(a.near >= 0 && performance.now() - nearSaidAt < 4000 ? 'You stop.' : 'You stop. ' + aroundWords(a, false)); };
+window.onWalkBump = b => {
+  if (!walkOn() || S.ctx !== 'game') return;
+  SFX.bump();
+  if (S.set.moves === false) return;
+  note(b.prop != null ? `You bump into the ${spotName(b.prop)}.` : b.kind === 'wall' ? (CASE_ROOM().id === 'garden' ? 'You reach the edge of the garden.' : 'You bump into the wall.') : 'Something is in your way.', true);
+};
+function whereAmI() {
+  const r = CASE_ROOM();
+  if (!walkOn() || !SCENE3D.around) { const sp = r.spots[S.focus]; return say('narrator', `${r.name}. You are listening to the ${sp.name.toLowerCase()}. It is ${side(sp.pos)}. The arrow keys move between sounds.`); }
+  const a = SCENE3D.around(), y = Math.abs(a.yaw);
+  const face = y < 0.78 ? 'You face the far side.' : y > 2.36 ? 'You face the way you came in.' : a.yaw > 0 ? 'You face the right side.' : 'You face the left side.';
+  say('narrator', `${r.name}. ${face} ${aroundWords(a, true)}${a.near >= 0 ? ` You are at the ${spotName(a.near)}. Press Enter to examine it.` : ''}`);
+}
 window.onWalkNear = i => {
+  const prev = WALKNEAR;
+  if (i < 0 && prev >= 0 && movesOn() && !SR.on) note(`You move away from the ${spotName(prev)}.`);
   WALKNEAR = i; if (!walkOn() || S.ctx !== 'game' || i < 0) return;
   const r = CASE_ROOM(); if (!r.spots[i]) return;
   S.focus = i; $$('.orb').forEach((o, k) => o.classList.toggle('focus', k === i)); aimBeam(); focusGains(); SFX.hover();
+  nearSaidAt = performance.now();
   say('narrator', `${r.spots[i].name}. Press Enter to examine.`);
 };
 window.onWalkPick = i => {
@@ -2313,6 +2371,7 @@ const SETTINGS = [
   ['music', 'i-music', 'Suspense music', 'Background score with heartbeat'],
   ['voice', 'i-volume', 'Narrator voice', 'Speak every line out loud'],
   ['captions', 'i-captions', 'Captions', 'Show spoken lines as text'],
+  ['moves', 'i-foot', 'Describe my movement', 'Say and show every step, turn, stop and bump'],
   ['calm', 'i-moon', 'Calm motion', 'Turn off moving animations'],
   ['describe', 'i-user', 'Describe expressions', ''],
   ['view', 'i-foot', 'Walking view', ''],
@@ -2337,6 +2396,8 @@ function renderSettings() {
     else if (k === 'describe') S.set.describe = S.set.describe === 'auto' || S.set.describe === undefined ? true : S.set.describe === true ? false : 'auto';
     else S.set[k] = !S.set[k];
     applySettings(); musicLevel(); persist(); renderSettings();
+    const row = SETTINGS.find(x => x[0] === k), val = k === 'rate' ? 'speed ' + S.set.rate : k === 'scale' ? Math.round(S.set.scale * 100) + ' percent' : k === 'view' ? (S.set.view === 'first' ? 'first person' : 'see your detective') : k === 'describe' ? (S.set.describe === 'auto' ? 'auto' : S.set.describe ? 'on' : 'off') : S.set[k] ? 'on' : 'off';
+    if (row) say('narrator', `${row[2]}: ${val}.`, { noCaption: true });
   });
 }
 $('#btnSettings').onclick = () => { renderSettings(); openOverlay('settings'); };
@@ -2387,6 +2448,7 @@ window.addEventListener('keydown', e => {
     const r = CASE_ROOM();
     if (k === 'g' || k === 'G') { e.preventDefault(); return toggleWalk(); }
     if (k === 'v' || k === 'V') { e.preventDefault(); return toggleView(); }
+    if (k === 'i' || k === 'I') { e.preventDefault(); return whereAmI(); }
     if (walkOn() && !SR.on && WALKKEYS.includes(walkNorm(k))) { e.preventDefault(); SCENE3D.walkKey(walkNorm(k), true); return; }
     if (walkOn() && (k === 'Enter' || k === ' ') && !(e.target.closest && e.target.closest('.btn'))) { e.preventDefault(); if (WALKNEAR < 0) return say('narrator', 'Nothing close enough. Walk up to something, or click it.', { noCaption: true }); return examine(); }
     if (k === 'ArrowLeft') { e.preventDefault(); setFocus(S.focus - 1, true); }
@@ -2543,6 +2605,6 @@ const BOOT = (async () => {
 </script>
 <script src="board.js?v=20261216a"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
-<script type="module" src="scene3d.js?v=20261217h"></script>
+<script type="module" src="scene3d.js?v=20261218a"></script>
 </body>
 </html>

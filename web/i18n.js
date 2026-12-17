@@ -79,5 +79,5 @@ function start(doc) {
 function setLang(l) { try { root.localStorage.setItem('soc_lang', l); } catch (e) {} }
 const I = { get lang() { return lang; }, force: l => (lang = l), add, pats, fix, tr, start, setLang, misses: () => [...MISS.entries()].sort((a, b) => b[1] - a[1]), size: () => D.size, has: k => look(clean(k)) != null };
 if (typeof module !== 'undefined' && module.exports) module.exports = I; else root.SOCI18n = I;
-if (lang === 'hi' && root.document && root.document.readyState === 'loading') ['hi_ui.js', 'hi_veena.js', 'hi_necklace.js', 'hi_sword.js'].forEach(f => root.document.write(`<script src="i18n/${f}?v=20261219a"><\/script>`));
+if (lang === 'hi' && root.document && root.document.readyState === 'loading') ['hi_ui.js', 'hi_veena.js', 'hi_necklace.js', 'hi_sword.js'].forEach(f => root.document.write(`<script src="i18n/${f}?v=20261220a"><\/script>`));
 })(typeof self !== 'undefined' ? self : this);

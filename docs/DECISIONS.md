@@ -129,3 +129,12 @@ The judges' review said the graphics could be better. The rooms now use 41 photo
 - **Gameplay unchanged:** clue objects keep their code-built shapes and animations (the clock's pendulum and hands, for example). The new furniture sits away from the clue spots, and each large piece has a collider so the detective walks around it.
 - **Rigged detective (optional):** `web/assets/hero/manifest.json` can name a Mixamo character with idle, walk and kneel clips, per detective id or `*` for all. The walk clip is pinned in place and blended with idle and kneel from the same movement and search values the built-in figure uses. If the manifest is empty or a file is missing, the built-in figure is used.
 
+## Every movement is spoken and shown
+
+Free walking used to give only a footstep sound. Now the 3D scene reports each change in movement (walking, stepping, turning, from the keys or the mouse), each stop, and each bump into a wall, a clue object or furniture. The game turns these into one short line that is spoken and shown in a caption strip. When the player stops, the line also says what is ahead and how many steps away, so a blind player always knows where they are. **I** reads the room, the direction the player faces and where every object is.
+
+- Movement lines never cut off story or dialogue. They are only spoken when the narrator is quiet, but they are always shown as text and sent to the screen reader. A bump always plays a soft thud.
+- Narrator lines that used to be voice-only (such as "Walking to the clock" or a settings change) now also appear in the caption strip, on every screen.
+- "Describe my movement" in Settings turns the movement lines off for players who find them too much. The bump sound stays.
+- All new lines are translated into Hindi.
+
