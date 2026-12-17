@@ -20,6 +20,11 @@ TYPES = {
     ".png": "image/png",
     ".json": "application/json; charset=utf-8",
     ".ico": "image/x-icon",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".glb": "model/gltf-binary",
+    ".gltf": "model/gltf+json",
+    ".fbx": "application/octet-stream",
 }
 COOKIE = "soc_session"
 MAX_BODY = 256 * 1024

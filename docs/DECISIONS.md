@@ -118,3 +118,14 @@ One case took about five minutes, and the only thing that changed on replay was 
 - **Grammar.** Hindi changes a noun's ending before में, पर and के ("बगीचा" becomes "बगीचे में"), so composed sentences pass through a short list of fixes. Verbs that describe the thief use forms that read naturally for a man or a woman ("पहने है").
 - **Not yet reviewed by a native speaker.** The translation was written for this game in simple spoken Hindi. It should be reviewed by a native speaker before it is promoted as finished.
 - **Typing stays English.** Typed questions are matched in English. Matching typed Hindi would need a second set of phrasings for every question, so it was left out.
+
+## Scanned props and PBR materials
+
+The judges' review said the graphics could be better. The rooms now use 41 photoscanned models from Poly Haven (CC0): a day bed, a chandelier, a cabinet with books, a mirror, brass pots and vases, a tea set, a wooden elephant, kitchen produce, potted plants, benches, planters and hedges. Floors and walls use 12 PBR material sets (colour, normal, and AO/roughness/metal maps), such as worn wood, red plaster, sandstone blocks and terracotta tiles.
+
+- **Size:** each model was compressed with gltf-transform (quantized meshes, WebP textures at 512 px), so all 41 models total 16 MB and the textures total 3.8 MB. GLTFLoader reads both formats without a decoder, so nothing extra is downloaded.
+- **Offline:** every file is in `web/assets/`. The server serves them with the right content types. No CDN is used.
+- **No hitch:** textures are created empty and filled in when the image loads, so a material's shader never has to recompile. Models are loaded once and cloned, so a room built again shares the same geometry.
+- **Gameplay unchanged:** clue objects keep their code-built shapes and animations (the clock's pendulum and hands, for example). The new furniture sits away from the clue spots, and each large piece has a collider so the detective walks around it.
+- **Rigged detective (optional):** `web/assets/hero/manifest.json` can name a Mixamo character with idle, walk and kneel clips, per detective id or `*` for all. The walk clip is pinned in place and blended with idle and kneel from the same movement and search values the built-in figure uses. If the manifest is empty or a file is missing, the built-in figure is used.
+

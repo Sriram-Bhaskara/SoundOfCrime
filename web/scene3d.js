@@ -5,6 +5,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 
 const canvas = document.getElementById('world');
 let renderer = null;
@@ -210,14 +212,24 @@ if (renderer) {
   }
 
   const M = (o) => new THREE.MeshStandardMaterial(o);
+  const IMG = {}, PBRT = {};
+  function pbrTex(n, k, rx, ry) {
+    const id = n + '_' + k + ':' + rx.toFixed(2) + ':' + ry.toFixed(2);
+    if (PBRT[id]) return PBRT[id];
+    const t = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = ANISO; if (k === 'col') t.colorSpace = THREE.SRGBColorSpace;
+    const f = 'assets/tex/' + n + '_' + k + '.webp';
+    (IMG[f] = IMG[f] || new Promise(ok => new THREE.ImageLoader().load(f, ok, undefined, () => ok(null)))).then(img => { if (img) { t.image = img; t.needsUpdate = true; } });
+    return (PBRT[id] = t);
+  }
+  const pbr = (n, rx = 1, ry = rx, o = {}) => M(Object.assign({ map: pbrTex(n, 'col', rx, ry), normalMap: pbrTex(n, 'nor', rx, ry), roughnessMap: pbrTex(n, 'arm', rx, ry), aoMap: pbrTex(n, 'arm', rx, ry), roughness: 1, metalness: 0 }, o));
   const MAT = {
-    darkWood: () => M({ map: tex(woodTex('#4a2c16', 'dw', 10), 1, 1), bumpMap: tex(woodTex('#4a2c16', 'dw', 10), 1, 1, false), bumpScale: 0.6, roughness: 0.55 }),
-    teak: () => M({ map: tex(woodTex('#7a4a22', 'teak', 8), 1, 1), bumpMap: tex(woodTex('#7a4a22', 'teak', 8), 1, 1, false), bumpScale: 0.5, roughness: 0.42 }),
+    darkWood: () => pbr('dark_wood', 1, 1, { roughness: 0.8 }),
+    teak: () => pbr('wood_table_worn', 1, 1, { color: 0xc89060, roughness: 0.75 }),
     brass: () => M({ color: 0xc8962e, metalness: 1, roughness: 0.32 }),
     copper: () => M({ color: 0xb4683a, metalness: 1, roughness: 0.35 }),
     steel: () => M({ color: 0xcfd3d6, metalness: 1, roughness: 0.22 }),
     iron: () => M({ color: 0x2a2826, metalness: 0.8, roughness: 0.6 }),
-    stone: () => M({ map: tex(stoneTex('#8a8174', 'st'), 1, 1), roughness: 0.8 }),
+    stone: () => pbr('old_sandstone_02', 1, 1),
     cloth: (c) => M({ color: c, roughness: 0.95, side: THREE.DoubleSide }),
     velvet: (c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.8, sheen: 1, sheenColor: new THREE.Color(c).multiplyScalar(1.6), sheenRoughness: 0.5, side: THREE.DoubleSide }),
     glow: (c, k = 3) => new THREE.MeshStandardMaterial({ color: 0x000000, emissive: c, emissiveIntensity: k }),
@@ -328,13 +340,15 @@ if (renderer) {
 
   function shell(o) {
     const g = new THREE.Group(); const { w, d, h } = o;
-    const floorMap = tex(o.floor, w / (o.floorTile || 3), d / (o.floorTile || 3));
-    const floor = mesh(new THREE.PlaneGeometry(w, d), M({ map: floorMap, bumpMap: tex(o.floor, w / (o.floorTile || 3), d / (o.floorTile || 3), false), bumpScale: 0.8, roughness: o.floorRough ?? 0.55, metalness: 0 }), 0, 0, -d / 2 + 2.5, false, true);
+    const floorMap = typeof o.floor === 'string' ? null : tex(o.floor, w / (o.floorTile || 3), d / (o.floorTile || 3));
+    const fT = o.floorTile || 3;
+    const floor = mesh(new THREE.PlaneGeometry(w, d), typeof o.floor === 'string' ? pbr(o.floor, w / fT, d / fT, { roughness: o.floorRough ?? 1, normalScale: new THREE.Vector2(1.4, 1.4) }) : M({ map: floorMap, bumpMap: tex(o.floor, w / fT, d / fT, false), bumpScale: 0.8, roughness: o.floorRough ?? 0.55, metalness: 0 }), 0, 0, -d / 2 + 2.5, false, true);
     floor.rotation.x = -Math.PI / 2; g.add(floor);
     if (o.wall) {
-      const wm = M({ map: tex(o.wall, w / 4, h / 4), bumpMap: tex(o.wall, w / 4, h / 4, false), bumpScale: 1.2, roughness: 0.92 });
+      const WM = (a, b) => typeof o.wall === 'string' ? pbr(o.wall, a / 3, b / 3, { color: o.wallTint ?? 0xffffff }) : M({ map: tex(o.wall, a / 4, b / 4), bumpMap: tex(o.wall, a / 4, b / 4, false), bumpScale: 1.2, roughness: 0.92 });
+      const wm = WM(w, h);
       const back = mesh(new THREE.PlaneGeometry(w, h), wm, 0, h / 2, -d + 2.5, false, true); g.add(back);
-      const wmS = M({ map: tex(o.wall, d / 4, h / 4), bumpMap: tex(o.wall, d / 4, h / 4, false), bumpScale: 1.2, roughness: 0.92 });
+      const wmS = WM(d, h);
       const L = mesh(new THREE.PlaneGeometry(d, h), wmS, -w / 2, h / 2, -d / 2 + 2.5, false, true); L.rotation.y = Math.PI / 2; g.add(L);
       const R = mesh(new THREE.PlaneGeometry(d, h), wmS, w / 2, h / 2, -d / 2 + 2.5, false, true); R.rotation.y = -Math.PI / 2; g.add(R);
       const F = mesh(new THREE.PlaneGeometry(w, h), wm, 0, h / 2, 2.5, false, true); F.rotation.y = Math.PI; g.add(F);
@@ -544,6 +558,14 @@ if (renderer) {
   };
 
   function solid(room, x, z, r) { (room.userData.solids || (room.userData.solids = [])).push([x, z, r]); }
+  const GLTF = new GLTFLoader(), GLB = {};
+  function glb(n) { return GLB[n] || (GLB[n] = new Promise(ok => GLTF.load('assets/props/' + n + '.glb', g => { g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); ok(g.scene); }, undefined, () => ok(null)))); }
+  function model(room, n, x, y, z, ry = 0, s = 1, col = 0) {
+    const h = new THREE.Group(); h.position.set(x, y, z); h.rotation.y = ry; h.scale.setScalar(s); room.add(h);
+    glb(n).then(sc => { if (sc) h.add(sc.clone()); });
+    if (col) solid(room, x, z, col);
+    return h;
+  }
   function harmonium(x, z, ry) {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; const w = MAT.teak();
     g.add(box(0.9, 0.08, 0.6, MAT.velvet(0x7a1e3a), 0, 0.04, 0));
@@ -622,15 +644,23 @@ if (renderer) {
   }
   BUILD.music = () => {
     const room = new THREE.Group();
-    room.add(shell({ w: 10, d: 8, h: 4.4, floor: woodTex('#5a361c', 'floorMusic', 8), floorTile: 2.5, floorRough: 0.38, wall: plasterTex('#7a4a3a', 'plMusic'), ceil: plasterTex('#3a2a22', 'ceilMusic'), skirt: woodTex('#3a2412', 'skirt', 3) }));
+    room.add(shell({ w: 10, d: 8, h: 4.4, floor: 'wood_floor_worn', floorTile: 2.2, floorRough: 0.7, wall: 'red_plaster_weathered', wallTint: 0xd8b8a8, ceil: plasterTex('#3a2a22', 'ceilMusic'), skirt: woodTex('#3a2412', 'skirt', 3) }));
     const rug = mesh(new THREE.PlaneGeometry(4.2, 2.6), M({ map: tex(rugTex()), roughness: 1 }), 0, 0.006, -3.3, false, true); rug.rotation.x = -Math.PI / 2; room.add(rug);
     const frameM = MAT.teak();
     [-3.6, 0].forEach((x, i) => { const f = archFrame(2.2, 3.1, 0.22, 0.14, frameM); f.position.set(x, 0.3, -5.48); room.add(f); const n = archNiche(1.8, 2.9, M({ color: 0x24140f, roughness: 0.9 })); n.position.set(x, 0.32, -5.49); room.add(n); });
     room.add(lantern(-1.6, 3.2, -2.2), lantern(1.8, 3.2, -3.4, 0xff9a40, 7));
-    const divan = new THREE.Group(); divan.add(box(2.4, 0.45, 0.9, frameM, 0, 0.22, 0)); divan.add(box(2.3, 0.16, 0.85, MAT.velvet(0x6b1424), 0, 0.52, 0)); [-0.8, 0, 0.8].forEach(x => { const c = mesh(new THREE.CapsuleGeometry(0.16, 0.4, 6, 12), MAT.velvet([0xc8962e, 0x1b2a4a, 0x7a1e3a][Math.abs(x * 10) % 3 | 0]), x, 0.78, -0.3); c.rotation.z = Math.PI / 2; divan.add(c); });
-    divan.position.set(-4.4, 0, -2.2); divan.rotation.y = Math.PI / 2; room.add(divan);
-    const pm = M({ map: (() => { const t = new THREE.CanvasTexture(paintingTex(['#4a2a1a', '#1a0e08'])); t.colorSpace = THREE.SRGBColorSpace; return t; })(), roughness: 0.5 });
-    const pf = new THREE.Group(); pf.add(box(1.0, 1.25, 0.06, MAT.brass(), 0, 0, 0)); pf.add(mesh(new THREE.PlaneGeometry(0.86, 1.1), pm, 0, 0, 0.035, false)); pf.position.set(-4.96, 2.2, -2.2); pf.rotation.y = Math.PI / 2; room.add(pf);
+    model(room, 'vintage_day_bed', -4.45, 0, -2.2, Math.PI / 2, 1.1);
+    model(room, 'throw_pillows_01', -4.3, 0.45, -2.2, Math.PI / 2, 0.9);
+    model(room, 'hanging_picture_frame_02', -4.97, 2.5, -2.2, Math.PI / 2, 1.6);
+    model(room, 'Chandelier_02', 0, 3.25, -2.6, 0, 1.25);
+    model(room, 'painted_wooden_cabinet', 4.62, 0, 1.15, -Math.PI / 2, 1, 0.75);
+    model(room, 'book_encyclopedia_set_01', 4.62, 1.18, 1.35, -Math.PI / 2, 1);
+    model(room, 'brass_vase_03', 4.62, 1.18, 0.82, 0, 1.4);
+    model(room, 'ornate_mirror_01', -4.97, 1.9, 0.9, Math.PI / 2, 1.5);
+    model(room, 'brass_vase_01', -4.55, 0, 1.85, 0, 1.1, 0.35);
+    model(room, 'carved_wooden_elephant', 4.5, 0.9, -0.82, -Math.PI / 2, 2.4);
+    model(room, 'tea_set_01', 3.35, 0, -1.95, -Math.PI / 2, 0.75, 0.4);
+    model(room, 'brass_diya_lantern', -4.5, 0.9, -4.38, 0, 1.2);
     [[4.5, -1], [-4.5, -4.6]].forEach(([x, z]) => { const hb = new THREE.Group(); hb.add(box(0.5, 0.9, 0.5, frameM, 0, 0.45, 0)); hb.add(diya(0, 0.92, 0)); hb.position.set(x, 0, z); room.add(hb); solid(room, x, z, 0.5); });
     solid(room, -4.4, -2.2, 0.9);
     room.add(harmonium(4.15, -3.1, -Math.PI / 2), tanpura(4.55, -4.75, -0.5), gaddi(3.75, -1.95, -Math.PI / 2, 0x6b1424));
@@ -641,8 +671,8 @@ if (renderer) {
   };
   BUILD.courtyard = () => {
     const room = new THREE.Group();
-    room.add(shell({ w: 18, d: 14, h: 6, floor: stoneTex('#8a7a66', 'cyFloor', 5), floorTile: 3, floorRough: 0.2 }));
-    const wallM = M({ map: tex(plasterTex('#7a5034', 'plCourt'), 4, 1.5), roughness: 0.9 });
+    room.add(shell({ w: 18, d: 14, h: 6, floor: 'large_sandstone_blocks', floorTile: 3, floorRough: 0.55 }));
+    const wallM = pbr('plastered_stone_wall', 4, 1.5, { color: 0xd8b090 });
     const back = new THREE.Group();
     back.add(box(18, 6, 0.4, wallM, 0, 3, -9.2));
     for (let i = -3; i <= 3; i++) { const x = i * 2.4; back.add(cyl(0.18, 0.2, 3, MAT.stone(), x, 1.5, -8.6, 16)); back.add(box(0.5, 0.2, 0.5, MAT.stone(), x, 0.1, -8.6)); back.add(box(0.5, 0.2, 0.5, MAT.stone(), x, 3.05, -8.6));
@@ -654,39 +684,54 @@ if (renderer) {
     for (let i = 0; i < 4; i++) room.add(bulbString(new V(-8.4, 4.6, -1 - i * 2), new V(8.4, 4.6, -2 - i * 2), 0.9, 22));
     room.add(puddle(-1.6, -2.4, 0.7), puddle(2.4, -4.6, 0.9), puddle(0.6, -1.2, 0.4), puddle(-3.4, -5.2, 0.6));
     room.add(lantern(-6.5, 3.4, -6, 0xffa040, 10), lantern(6.5, 3.4, -6, 0xffa040, 10));
+    [[-7.7, -0.6], [7.7, -0.9], [-7.7, -7.5], [7.7, -7.4]].forEach(([x, z]) => model(room, 'potted_plant_02', x, 0, z, rr(0, 6), 1.5, 0.6));
+    model(room, 'ceramic_pot', -7.6, 0, -4.1, Math.PI / 2, 1.3, 0.55); model(room, 'ceramic_pot', 7.6, 0, -4.3, -Math.PI / 2, 1.3, 0.55);
+    model(room, 'painted_wooden_bench', 7.85, 0, -2.6, -Math.PI / 2, 1.3, 0.8);
+    model(room, 'planter_pot_clay', -6.9, 0, -8.1, 0, 1.6, 0.3); model(room, 'planter_pot_clay', 6.9, 0, -8.1, 1, 1.6, 0.3);
+    model(room, 'wooden_bucket_01', -7.9, 0, -2.4, 0.4, 1, 0.3);
     room.userData.rain = [-9, 9, -9, 2];
     room.userData.moon = true;
     return room;
   };
   BUILD.kitchen = () => {
     const room = new THREE.Group();
-    room.add(shell({ w: 9, d: 7, h: 3.6, floor: stoneTex('#6a5a46', 'kFloor', 6, '#2a2018'), floorTile: 2, floorRough: 0.5, wall: plasterTex('#6e5a40', 'plKitch'), ceil: plasterTex('#2a2218', 'ceilK'), skirt: tileTex() }));
+    room.add(shell({ w: 9, d: 7, h: 3.6, floor: 'terracotta_floor_tiles', floorTile: 1.6, floorRough: 0.8, wall: 'clay_plaster', wallTint: 0xd8c0a0, ceil: plasterTex('#2a2218', 'ceilK'), skirt: tileTex() }));
     const shelfM = MAT.darkWood();
     [1.6, 2.3].forEach(y => { room.add(box(3.4, 0.06, 0.34, shelfM, -1.2, y, -4.3)); });
-    const pots = [MAT.brass(), MAT.copper(), MAT.steel()];
-    for (let i = 0; i < 7; i++) { const p = lathe([[0, 0], [0.12, 0.01], [0.16, 0.1], [0.14, 0.2], [0.09, 0.24], [0.1, 0.27]], pots[i % 3], 28); const s = rr(0.7, 1.15); p.scale.setScalar(s); p.position.set(-2.7 + i * 0.45, i < 4 ? 1.63 : 2.33, -4.3); if (i >= 4) p.position.x = -2.4 + (i - 4) * 0.7; room.add(p); }
+    model(room, 'brass_pot_01', -2.6, 1.63, -4.3, 0.3, 1.38); model(room, 'wicker_basket_01', -1.8, 1.63, -4.3, 0, 1.23); model(room, 'jug_01', -1.05, 1.63, -4.3, -0.4, 1.45); model(room, 'pot_enamel_01', -0.3, 1.63, -4.3, 0.2, 1.45);
+    [[-1.88, -4.32], [-1.74, -4.26], [-1.8, -4.38]].forEach(([x, z], i) => model(room, 'lemon', x, 1.7, z, i, 1.45));
+    model(room, 'brass_pot_02', -2.45, 2.33, -4.3, 0, 1.23); model(room, 'wooden_bowl_01', -1.6, 2.33, -4.3, 0, 1.38); model(room, 'bananas', -0.75, 2.36, -4.3, 0.2, 1.3); model(room, 'ceramic_vase_03', 0.05, 2.33, -4.3, 0, 1.3);
+    [[-1.66, -4.3], [-1.54, -4.26], [-1.6, -4.36]].forEach(([x, z], i) => model(room, 'yellow_onion', x, 2.36, z, i * 2, 1.59));
+    model(room, 'wooden_bucket_01', -4.0, 0, -2.3, 0.6, 1, 0.32);
+    model(room, 'wooden_stool_01', 3.95, 0, -1.65, 0.3, 1, 0.32); model(room, 'wooden_cutting_board', 3.95, 0.44, -1.65, 0.3, 0.8); model(room, 'food_ginger_01', 3.9, 0.465, -1.62, 1, 0.5);
+    model(room, 'brass_pan_01', 4.1, 0, -2.4, 1.2, 1);
     const rail = cyl(0.015, 0.015, 3, MAT.iron(), 1.6, 2.7, -4.25, 6); rail.rotation.z = Math.PI / 2; room.add(rail);
     for (let i = 0; i < 5; i++) { const pan = new THREE.Group(); pan.add(cyl(0.16 - i * 0.015, 0.13 - i * 0.015, 0.06, MAT.copper(), 0, -0.25, 0, 24)); pan.add(box(0.03, 0.3, 0.02, MAT.copper(), 0, -0.07, 0)); pan.rotation.x = Math.PI / 2 - 0.05; pan.position.set(0.5 + i * 0.5, 2.65, -4.2); room.add(pan); }
     const pend = new THREE.Group(); pend.add(cyl(0.01, 0.01, 1, MAT.iron(), 0, 0.5, 0, 6)); pend.add(lathe([[0.02, 0], [0.25, -0.18], [0.27, -0.2]], M({ color: 0x1d3b2a, roughness: 0.5, metalness: 0.3, side: THREE.DoubleSide }), 32)); pend.add(mesh(new THREE.SphereGeometry(0.06, 16, 10), MAT.glow(0xffd090, 10), 0, -0.14, 0, false, false));
     const pl = new THREE.PointLight(0xffc27a, 5, 7, 2); pl.position.y = -0.25; pend.add(pl); pend.position.set(0.2, 3, -2.6); room.add(pend);
     room.add(sack(-3.8, -0.9, 0.3), sack(-3.45, -0.55, 1.2, 0xc4ab78), sack(-3.95, -0.35, 2.1, 0xa88a5a)); solid(room, -3.7, -0.6, 0.6);
     room.add(matka(3.8, -0.6, 1.25), matka(3.5, -0.2, 0.95, 0x6b3a20), matka(3.95, -0.15, 0.8, 0xa0522d)); solid(room, 3.7, -0.35, 0.55);
-    room.add(basket(-1.8, 1.66, -4.28, 0xd97706), basket(0.1, 2.36, -4.28, 0x7c2d12));
     room.add(chilliString(-3.9, 3.3, -4.4), chilliString(-3.6, 3.3, -4.4, 11), chilliString(4.3, 3.3, -2.0, 12));
     room.add(sconce(-4.46, 2.2, -1.6, Math.PI / 2), sconce(4.46, 2.2, -1.1, -Math.PI / 2));
     return room;
   };
   BUILD.garden = () => {
     const room = new THREE.Group();
-    const ground = mesh(new THREE.PlaneGeometry(26, 20), M({ map: tex(grassTex(), 9, 7), roughness: 0.85 }), 0, 0, -6, false, true); ground.rotation.x = -Math.PI / 2; room.add(ground);
-    const hav = new THREE.Group(); hav.add(box(22, 7, 0.5, M({ map: tex(plasterTex('#8a6a4a', 'plGarden'), 5, 2), roughness: 0.95 }), 0, 3.5, -13));
+    const ground = mesh(new THREE.PlaneGeometry(26, 20), pbr('leafy_grass', 11, 8.5, { color: 0xc0d0b0 }), 0, 0, -6, false, true); ground.rotation.x = -Math.PI / 2; room.add(ground);
+    const hav = new THREE.Group(); hav.add(box(22, 7, 0.5, pbr('worn_plaster_wall', 5, 2, { color: 0xc8a888 }), 0, 3.5, -13));
     for (let i = -4; i <= 4; i++) { const w = mesh(new THREE.ShapeGeometry(archShape(0.9, 1.4), 16), MAT.glow(i % 3 ? 0xff9a40 : 0x3a2a20, i % 3 ? 1.6 : 0.2), i * 2.3, 3.6, -12.74, false, false); hav.add(w); }
     room.add(hav);
     room.add(tree(-6.5, -7, 1.2), tree(6.8, -9, 1.4), tree(-9, -3, 1), tree(9, -4, 1.1), tree(-3, -11, 1.3));
     for (let i = 0; i < 6; i++) { const b = bush(0.6, 0x223d1a, 0xf5f0e0, 0); b.position.set(rr(-9, 9), 0, rr(-10, -6)); room.add(b); }
     room.add(lantern(-2.8, 2.8, -4.4, 0xffa040, 8));
     room.add(puddle(1.1, -2.2, 0.6), puddle(-0.4, -4.8, 0.5), puddle(3.6, -6, 0.8));
-    room.add(bench(-6.2, -2.4, Math.PI / 2 - 0.3), tulsi(-4.2, -8.6), lampPost(-5.2, -0.6), lampPost(5.6, -1.2), lampPost(4.8, -9.4)); solid(room, -6.2, -2.4, 0.9); solid(room, -4.2, -8.6, 0.6); [[-5.2, -0.6], [5.6, -1.2], [4.8, -9.4]].forEach(([x, z]) => solid(room, x, z, 0.3));
+    room.add(tulsi(-4.2, -8.6), lampPost(-5.2, -0.6), lampPost(5.6, -1.2), lampPost(4.8, -9.4));
+    model(room, 'painted_wooden_bench', -6.2, 0, -2.4, Math.PI / 2 - 0.3, 1.35);
+    model(room, 'watering_can_metal_01', -5.5, 0, -1.7, 0.8, 1.2);
+    model(room, 'shrub_02', -5.5, 0, -12.2, 0, 1); model(room, 'shrub_02', 5.5, 0, -12.2, Math.PI, 1);
+    model(room, 'planter_box_01', 7.6, 0, -6.2, -Math.PI / 2, 1.4, 0.6); model(room, 'planter_box_01', -7.8, 0, -5.4, Math.PI / 2, 1.4, 0.6);
+    model(room, 'rock_moss_set_01', -8.5, 0, -9.5, 0.5, 0.35, 1.4);
+    model(room, 'planter_pot_clay', -3.6, 0, -8.0, 0, 1.5, 0.25); model(room, 'Lantern_01', -4.2, 0.82, -8.25, 0, 1.3); solid(room, -6.2, -2.4, 0.9); solid(room, -4.2, -8.6, 0.6); [[-5.2, -0.6], [5.6, -1.2], [4.8, -9.4]].forEach(([x, z]) => solid(room, x, z, 0.3));
     room.userData.rain = [-10, 10, -12, 2];
     room.userData.moon = true;
     return room;
@@ -1109,11 +1154,60 @@ if (renderer) {
     root.visible = false;
     return { g: root, body, hips, spine, head, pony, cane, legL: legs[0][0], kneeL: legs[0][1], legR: legs[1][0], kneeR: legs[1][1], armL: arms[0][0], elL: arms[0][1], armR: arms[1][0], elR: arms[1][1], mats: Object.values(mt), stoop: old ? 0.13 : 0, ph: 0, mv: 0, yaw: 0, crouch: 0, settle: 0, alpha: 1 };
   }
+  let RIGCFG = null;
+  const RIGP = fetch('assets/hero/manifest.json').then(r => r.ok ? r.json() : null).then(m => (RIGCFG = (m && m.heroes) || {})).catch(() => (RIGCFG = {}));
+  function loadAny(f) {
+    if (!f) return Promise.resolve(null);
+    const u = 'assets/hero/' + f;
+    return new Promise(ok => { if (/\.gl(b|tf)$/i.test(f)) GLTF.load(u, g => ok({ obj: g.scene, clips: g.animations }), undefined, () => ok(null)); else new FBXLoader().load(u, o => ok({ obj: o, clips: o.animations }), undefined, () => ok(null)); });
+  }
+  function inPlace(clip) {
+    if (!clip) return null;
+    clip.tracks.forEach(t => { if (/hips\.position$/i.test(t.name)) { const v = t.values; for (let i = 0; i < v.length; i += 3) { v[i] = v[0]; v[i + 2] = v[2]; } } });
+    return clip;
+  }
+  function loadRig(cfg) {
+    return Promise.all([loadAny(cfg.model), loadAny(cfg.idle), loadAny(cfg.walk), loadAny(cfg.kneel)]).then(([m, i, w, k]) => {
+      if (!m) return null;
+      const obj = m.obj, mats = [];
+      obj.traverse(o => {
+        if (!o.isMesh) return;
+        o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false;
+        const conv = x => { const n = new THREE.MeshStandardMaterial({ color: x.color ? x.color.clone() : 0xffffff, map: x.map || null, normalMap: x.normalMap || null, roughness: x.isMeshStandardMaterial ? x.roughness : 0.75, metalness: 0, alphaTest: x.alphaTest || 0 }); if (n.map) n.map.colorSpace = THREE.SRGBColorSpace; mats.push(n); return n; };
+        o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material);
+      });
+      obj.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(obj), hgt = Math.max(0.01, bb.max.y - bb.min.y);
+      const wrap = new THREE.Group(); wrap.add(obj);
+      obj.scale.multiplyScalar((cfg.height || 1.72) / hgt); obj.position.y = -bb.min.y * (cfg.height || 1.72) / hgt; wrap.rotation.y = cfg.face ?? (/\.gl(b|tf)$/i.test(cfg.model) ? 0 : Math.PI);
+      const mixer = new THREE.AnimationMixer(obj);
+      const pick = (src, own, nm) => (src && src.clips && ((nm && THREE.AnimationClip.findByName(src.clips, nm)) || src.clips[0])) || own;
+      const act = c => { if (!c) return null; const a = mixer.clipAction(c); a.play(); a.setEffectiveWeight(0); return a; };
+      const idle = act(inPlace(pick(i, m.clips && m.clips[0], cfg.idleClip))), walk2 = act(inPlace(pick(w, null, cfg.walkClip))), kneel = act(pick(k, null, cfg.kneelClip));
+      return { wrap, mixer, idle, walk: walk2, kneel, mats };
+    });
+  }
+  function rigFrame(H, dt) {
+    const R = H.rig, m = H.mv, c = H.crouch;
+    const wI = R.kneel ? (1 - m) * (1 - c) : (1 - m), wW = R.walk ? m * (R.kneel ? 1 - c : 1) : 0;
+    if (R.idle) { R.idle.setEffectiveWeight(R.walk ? wI : 1); R.idle.timeScale = calm && m < 0.05 ? 0 : 1; }
+    if (R.walk) { R.walk.setEffectiveWeight(wW); R.walk.timeScale = calm ? 0.8 : 1; }
+    if (R.kneel) R.kneel.setEffectiveWeight(c);
+    R.mixer.update(dt);
+  }
+  function upgradeHero(H, id) {
+    RIGP.then(() => {
+      const cfg = RIGCFG[id] || RIGCFG['*'];
+      if (!cfg || H.rigTried) return; H.rigTried = true;
+      loadRig(cfg).then(R => { if (!R) return; H.body.visible = false; H.g.add(R.wrap); H.rig = R; H.mats = R.mats; H.alpha = -1; });
+    });
+  }
   function setHero(look, id) {
     if (!look || !id) return;
     if (hero && hero.id === id) return;
     if (hero) scene.remove(hero.g);
     hero = HEROES[id] || (HEROES[id] = buildHero(look)); hero.id = id; scene.add(hero.g); hero.yaw = walk.yaw; heroSnap = true;
+    upgradeHero(hero, id);
   }
   function setView(v) { const nv = v === 'first' ? 'first' : 'third'; if (nv !== view) { view = nv; heroSnap = true; if (nv === 'third' && cur) { const b = BOUNDS[cur.id] || [4, -4, 2.1]; walk.x = Math.max(-b[0], Math.min(b[0], walk.x)); walk.z = Math.max(b[1], Math.min(b[2], walk.z)); if (hero) hero.yaw = walk.yaw; } camPos.set(walk.x, 1.6, walk.z); } return view; }
   const CEIL = { music: 4.4, kitchen: 3.6 };
@@ -1129,7 +1223,9 @@ if (renderer) {
     const searching = push.on && push.hold ? 1 : 0;
     H.crouch += (searching - H.crouch) * Math.min(1, dt * 5);
     H.settle = Math.max(0, H.settle - dt * 2.6);
-    const amp = calm ? 0.22 : 0.55, s = Math.sin(H.ph), c = H.crouch, m = H.mv;
+    const c = H.crouch;
+    if (H.rig) rigFrame(H, dt); else {
+    const amp = calm ? 0.22 : 0.55, s = Math.sin(H.ph), m = H.mv;
     H.legL.rotation.x = s * amp * m + c * 0.75; H.legR.rotation.x = -s * amp * m + c * 0.75;
     H.kneeL.rotation.x = -Math.max(0, Math.sin(H.ph + 1.2)) * amp * 1.3 * m - c * 1.35; H.kneeR.rotation.x = -Math.max(0, Math.sin(H.ph + 1.2 + Math.PI)) * amp * 1.3 * m - c * 1.35;
     const caneK = H.cane ? 0.35 : 1;
@@ -1143,6 +1239,7 @@ if (renderer) {
     H.head.rotation.y = calm ? 0 : -peekK * 0.25 * c;
     H.head.rotation.x = c * 0.25 + (calm ? 0 : Math.sin(H.settle * Math.PI) * 0.18);
     if (H.pony) H.pony.rotation.x = -0.4 - (calm ? 0 : Math.abs(s) * 0.25 * m);
+    }
     const fx = Math.sin(walk.yaw), fz = -Math.cos(walk.yaw);
     headV.set(walk.x, 1.55 - c * 0.2, walk.z);
     const cp = Math.max(0.05, Math.min(0.9, 0.22 - walk.pitch * 0.7)), D = 3.15;

@@ -312,7 +312,10 @@ SoundOfCrime/
     ├── case_sword.json    Case 3
     ├── variants_*.json    The other two thieves of each case, as changes on top of the case file
     ├── board.js           Case board, timeline and the accusation screen
-    └── vendor/three/      three.js r187 (MIT licence), so the game runs fully offline
+    ├── assets/props/      41 scanned 3D models (Poly Haven, CC0), compressed to 16 MB of GLB files
+    ├── assets/tex/        12 PBR material sets for floors, walls, wood and stone (Poly Haven, CC0)
+    ├── assets/hero/       Optional rigged detective (Mixamo FBX or GLB) listed in manifest.json
+    └── vendor/three/      three.js r187 (MIT licence) with GLTFLoader and FBXLoader, so the game runs fully offline
 tools/
 ├── validate_cases.mjs     Proves every case and every possible thief can be solved
 ├── test_matcher.mjs       Question-matcher test: held-out wordings, off-topic and built-in phrasings
@@ -325,7 +328,7 @@ tools/
 └── i18n_merge.py          Merges a numbered list of new Hindi lines into a web/i18n file
 ```
 
-Every sound is generated live with the Web Audio API, and every prop and character is drawn in code, so the game has **no downloaded art or audio files**. Narration uses the voices built into Windows, through the browser.
+Every sound is generated live with the Web Audio API, so the game has **no audio files**. The rooms use photoscanned furniture and PBR materials (wood, plaster, sandstone, terracotta, grass) from Poly Haven, all bundled in `web/assets/`, so they also load offline. Clue objects and characters are built in code. Narration uses the voices built into Windows, through the browser.
 
 ### The evidence engine
 
@@ -360,6 +363,8 @@ The game, the hint system and the AI question bank pick the new case up automati
 ## 📜 License
 
 [MIT](LICENSE) © 2026 Sriram Bhaskara. three.js in `web/vendor/three/` keeps its own MIT licence.
+
+**Art credits:** the 3D models in `web/assets/props/` and the textures in `web/assets/tex/` come from [Poly Haven](https://polyhaven.com) and are [CC0](https://polyhaven.com/license) (public domain). They were resized to 512 px textures and compressed with gltf-transform.
 
 ---
 
