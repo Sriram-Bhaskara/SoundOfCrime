@@ -709,7 +709,8 @@ SOCI18n.add({
 "It is on your left.": "यह आपके बाईं ओर है।",
 "It is on your right.": "यह आपके दाईं ओर है।",
 "It is straight ahead.": "यह ठीक सामने है।",
-"Walk up to something first.": "पहले किसी चीज़ के पास जाइए।"
+"Walk up to something first.": "पहले किसी चीज़ के पास जाइए।",
+"Demo route": "डेमो रास्ता"
 });
 SOCI18n.pats([
 ["The (.+) is (ahead|behind you|to your left|to your right|ahead on your left|ahead on your right), (\\d+) steps? away\\.", "$1 $2 है, $3 क़दम दूर।"],

@@ -59,6 +59,8 @@ No install: open **https://sound-of-the-crime.vercel.app** in Chrome or Edge, wi
 
 To feel the accessibility, close your eyes for a room: the narrator and 3D sound carry everything. Voice questions need the full offline version below, because they run on OpenVINO on your PC.
 
+**Fixed demo route.** Open **https://sound-of-the-crime.vercel.app/?demo** (or run `start_demo.bat` offline) for a route that plays out the same way every time: the original thief, the designed layout, and every clue hidden on the right of its object. A "Demo route" tag shows at the top. Open `?demo=0` to go back to normal play. In Case 1: find the thread (window), footprints (veena stand), wedding video (stage) and cancelled fireworks (cardboard box), wait in the kitchen for the overheard whispers, find the blanket (garage), catch Vikram's lie by showing him the fireworks note, and accuse him with the wedding video, the blanket and the kitchen whispers.
+
 ## 🎬 Demo video
 
 <div align="center">

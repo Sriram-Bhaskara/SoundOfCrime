@@ -651,6 +651,7 @@ html[lang="hi"] *{letter-spacing:0!important}
 <div id="topbar" class="hidden">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="url(#gEmb)" stroke-width="3"/><path d="M9 13h1.5M12 10v6M15 11.5v3M18 13h0" stroke="#FDBA21" stroke-width="2" stroke-linecap="round"/><path d="M20 20l8 8" stroke="#E8B04B" stroke-width="4" stroke-linecap="round"/></svg>Sound of the Crime</div>
   <div class="spacer"></div>
+  <span class="chip hidden" id="demoChip" title="Fixed demo route: same thief and clue spots every time. Open with ?demo=0 to turn it off.">Demo route</span>
   <span class="chip" id="aiChip"><span class="dot" id="aiDot"></span><span id="aiTxt">AI loading…</span></span>
   <span class="chip hidden" id="userChip"><svg class="i"><use href="#i-user"/></svg><span id="userName"></span></span>
   <button class="btn sm" id="btnSettings" title="Settings"><svg class="i"><use href="#i-sliders"/></svg></button>
@@ -1329,6 +1330,8 @@ $$('[data-close]').forEach(b => b.addEventListener('click', () => closeOverlays(
 $$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeOverlays(); }));
 
 let saveT = 0, WEB = false;
+const DEMO = (() => { try { const q = new URLSearchParams(location.search).get('demo'); if (q === '0') localStorage.removeItem('soc_demo'); else if (q !== null) localStorage.setItem('soc_demo', '1'); return localStorage.getItem('soc_demo') === '1'; } catch (e) { return false; } })();
+if (DEMO) document.getElementById('demoChip').classList.remove('hidden');
 const SERVER = fetch('/api/ai', { cache: 'no-store' }).then(r => r.ok && (r.headers.get('content-type') || '').includes('json')).catch(() => false);
 const WEB_KEY = 'soc_web_v1';
 function webLoad() { try { return JSON.parse(localStorage.getItem(WEB_KEY)) || {}; } catch (e) { return {}; } }
@@ -1449,6 +1452,7 @@ function prepareCase() {
   applyLayout();
 }
 function pickCulprit() {
+  if (DEMO) return baseCulprit(CASE);
   const b = baseCulprit(CASE), pool = [b, ...Object.keys(VARIANTS[CASE.id] || {}).filter(id => CASE.suspects.some(s => s.id === id))];
   if (!(S.stats.cases || {})[CASE.id] || pool.length < 2) return b;
   const last = (S.stats.culprits || {})[CASE.id] || b, opts = pool.filter(id => id !== last), got = (S.stats.caught || {})[CASE.id] || [], fresh = opts.filter(id => !got.includes(id)), from = fresh.length ? fresh : opts;
@@ -1481,7 +1485,7 @@ function applyLayout() {
     r.spots = order;
   });
 }
-function newSave() { const replay = !!(S.stats.cases || {})[CASE.id]; return { version: SOCEngine.SAVE_VERSION, ev: [], case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, layout: replay ? shuffleLayout() : null, culprit: pickCulprit(), hard: !!S.stats.hard && hardOK(), stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, miss: 0, start: Date.now() } }; }
+function newSave() { const replay = !!(S.stats.cases || {})[CASE.id]; return { version: SOCEngine.SAVE_VERSION, ev: [], case: CASE.id, det: S.det.id, found: [], flags: [], asked: {}, room: 'music', heard: {}, layout: replay && !DEMO ? shuffleLayout() : null, culprit: pickCulprit(), hard: !DEMO && !!S.stats.hard && hardOK(), stats: { voice: 0, typed: 0, chips: 0, hints: 0, wrong: 0, miss: 0, start: Date.now() } }; }
 let caseIdx = 0;
 function caseState(c) { return S.saves[c.id] ? 'progress' : (S.stats.cases || {})[c.id] ? 'solved' : 'new'; }
 function caseTag(c) {
@@ -1558,6 +1562,7 @@ function pickCase(i, voice) {
 }
 function startCase(fresh) {
   const c = CASES[caseIdx]; useCase(c.id); S.stats.last = c.id;
+  if (DEMO && S.save && (S.save.layout || S.save.hard || S.save.culprit !== baseCulprit(CASE))) fresh = true;
   if (S.save && !fresh) { S.save.det = S.det.id; persist(); say('detective', "Back on the case.", { noCaption: true }); enterGame(S.save.room || 'music', true); return; }
   S.save = newSave(); prepareCase(); persist();
   say('detective', S.save.layout ? "I'm on the case. Things have moved since last time, and the thief may not be who you remember." : "I'm on the case.", { noCaption: true });
@@ -1672,7 +1677,8 @@ const NOOKS = {
 };
 const SR = { on: false, i: 0, n: 1, tried: [] };
 function nooksFor(s) { return NOOKS[s.id] || ['The left side', 'The middle', 'The right side']; }
-function hideAt(r, s) { const h = S.save.hide || (S.save.hide = {}), k = r.id + s.id; if (h[k] === undefined) { h[k] = Math.floor(Math.random() * 3); persist(); } return h[k]; }
+function hideAt(r, s) {
+  if (DEMO) return 2; const h = S.save.hide || (S.save.hide = {}), k = r.id + s.id; if (h[k] === undefined) { h[k] = Math.floor(Math.random() * 3); persist(); } return h[k]; }
 function chime() { const r = CASE_ROOM(), h = hideAt(r, r.spots[SR.i]); return { d: Math.abs(h - SR.n), dir: Math.sign(h - SR.n) }; }
 function chimeWords() { const { d, dir } = chime(), w = dir < 0 ? 'left' : 'right'; if (S.save && S.save.hard) return d === 0 ? 'The chime is loud, right here.' : d === 1 ? 'The chime is close.' : 'The chime is faint.'; return d === 0 ? 'The chime is loud, right here.' : d === 1 ? `The chime is close, to your ${w}.` : `The chime is faint, far to your ${w}.`; }
 function chimeTag() { const { d, dir } = chime(), a = dir < 0 ? '←' : '→'; if (S.save && S.save.hard) return d === 0 ? 'Chime: loud here' : d === 1 ? 'Chime: close' : 'Chime: faint'; return d === 0 ? 'Chime: loud here' : d === 1 ? `Chime: close ${a}` : `Chime: faint ${a}${a}`; }
@@ -1695,7 +1701,7 @@ function renderSearch() {
 }
 function startSearch() {
   const r = CASE_ROOM(), s = r.spots[S.focus], h = hideAt(r, s), opts = [0, 1, 2].filter(k => k !== h);
-  SR.on = true; SR.i = S.focus; SR.tried = []; SR.n = opts[Math.floor(Math.random() * opts.length)];
+  SR.on = true; SR.i = S.focus; SR.tried = []; SR.n = DEMO ? 1 : opts[Math.floor(Math.random() * opts.length)];
   if (window.SCENE3D) { SCENE3D.examine(S.focus, true); SCENE3D.peek(SR.n - 1); }
   document.body.classList.add('searching');
   renderSearch(); searchPing();

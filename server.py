@@ -161,6 +161,7 @@ def main():
     ap.add_argument("--port", type=int, default=8770)
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--no-ai", action="store_true", help="Run without OpenVINO (typed and numbered questions only)")
+    ap.add_argument("--demo", action="store_true", help="Open the fixed demo route: same thief and clue spots every time")
     args = ap.parse_args()
     users = UserStore(os.path.join(ROOT, "data", "users.json"))
     if not args.no_ai:
@@ -176,7 +177,7 @@ def main():
     url = f"http://127.0.0.1:{args.port}/"
     print("Sound of the Crime running at", url)
     if not args.no_browser:
-        open_browser(url)
+        open_browser(url + ("?demo" if args.demo else ""))
     try:
         server.serve_forever()
     except KeyboardInterrupt:
